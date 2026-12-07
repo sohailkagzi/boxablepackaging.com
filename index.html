@@ -951,6 +951,32 @@ section{
     font-size:15px;
 }
 
+.social-buttons{
+    display:flex;
+    flex-wrap:wrap;
+    gap:12px;
+    margin-top:22px;
+}
+
+.btn-instagram{
+    background:linear-gradient(135deg, #f58529, #dd2a7b, #8134af);
+    color:white;
+    padding:15px 24px;
+    font-weight:700;
+    font-size:14px;
+    border-radius:4px;
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    transition:all .3s ease;
+    box-shadow:0 10px 22px rgba(221,42,123,.25);
+}
+
+.btn-instagram:hover{
+    transform:translateY(-3px);
+    box-shadow:0 14px 28px rgba(221,42,123,.38);
+}
+
 .contact-form{
     background:var(--light);
     padding:34px;
@@ -1039,12 +1065,35 @@ footer a:hover{
     color:#9fb0c7;
 }
 
-/* FLOATING WHATSAPP */
+/* FLOATING ACTIONS */
 
-.floating-whatsapp{
+.floating-actions{
     position:fixed;
     bottom:22px;
     right:22px;
+    display:flex;
+    flex-direction:column;
+    align-items:flex-end;
+    gap:10px;
+    z-index:2000;
+}
+
+.floating-instagram{
+    background:linear-gradient(135deg, #f58529, #dd2a7b, #8134af);
+    color:white;
+    padding:11px 17px;
+    border-radius:40px;
+    font-weight:700;
+    font-size:13px;
+    box-shadow:0 8px 20px rgba(221,42,123,.32);
+    transition:transform .25s ease;
+}
+
+.floating-instagram:hover{
+    transform:translateY(-3px);
+}
+
+.floating-whatsapp{
     background:#22c55e;
     color:white;
     padding:13px 20px;
@@ -1052,7 +1101,6 @@ footer a:hover{
     font-weight:700;
     font-size:14px;
     box-shadow:0 8px 24px rgba(34,197,94,.38);
-    z-index:2000;
     transition:transform .25s ease;
 }
 
@@ -1962,12 +2010,21 @@ Request Custom Sample / Quote
 
 <p>🌐 PAN India Supply &amp; Export</p>
 
-<a class="btn-primary" style="display:inline-block;margin-top:20px"
+<div class="social-buttons">
+<a class="btn-primary"
 href="https://wa.me/916376716114"
 target="_blank"
 rel="noopener noreferrer">
 Chat On WhatsApp
 </a>
+
+<a class="btn-instagram"
+href="https://www.instagram.com/boxable_packaging?cnvx=d2phdjl4NWdzMzZo"
+target="_blank"
+rel="noopener noreferrer">
+Instagram (@boxable_packaging)
+</a>
+</div>
 
 </div>
 
@@ -2030,6 +2087,7 @@ Custom rigid box and luxury jewellery packaging manufacturer based in Jaipur, Ra
 <a href="#variety">Box Varieties</a>
 <a href="#products">Catalogue</a>
 <a href="#contact">Contact</a>
+<a href="https://www.instagram.com/boxable_packaging?cnvx=d2phdjl4NWdzMzZo" target="_blank" rel="noopener noreferrer">Instagram</a>
 </div>
 
 <div>
@@ -2050,7 +2108,15 @@ Custom rigid box and luxury jewellery packaging manufacturer based in Jaipur, Ra
 
 </footer>
 
-<!-- FLOATING WHATSAPP -->
+<!-- FLOATING ACTIONS -->
+
+<div class="floating-actions">
+<a href="https://www.instagram.com/boxable_packaging?cnvx=d2phdjl4NWdzMzZo"
+class="floating-instagram"
+target="_blank"
+rel="noopener noreferrer">
+Instagram
+</a>
 
 <a href="https://wa.me/916376716114"
 class="floating-whatsapp"
@@ -2058,6 +2124,7 @@ target="_blank"
 rel="noopener noreferrer">
 WhatsApp Us
 </a>
+</div>
 
 <!-- ENQUIRY MODAL -->
 
