@@ -138,15 +138,6 @@ header{
     background:var(--royal-mid);
 }
 
-.download-btn{
-    background:var(--gold);
-    color:var(--dark);
-    padding:12px 16px;
-    border-radius:4px;
-    font-weight:bold;
-    font-size:13px;
-}
-
 .menu-toggle{
     display:none;
     font-size:26px;
@@ -681,33 +672,20 @@ footer a:hover{
     color:#9fb0c7;
 }
 
-/* FLOATING ACTION BUTTONS */
-
-.floating-actions{
-    position:fixed;
-    bottom:25px;
-    right:25px;
-    display:flex;
-    gap:10px;
-    z-index:2000;
-}
-
-.floating-download{
-    background:var(--gold);
-    color:var(--dark);
-    padding:14px 18px;
-    border-radius:40px;
-    font-weight:bold;
-    box-shadow:0 5px 20px rgba(0,0,0,.25);
-}
+/* FLOATING WHATSAPP */
 
 .floating-whatsapp{
+    position:fixed;
+    bottom:22px;
+    right:22px;
     background:#25d366;
     color:white;
-    padding:14px 20px;
+    padding:13px 18px;
     border-radius:40px;
     font-weight:bold;
+    font-size:14px;
     box-shadow:0 5px 20px rgba(0,0,0,.25);
+    z-index:2000;
 }
 
 /* MODAL */
@@ -836,17 +814,8 @@ footer a:hover{
     }
 
     .nav-btn{
-        display:none;
-    }
-
-    .download-btn{
-        padding:9px 11px;
+        padding:9px 14px;
         font-size:12px;
-    }
-
-    .floating-actions{
-        flex-direction:column;
-        align-items:flex-end;
     }
 
     .hero h1{
@@ -902,7 +871,6 @@ footer a:hover{
 </ul>
 
 <div class="header-actions">
-<button type="button" class="download-btn" onclick="downloadHtmlFile()">Download HTML</button>
 <a class="nav-btn" href="#contact">Get A Quote</a>
 <button type="button" class="menu-toggle" onclick="toggleMenu()">☰</button>
 </div>
@@ -1527,19 +1495,14 @@ Custom rigid box and luxury jewellery packaging manufacturer based in Jaipur, Ra
 
 </footer>
 
-<!-- FLOATING ACTIONS -->
+<!-- FLOATING WHATSAPP -->
 
-<div class="floating-actions">
-<button type="button" class="floating-download" onclick="downloadHtmlFile()">
-Download HTML
-</button>
 <a href="https://wa.me/916376716114"
 class="floating-whatsapp"
 target="_blank"
 rel="noopener noreferrer">
 WhatsApp Us
 </a>
-</div>
 
 <!-- ENQUIRY MODAL -->
 
@@ -1573,21 +1536,6 @@ Send Enquiry On WhatsApp
 </div>
 
 <script>
-
-/* DOWNLOAD CURRENT PAGE AS INDEX.HTML */
-
-function downloadHtmlFile(){
-    const htmlContent="<!DOCTYPE html>\n"+document.documentElement.outerHTML;
-    const blob=new Blob([htmlContent],{type:"text/html;charset=utf-8"});
-    const url=URL.createObjectURL(blob);
-    const link=document.createElement("a");
-    link.href=url;
-    link.download="index.html";
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
-    URL.revokeObjectURL(url);
-}
 
 /* MOBILE MENU */
 
