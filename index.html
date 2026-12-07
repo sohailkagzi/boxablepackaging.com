@@ -4,25 +4,32 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>Boxable Packaging | Custom Rigid Boxes &amp; Luxury Packaging Manufacturer</title>
+<title>Boxable Packaging | Bespoke Rigid Boxes &amp; Luxury Packaging Manufacturer</title>
 
-<meta name="description" content="Boxable Packaging is a Jaipur based manufacturer of custom rigid boxes, magnetic boxes, drawer boxes, jewellery boxes and luxury packaging.">
+<meta name="description" content="Boxable Packaging is a Jaipur based manufacturer of bespoke rigid boxes, magnetic boxes, drawer boxes, jewellery boxes and luxury packaging.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 
 <style>
 *{
     margin:0;
     padding:0;
     box-sizing:border-box;
-    font-family:Arial, sans-serif;
+    font-family:'Plus Jakarta Sans', Arial, sans-serif;
 }
 
 :root{
     --royal:#142f59;
-    --royal-mid:#1f4782;
-    --dark:#0c1c36;
-    --light:#f4f7fc;
+    --royal-mid:#1e447d;
+    --dark:#091529;
+    --darker:#050d1a;
+    --light:#f6f8fc;
+    --cream:#fbfaf7;
     --gold:#c7a668;
-    --gold-light:#e4c992;
+    --gold-light:#e6cc98;
+    --border:#e2e8f2;
 }
 
 html{
@@ -30,9 +37,14 @@ html{
 }
 
 body{
-    color:#222831;
-    background:#fff;
-    line-height:1.6;
+    color:#1e2633;
+    background:#ffffff;
+    line-height:1.65;
+    overflow-x:hidden;
+}
+
+h1, h2, h3, .serif{
+    font-family:'Playfair Display', Georgia, serif;
 }
 
 a{
@@ -47,17 +59,36 @@ button{
 
 .container{
     width:90%;
-    max-width:1250px;
+    max-width:1260px;
     margin:auto;
 }
+
+/* SCROLL REVEAL MOTION */
+
+.reveal{
+    opacity:0;
+    transform:translateY(32px);
+    transition:opacity .8s cubic-bezier(.16,1,.3,1), transform .8s cubic-bezier(.16,1,.3,1);
+}
+
+.reveal.active{
+    opacity:1;
+    transform:translateY(0);
+}
+
+.reveal-delay-1{ transition-delay:.1s; }
+.reveal-delay-2{ transition-delay:.2s; }
+.reveal-delay-3{ transition-delay:.3s; }
 
 /* TOP BAR */
 
 .topbar{
-    background:var(--dark);
-    color:#e6eef8;
+    background:var(--darker);
+    color:#dce5f2;
     padding:9px 0;
-    font-size:13px;
+    font-size:12.5px;
+    letter-spacing:.4px;
+    border-bottom:1px solid rgba(199,166,104,.22);
 }
 
 .topbar .container{
@@ -68,15 +99,22 @@ button{
     gap:8px;
 }
 
+.topbar span strong{
+    color:var(--gold-light);
+    font-weight:600;
+}
+
 /* HEADER */
 
 header{
-    background:#ffffff;
+    background:rgba(255,255,255,.94);
+    backdrop-filter:blur(12px);
+    -webkit-backdrop-filter:blur(12px);
     position:sticky;
     top:0;
     z-index:1000;
-    box-shadow:0 2px 15px rgba(12,28,54,.09);
-    border-bottom:2px solid var(--light);
+    box-shadow:0 4px 24px rgba(9,21,41,.07);
+    border-bottom:1px solid rgba(20,47,89,.08);
 }
 
 .navbar{
@@ -84,12 +122,17 @@ header{
     display:flex;
     align-items:center;
     justify-content:space-between;
-    gap:12px;
+    gap:14px;
 }
 
 .logo-wrap{
     display:flex;
     align-items:center;
+    transition:transform .3s ease;
+}
+
+.logo-wrap:hover{
+    transform:scale(1.02);
 }
 
 .logo-img{
@@ -102,7 +145,7 @@ header{
 
 .nav-links{
     display:flex;
-    gap:25px;
+    gap:28px;
     align-items:center;
     list-style:none;
 }
@@ -111,31 +154,54 @@ header{
     font-size:14px;
     font-weight:600;
     color:var(--dark);
-    transition:.2s;
+    position:relative;
+    padding:4px 0;
+    transition:color .25s ease;
+}
+
+.nav-links a::after{
+    content:'';
+    position:absolute;
+    left:0;
+    bottom:0;
+    width:0;
+    height:2px;
+    background:var(--gold);
+    transition:width .3s ease;
 }
 
 .nav-links a:hover{
-    color:var(--royal-mid);
+    color:var(--royal);
+}
+
+.nav-links a:hover::after{
+    width:100%;
 }
 
 .header-actions{
     display:flex;
     align-items:center;
-    gap:10px;
+    gap:12px;
 }
 
 .nav-btn{
     background:var(--royal);
     color:white;
-    padding:12px 22px;
+    padding:12px 24px;
     border-radius:4px;
-    font-weight:bold;
-    font-size:14px;
-    transition:.25s;
+    font-weight:600;
+    font-size:13.5px;
+    letter-spacing:.5px;
+    border:1px solid var(--royal);
+    transition:all .3s ease;
 }
 
 .nav-btn:hover{
-    background:var(--royal-mid);
+    background:var(--dark);
+    border-color:var(--gold);
+    color:var(--gold-light);
+    transform:translateY(-2px);
+    box-shadow:0 8px 20px rgba(9,21,41,.18);
 }
 
 .menu-toggle{
@@ -148,8 +214,8 @@ header{
 /* HERO */
 
 .hero{
-    min-height:540px;
-    background:linear-gradient(115deg, #0b192e 0%, #142f59 55%, #1e4682 100%);
+    min-height:590px;
+    background:radial-gradient(circle at 80% 30%, #1f4885 0%, #11294f 45%, #071122 100%);
     color:white;
     display:flex;
     align-items:center;
@@ -157,98 +223,310 @@ header{
     overflow:hidden;
 }
 
-.hero-grid{
-    display:grid;
-    grid-template-columns:1.25fr 0.75fr;
-    gap:40px;
-    align-items:center;
-    padding:70px 0;
+.hero::before{
+    content:'';
+    position:absolute;
+    width:520px;
+    height:520px;
+    border-radius:50%;
+    background:radial-gradient(circle, rgba(199,166,104,.16) 0%, transparent 70%);
+    top:-120px;
+    right:-100px;
+    pointer-events:none;
 }
 
-.hero small{
+.hero-grid{
+    display:grid;
+    grid-template-columns:1.22fr 0.78fr;
+    gap:45px;
+    align-items:center;
+    padding:75px 0;
+    position:relative;
+    z-index:2;
+}
+
+.hero-badge{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    padding:7px 14px;
+    border-radius:30px;
+    background:rgba(199,166,104,.14);
+    border:1px solid rgba(199,166,104,.4);
     color:var(--gold-light);
-    letter-spacing:3px;
+    font-size:12px;
+    letter-spacing:2.5px;
     text-transform:uppercase;
-    font-weight:bold;
+    font-weight:600;
+    animation:fadeDown .9s ease forwards;
 }
 
 .hero h1{
-    font-size:50px;
-    line-height:1.15;
-    margin:18px 0;
+    font-size:54px;
+    line-height:1.14;
+    margin:20px 0;
+    font-weight:700;
+    animation:fadeUp 1s ease forwards;
 }
 
 .hero h1 span{
     color:var(--gold-light);
+    font-style:italic;
 }
 
 .hero p{
-    color:#dce6f5;
-    font-size:17px;
-    margin-bottom:30px;
-    max-width:600px;
+    color:#d8e3f3;
+    font-size:16.5px;
+    margin-bottom:32px;
+    max-width:590px;
+    font-weight:400;
+    animation:fadeUp 1.15s ease forwards;
 }
 
 .hero-buttons{
     display:flex;
-    gap:15px;
+    gap:16px;
     flex-wrap:wrap;
+    animation:fadeUp 1.3s ease forwards;
 }
 
 .btn-primary{
-    background:var(--gold);
-    color:var(--dark);
-    padding:15px 28px;
-    font-weight:bold;
+    background:linear-gradient(135deg, var(--gold-light), var(--gold));
+    color:var(--darker);
+    padding:15px 30px;
+    font-weight:700;
+    font-size:14px;
+    letter-spacing:.4px;
     border-radius:4px;
-    transition:.25s;
+    transition:all .3s ease;
+    box-shadow:0 10px 25px rgba(199,166,104,.25);
 }
 
 .btn-primary:hover{
-    background:var(--gold-light);
+    transform:translateY(-3px);
+    box-shadow:0 14px 30px rgba(199,166,104,.38);
 }
 
 .btn-outline{
-    border:1px solid rgba(255,255,255,.75);
+    border:1px solid rgba(255,255,255,.55);
     color:white;
-    padding:14px 28px;
+    padding:14px 30px;
     border-radius:4px;
-    transition:.25s;
+    font-weight:600;
+    font-size:14px;
+    transition:all .3s ease;
+    background:rgba(255,255,255,.04);
 }
 
 .btn-outline:hover{
-    background:rgba(255,255,255,.1);
+    background:rgba(255,255,255,.14);
+    border-color:var(--gold-light);
+    transform:translateY(-3px);
 }
 
 .hero-showcase{
     display:flex;
     justify-content:center;
     align-items:center;
+    position:relative;
 }
 
 .hero-card-frame{
-    width:320px;
-    height:320px;
-    border-radius:16px;
-    padding:12px;
-    background:rgba(255,255,255,.08);
-    border:1px solid rgba(199,166,104,.5);
-    box-shadow:0 20px 45px rgba(0,0,0,.4);
+    width:350px;
+    height:350px;
+    border-radius:18px;
+    padding:14px;
+    background:linear-gradient(145deg, rgba(255,255,255,.14), rgba(255,255,255,.03));
+    border:1px solid rgba(199,166,104,.55);
+    box-shadow:0 28px 60px rgba(0,0,0,.5);
+    animation:floatBox 5.5s ease-in-out infinite;
+    position:relative;
 }
 
 .hero-card-frame img{
     width:100%;
     height:100%;
     object-fit:cover;
+    border-radius:12px;
+}
+
+.hero-floating-tag{
+    position:absolute;
+    bottom:-14px;
+    left:50%;
+    transform:translateX(-50%);
+    background:var(--darker);
+    border:1px solid var(--gold);
+    color:var(--gold-light);
+    padding:7px 18px;
+    border-radius:30px;
+    font-size:12px;
+    font-weight:600;
+    letter-spacing:1px;
+    white-space:nowrap;
+    box-shadow:0 10px 25px rgba(0,0,0,.4);
+}
+
+@keyframes floatBox{
+    0%, 100%{ transform:translateY(0px); }
+    50%{ transform:translateY(-12px); }
+}
+
+@keyframes fadeUp{
+    from{ opacity:0; transform:translateY(24px); }
+    to{ opacity:1; transform:translateY(0); }
+}
+
+@keyframes fadeDown{
+    from{ opacity:0; transform:translateY(-16px); }
+    to{ opacity:1; transform:translateY(0); }
+}
+
+/* SLIDING BOX VARIETY MARQUEE SECTION */
+
+.variety-slider-section{
+    background:var(--cream);
+    padding:52px 0 58px;
+    border-bottom:1px solid #eae4d7;
+    overflow:hidden;
+}
+
+.variety-header{
+    text-align:center;
+    margin-bottom:32px;
+    padding:0 5%;
+}
+
+.variety-header small{
+    color:#9a793d;
+    letter-spacing:3px;
+    font-weight:700;
+    font-size:11.5px;
+    text-transform:uppercase;
+}
+
+.variety-header h2{
+    font-size:32px;
+    color:var(--dark);
+    margin-top:6px;
+}
+
+.marquee-wrapper{
+    position:relative;
+    width:100%;
+    overflow:hidden;
+    padding:8px 0;
+}
+
+.marquee-wrapper::before,
+.marquee-wrapper::after{
+    content:'';
+    position:absolute;
+    top:0;
+    width:90px;
+    height:100%;
+    z-index:2;
+    pointer-events:none;
+}
+
+.marquee-wrapper::before{
+    left:0;
+    background:linear-gradient(to right, var(--cream), transparent);
+}
+
+.marquee-wrapper::after{
+    right:0;
+    background:linear-gradient(to left, var(--cream), transparent);
+}
+
+.marquee-track{
+    display:flex;
+    gap:22px;
+    width:max-content;
+    animation:slideVariety 34s linear infinite;
+}
+
+.marquee-wrapper:hover .marquee-track{
+    animation-play-state:paused;
+}
+
+@keyframes slideVariety{
+    0%{ transform:translateX(0); }
+    100%{ transform:translateX(-50%); }
+}
+
+.variety-slide-card{
+    width:240px;
+    background:#ffffff;
     border-radius:10px;
+    overflow:hidden;
+    border:1px solid #e6e0d4;
+    box-shadow:0 8px 22px rgba(9,21,41,.06);
+    cursor:pointer;
+    transition:all .35s ease;
+    flex-shrink:0;
+}
+
+.variety-slide-card:hover{
+    transform:translateY(-6px);
+    border-color:var(--gold);
+    box-shadow:0 14px 30px rgba(9,21,41,.14);
+}
+
+.variety-slide-img{
+    height:175px;
+    width:100%;
+    overflow:hidden;
+    position:relative;
+}
+
+.variety-slide-img img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    transition:transform .5s ease;
+}
+
+.variety-slide-card:hover .variety-slide-img img{
+    transform:scale(1.08);
+}
+
+.variety-slide-tag{
+    position:absolute;
+    bottom:10px;
+    left:10px;
+    background:rgba(9,21,41,.86);
+    color:var(--gold-light);
+    font-size:10.5px;
+    font-weight:600;
+    padding:4px 9px;
+    border-radius:4px;
+    letter-spacing:.5px;
+}
+
+.variety-slide-body{
+    padding:14px 16px;
+}
+
+.variety-slide-body h4{
+    font-size:15px;
+    color:var(--dark);
+    font-weight:700;
+    margin-bottom:3px;
+}
+
+.variety-slide-body span{
+    font-size:12px;
+    color:#7a6338;
+    font-weight:600;
 }
 
 /* TRUST */
 
 .trust{
-    padding:35px 0;
-    background:var(--light);
-    border-bottom:1px solid #e2e8f2;
+    padding:36px 0;
+    background:#ffffff;
+    border-bottom:1px solid var(--border);
 }
 
 .trust-grid{
@@ -258,41 +536,51 @@ header{
     text-align:center;
 }
 
+.trust-item{
+    padding:10px;
+}
+
 .trust-item h3{
     color:var(--royal);
-    font-size:25px;
+    font-size:27px;
+    margin-bottom:4px;
 }
 
 .trust-item p{
     font-size:13px;
-    color:#556275;
+    color:#586579;
+    font-weight:500;
 }
 
 /* SECTION */
 
 section{
-    padding:75px 0;
+    padding:82px 0;
 }
 
 .section-heading{
     text-align:center;
-    margin-bottom:40px;
+    margin-bottom:46px;
 }
 
 .section-heading small{
-    color:var(--royal-mid);
+    color:#9a793d;
     letter-spacing:3px;
-    font-weight:bold;
+    font-weight:700;
+    font-size:12px;
+    text-transform:uppercase;
 }
 
 .section-heading h2{
-    font-size:35px;
+    font-size:38px;
     margin:10px 0;
     color:var(--dark);
 }
 
 .section-heading p{
     color:#5e6b7e;
+    max-width:600px;
+    margin:auto;
 }
 
 /* CATEGORIES */
@@ -300,33 +588,58 @@ section{
 .category-grid{
     display:grid;
     grid-template-columns:repeat(5,1fr);
-    gap:18px;
+    gap:20px;
 }
 
 .category-card{
-    padding:28px 14px;
+    padding:32px 16px;
     text-align:center;
     background:var(--light);
     border:1px solid #dfe7f3;
-    transition:.3s;
+    transition:all .35s cubic-bezier(.16,1,.3,1);
     cursor:pointer;
-    border-radius:6px;
+    border-radius:8px;
+    position:relative;
+    overflow:hidden;
+}
+
+.category-card::after{
+    content:'';
+    position:absolute;
+    bottom:0;
+    left:0;
+    width:100%;
+    height:3px;
+    background:var(--gold);
+    transform:scaleX(0);
+    transition:transform .35s ease;
 }
 
 .category-card:hover{
     background:var(--royal);
     color:white;
-    transform:translateY(-5px);
-    box-shadow:0 10px 24px rgba(20,47,89,.18);
+    transform:translateY(-6px);
+    box-shadow:0 14px 28px rgba(20,47,89,.2);
+}
+
+.category-card:hover::after{
+    transform:scaleX(1);
 }
 
 .category-icon{
     font-size:36px;
-    margin-bottom:10px;
+    margin-bottom:12px;
+    transition:transform .35s ease;
+}
+
+.category-card:hover .category-icon{
+    transform:scale(1.12);
 }
 
 .category-card h3{
-    font-size:16px;
+    font-family:'Plus Jakarta Sans', sans-serif;
+    font-size:15.5px;
+    font-weight:700;
 }
 
 /* PRODUCTS */
@@ -340,17 +653,18 @@ section{
     justify-content:center;
     gap:10px;
     flex-wrap:wrap;
-    margin-bottom:32px;
+    margin-bottom:36px;
 }
 
 .filter-btn{
-    padding:10px 20px;
+    padding:10px 22px;
     background:white;
     border:1px solid #d5dfec;
     border-radius:30px;
     font-weight:600;
+    font-size:13.5px;
     color:var(--dark);
-    transition:.25s;
+    transition:all .25s ease;
 }
 
 .filter-btn.active,
@@ -358,31 +672,33 @@ section{
     background:var(--royal);
     color:white;
     border-color:var(--royal);
+    box-shadow:0 6px 16px rgba(20,47,89,.16);
 }
 
 .product-grid{
     display:grid;
     grid-template-columns:repeat(3,1fr);
-    gap:26px;
+    gap:28px;
 }
 
 .product-card{
     background:white;
     border:1px solid #e3eaf4;
-    border-radius:8px;
+    border-radius:10px;
     overflow:hidden;
-    transition:.3s;
+    transition:all .35s cubic-bezier(.16,1,.3,1);
     display:flex;
     flex-direction:column;
 }
 
 .product-card:hover{
-    transform:translateY(-6px);
-    box-shadow:0 14px 32px rgba(12,28,54,.12);
+    transform:translateY(-8px);
+    border-color:rgba(199,166,104,.6);
+    box-shadow:0 18px 38px rgba(9,21,41,.12);
 }
 
 .product-image{
-    height:260px;
+    height:270px;
     background:#edf2f9;
     position:relative;
     overflow:hidden;
@@ -393,43 +709,45 @@ section{
     height:100%;
     object-fit:cover;
     display:block;
-    transition:transform .4s ease;
+    transition:transform .6s cubic-bezier(.16,1,.3,1);
 }
 
 .product-card:hover .product-image img{
-    transform:scale(1.05);
+    transform:scale(1.07);
 }
 
 .size-badge{
     position:absolute;
-    top:12px;
-    left:12px;
-    background:rgba(12,28,54,.88);
+    top:14px;
+    left:14px;
+    background:rgba(9,21,41,.88);
+    backdrop-filter:blur(4px);
     color:var(--gold-light);
     font-size:11px;
-    font-weight:bold;
-    padding:5px 10px;
+    font-weight:700;
+    padding:5px 11px;
     border-radius:4px;
-    letter-spacing:.5px;
+    letter-spacing:.6px;
+    border:1px solid rgba(199,166,104,.35);
 }
 
 .product-info{
-    padding:20px;
+    padding:22px;
     display:flex;
     flex-direction:column;
     flex:1;
 }
 
 .product-info h3{
-    font-size:18px;
+    font-size:19px;
     color:var(--dark);
-    margin-bottom:7px;
+    margin-bottom:8px;
 }
 
 .product-info p{
     color:#5e6b7e;
-    font-size:13px;
-    margin-bottom:16px;
+    font-size:13.5px;
+    margin-bottom:18px;
     flex:1;
 }
 
@@ -442,22 +760,30 @@ section{
     flex:1;
     background:var(--royal);
     color:white;
-    padding:11px;
-    border-radius:4px;
+    padding:12px;
+    border-radius:5px;
     font-weight:600;
-    transition:.2s;
+    font-size:13.5px;
+    transition:all .25s ease;
 }
 
 .enquire-btn:hover{
-    background:var(--royal-mid);
+    background:var(--dark);
+    color:var(--gold-light);
 }
 
 .whatsapp-btn{
-    background:#25d366;
+    background:#22c55e;
     color:white;
-    padding:11px 15px;
-    border-radius:4px;
+    padding:12px 16px;
+    border-radius:5px;
     font-weight:600;
+    font-size:13.5px;
+    transition:background .25s ease;
+}
+
+.whatsapp-btn:hover{
+    background:#16a34a;
 }
 
 /* ABOUT */
@@ -465,41 +791,49 @@ section{
 .about-grid{
     display:grid;
     grid-template-columns:1fr 1fr;
-    gap:55px;
+    gap:60px;
     align-items:center;
 }
 
 .about-visual{
-    min-height:360px;
-    background:linear-gradient(135deg, var(--dark), var(--royal-mid));
+    min-height:380px;
+    background:linear-gradient(135deg, var(--darker), var(--royal-mid));
     display:flex;
     align-items:center;
     justify-content:center;
-    border-radius:8px;
-    padding:24px;
+    border-radius:12px;
+    padding:28px;
     position:relative;
     overflow:hidden;
+    box-shadow:0 20px 45px rgba(9,21,41,.16);
 }
 
 .about-visual img{
     width:100%;
-    max-width:420px;
-    height:310px;
+    max-width:440px;
+    height:325px;
     object-fit:cover;
-    border-radius:6px;
+    border-radius:8px;
     border:2px solid var(--gold);
+    transition:transform .5s ease;
+}
+
+.about-visual:hover img{
+    transform:scale(1.03);
 }
 
 .about-content small{
-    color:var(--royal-mid);
+    color:#9a793d;
     letter-spacing:3px;
-    font-weight:bold;
+    font-weight:700;
+    font-size:12px;
 }
 
 .about-content h2{
-    font-size:35px;
-    margin:15px 0;
+    font-size:38px;
+    margin:14px 0 18px;
     color:var(--dark);
+    line-height:1.2;
 }
 
 .about-content p{
@@ -512,39 +846,58 @@ section{
 }
 
 .about-points li{
-    margin:11px 0;
+    margin:12px 0;
     color:var(--dark);
     font-weight:600;
+    font-size:14.5px;
 }
 
 .about-points li span{
-    color:var(--royal-mid);
-    margin-right:8px;
+    color:var(--gold);
+    background:var(--royal);
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    width:22px;
+    height:22px;
+    border-radius:50%;
+    font-size:12px;
+    margin-right:10px;
 }
 
 /* MANUFACTURING */
 
 .manufacturing{
-    background:var(--light);
+    background:var(--cream);
+    border-top:1px solid #ece6d9;
+    border-bottom:1px solid #ece6d9;
 }
 
 .manufacturing-grid{
     display:grid;
     grid-template-columns:repeat(3,1fr);
-    gap:25px;
+    gap:28px;
 }
 
 .manufacturing-card{
     background:white;
-    padding:32px;
+    padding:36px 28px;
     text-align:center;
-    border-radius:6px;
-    border:1px solid #e2e8f2;
+    border-radius:10px;
+    border:1px solid #e7e1d5;
+    transition:all .35s ease;
+}
+
+.manufacturing-card:hover{
+    transform:translateY(-6px);
+    border-color:var(--gold);
+    box-shadow:0 14px 32px rgba(9,21,41,.08);
 }
 
 .manufacturing-card h3{
-    margin:12px 0;
+    margin:14px 0 10px;
     color:var(--royal);
+    font-size:22px;
 }
 
 .manufacturing-card p{
@@ -555,19 +908,21 @@ section{
 /* CTA */
 
 .cta{
-    background:linear-gradient(110deg, var(--dark), var(--royal-mid));
+    background:radial-gradient(circle at center, #1d427a 0%, #091529 100%);
     color:white;
     text-align:center;
+    position:relative;
 }
 
 .cta h2{
-    font-size:36px;
+    font-size:40px;
     margin-bottom:15px;
 }
 
 .cta p{
     color:#dce6f5;
-    margin-bottom:25px;
+    margin-bottom:28px;
+    font-size:16px;
 }
 
 /* CONTACT */
@@ -575,24 +930,25 @@ section{
 .contact-grid{
     display:grid;
     grid-template-columns:1fr 1fr;
-    gap:45px;
+    gap:50px;
 }
 
 .contact-info h3{
-    font-size:26px;
+    font-size:28px;
     margin-bottom:20px;
     color:var(--dark);
 }
 
 .contact-info p{
-    margin:15px 0;
+    margin:16px 0;
     color:#556275;
+    font-size:15px;
 }
 
 .contact-form{
     background:var(--light);
-    padding:30px;
-    border-radius:6px;
+    padding:34px;
+    border-radius:10px;
     border:1px solid #dfe7f3;
 }
 
@@ -600,12 +956,14 @@ section{
 .contact-form select,
 .contact-form textarea{
     width:100%;
-    padding:13px;
+    padding:14px;
     margin-bottom:15px;
     border:1px solid #d2dceb;
     background:white;
-    border-radius:4px;
+    border-radius:6px;
     outline:none;
+    font-size:14px;
+    transition:border-color .25s ease;
 }
 
 .contact-form input:focus,
@@ -618,23 +976,24 @@ section{
     background:var(--royal);
     color:white;
     width:100%;
-    padding:14px;
+    padding:15px;
     font-size:15px;
-    font-weight:bold;
-    border-radius:4px;
-    transition:.2s;
+    font-weight:700;
+    border-radius:6px;
+    transition:all .25s ease;
 }
 
 .submit-btn:hover{
-    background:var(--royal-mid);
+    background:var(--dark);
+    color:var(--gold-light);
 }
 
 /* FOOTER */
 
 footer{
-    background:var(--dark);
+    background:var(--darker);
     color:white;
-    padding:55px 0 20px;
+    padding:60px 0 24px;
 }
 
 .footer-grid{
@@ -646,6 +1005,7 @@ footer{
 footer h3{
     margin-bottom:18px;
     color:var(--gold-light);
+    font-size:20px;
 }
 
 footer p,
@@ -657,17 +1017,18 @@ footer a{
 footer a{
     display:block;
     margin:10px 0;
+    transition:color .2s ease;
 }
 
 footer a:hover{
-    color:white;
+    color:var(--gold-light);
 }
 
 .copyright{
     text-align:center;
-    border-top:1px solid #243b5e;
-    padding-top:20px;
-    margin-top:40px;
+    border-top:1px solid #1c2f4d;
+    padding-top:22px;
+    margin-top:42px;
     font-size:13px;
     color:#9fb0c7;
 }
@@ -678,14 +1039,19 @@ footer a:hover{
     position:fixed;
     bottom:22px;
     right:22px;
-    background:#25d366;
+    background:#22c55e;
     color:white;
-    padding:13px 18px;
+    padding:13px 20px;
     border-radius:40px;
-    font-weight:bold;
+    font-weight:700;
     font-size:14px;
-    box-shadow:0 5px 20px rgba(0,0,0,.25);
+    box-shadow:0 8px 24px rgba(34,197,94,.38);
     z-index:2000;
+    transition:transform .25s ease;
+}
+
+.floating-whatsapp:hover{
+    transform:translateY(-3px);
 }
 
 /* MODAL */
@@ -693,7 +1059,8 @@ footer a:hover{
 .modal{
     position:fixed;
     inset:0;
-    background:rgba(12,28,54,.72);
+    background:rgba(9,21,41,.76);
+    backdrop-filter:blur(4px);
     z-index:3000;
     display:none;
     align-items:center;
@@ -703,18 +1070,20 @@ footer a:hover{
 
 .modal-content{
     background:white;
-    padding:30px;
+    padding:32px;
     width:100%;
     max-width:450px;
-    border-radius:8px;
+    border-radius:10px;
     position:relative;
+    border-top:4px solid var(--gold);
+    animation:fadeUp .35s ease;
 }
 
 .close-modal{
     position:absolute;
-    right:15px;
-    top:10px;
-    font-size:25px;
+    right:16px;
+    top:12px;
+    font-size:26px;
     background:none;
     color:var(--dark);
 }
@@ -722,15 +1091,16 @@ footer a:hover{
 .modal-content h2{
     color:var(--royal);
     margin-bottom:18px;
+    font-size:26px;
 }
 
 .modal-content input,
 .modal-content textarea{
     width:100%;
-    padding:12px;
+    padding:13px;
     margin-bottom:13px;
     border:1px solid #d2dceb;
-    border-radius:4px;
+    border-radius:6px;
     outline:none;
 }
 
@@ -738,13 +1108,15 @@ footer a:hover{
 
 .search-box{
     width:100%;
-    max-width:430px;
+    max-width:450px;
     display:block;
-    margin:0 auto 25px;
-    padding:13px 16px;
+    margin:0 auto 26px;
+    padding:14px 18px;
     border:1px solid #cbd7e8;
-    border-radius:4px;
+    border-radius:30px;
     outline:none;
+    font-size:14px;
+    box-shadow:0 4px 14px rgba(9,21,41,.04);
 }
 
 .search-box:focus{
@@ -802,7 +1174,7 @@ footer a:hover{
         padding:25px;
         flex-direction:column;
         align-items:flex-start;
-        box-shadow:0 10px 20px rgba(0,0,0,.1);
+        box-shadow:0 12px 24px rgba(0,0,0,.1);
     }
 
     .nav-links.show{
@@ -819,7 +1191,12 @@ footer a:hover{
     }
 
     .hero h1{
-        font-size:36px;
+        font-size:37px;
+    }
+
+    .hero-card-frame{
+        width:290px;
+        height:290px;
     }
 
     .trust-grid,
@@ -835,7 +1212,7 @@ footer a:hover{
 
     .section-heading h2,
     .cta h2{
-        font-size:28px;
+        font-size:30px;
     }
 }
 </style>
@@ -847,8 +1224,8 @@ footer a:hover{
 
 <div class="topbar">
 <div class="container">
-<span>Custom Rigid Boxes &amp; Luxury Packaging Manufacturer | Jaipur, India</span>
-<span>Direct B2B Enquiries: +91 6376716114</span>
+<span>Bespoke Rigid Boxes &amp; Luxury Packaging Manufacturer | Jaipur, India</span>
+<span>Direct B2B Enquiries: <strong>+91 6376716114</strong></span>
 </div>
 </div>
 
@@ -863,10 +1240,10 @@ footer a:hover{
 
 <ul class="nav-links" id="navLinks">
 <li><a href="#home">Home</a></li>
-<li><a href="#about">About Us</a></li>
+<li><a href="#variety">Box Varieties</a></li>
 <li><a href="#categories">Categories</a></li>
-<li><a href="#products">Our Products</a></li>
-<li><a href="#manufacturing">Manufacturing</a></li>
+<li><a href="#products">Catalogue</a></li>
+<li><a href="#about">About Us</a></li>
 <li><a href="#contact">Contact</a></li>
 </ul>
 
@@ -884,18 +1261,18 @@ footer a:hover{
 <div class="container hero-grid">
 
 <div class="hero-content">
-<small>Royal Rigid Packaging Solutions</small>
+<div class="hero-badge">✦ Bespoke Rigid Packaging ✦</div>
 
 <h1>
-Custom <span>Rigid Boxes</span> &amp; Jewellery Packaging
+Crafted <span>Rigid Boxes</span> &amp; Luxury Jewellery Packaging
 </h1>
 
 <p>
-Manufactured in Jaipur with precision Kappa board construction, magnetic flaps, sliding drawers, and custom velvet/foam inserts for jewellery brands, gifting, and retail businesses.
+Manufactured in Jaipur with heavy-duty Kappa board, concealed magnetic flaps, smooth sliding drawers, and tailored velvet inserts for fine jewellery, perfumes, and luxury gifting brands.
 </p>
 
 <div class="hero-buttons">
-<a href="#products" class="btn-primary">Explore All Sizes</a>
+<a href="#products" class="btn-primary">Explore Catalogue</a>
 <a href="#contact" class="btn-outline">Request Bulk Quote</a>
 </div>
 </div>
@@ -903,33 +1280,205 @@ Manufactured in Jaipur with precision Kappa board construction, magnetic flaps, 
 <div class="hero-showcase">
 <div class="hero-card-frame">
 <img src="https://ik.imagekit.io/6icmhvax8/4x4%20slider%20drower%20box.jpg" alt="Boxable Custom Rigid Drawer Box">
+<div class="hero-floating-tag">✦ SIGNATURE RIGID COLLECTION</div>
 </div>
 </div>
 
 </div>
 </section>
 
+<!-- SLIDING BOX VARIETY SECTION -->
+
+<div class="variety-slider-section" id="variety">
+<div class="variety-header reveal">
+<small>SIGNATURE STRUCTURES &amp; STYLES</small>
+<h2>Explore Our Box Varieties</h2>
+</div>
+
+<div class="marquee-wrapper">
+<div class="marquee-track">
+
+<!-- SET 1 -->
+<div class="variety-slide-card" onclick="selectCategory('Custom Boxes')">
+<div class="variety-slide-img">
+<img src="https://ik.imagekit.io/6icmhvax8/4x4%20slider%20drower%20box.jpg" alt="Slider Drawer Boxes">
+<span class="variety-slide-tag">SLIDER DRAWER</span>
+</div>
+<div class="variety-slide-body">
+<h4>Pull-Out Drawer Boxes</h4>
+<span>4×4 &amp; Custom Sizes</span>
+</div>
+</div>
+
+<div class="variety-slide-card" onclick="selectCategory('Custom Boxes')">
+<div class="variety-slide-img">
+<img src="https://ik.imagekit.io/6icmhvax8/3x3%20megnet%20flap_.jpg" alt="Magnetic Flap Boxes">
+<span class="variety-slide-tag">MAGNETIC FLAP</span>
+</div>
+<div class="variety-slide-body">
+<h4>Magnetic Closure Boxes</h4>
+<span>3×3, 3.25×2.5 &amp; 9×2</span>
+</div>
+</div>
+
+<div class="variety-slide-card" onclick="selectCategory('Custom Boxes')">
+<div class="variety-slide-img">
+<img src="https://ik.imagekit.io/6icmhvax8/3x3%20top%20bottom_.jpg" alt="Top & Bottom Rigid Boxes">
+<span class="variety-slide-tag">LID &amp; BASE</span>
+</div>
+<div class="variety-slide-body">
+<h4>Top &amp; Bottom Boxes</h4>
+<span>2×2, 3×3 &amp; Custom</span>
+</div>
+</div>
+
+<div class="variety-slide-card" onclick="selectCategory('Necklace Boxes')">
+<div class="variety-slide-img">
+<img src="https://ik.imagekit.io/6icmhvax8/Necklace%20box%207x8.jpg" alt="Necklace Boxes">
+<span class="variety-slide-tag">NECKLACE SERIES</span>
+</div>
+<div class="variety-slide-body">
+<h4>Luxury Necklace Boxes</h4>
+<span>7×8 &amp; 8×12 Bridal</span>
+</div>
+</div>
+
+<div class="variety-slide-card" onclick="selectCategory('Ring Boxes')">
+<div class="variety-slide-img">
+<img src="https://ik.imagekit.io/6icmhvax8/2x2%20ring%20box_.jpg" alt="Ring Boxes">
+<span class="variety-slide-tag">RING EDITION</span>
+</div>
+<div class="variety-slide-body">
+<h4>Velvet Insert Ring Boxes</h4>
+<span>2×2 Compact Rigid</span>
+</div>
+</div>
+
+<div class="variety-slide-card" onclick="selectCategory('Earring Boxes')">
+<div class="variety-slide-img">
+<img src="https://ik.imagekit.io/6icmhvax8/5x6%20pendant%20set%20box.jpg" alt="Pendant & Earring Boxes">
+<span class="variety-slide-tag">EARRING &amp; PENDANT</span>
+</div>
+<div class="variety-slide-body">
+<h4>Earring &amp; Pendant Boxes</h4>
+<span>3.25×2.5 &amp; 5×6 Sets</span>
+</div>
+</div>
+
+<div class="variety-slide-card" onclick="selectCategory('Bangle Boxes')">
+<div class="variety-slide-img">
+<img src="https://ik.imagekit.io/6icmhvax8/Single%20standing%20bangle%20box%202x3.5x2.75" alt="Standing Bangle Boxes">
+<span class="variety-slide-tag">BANGLE &amp; CHAIN</span>
+</div>
+<div class="variety-slide-body">
+<h4>Standing Bangle &amp; Chain</h4>
+<span>2×3.5×2.75 &amp; 9×2</span>
+</div>
+</div>
+
+<!-- SET 2 (SEAMLESS LOOP DUPLICATE) -->
+<div class="variety-slide-card" onclick="selectCategory('Custom Boxes')">
+<div class="variety-slide-img">
+<img src="https://ik.imagekit.io/6icmhvax8/4x4%20slider%20drower%20box.jpg" alt="Slider Drawer Boxes">
+<span class="variety-slide-tag">SLIDER DRAWER</span>
+</div>
+<div class="variety-slide-body">
+<h4>Pull-Out Drawer Boxes</h4>
+<span>4×4 &amp; Custom Sizes</span>
+</div>
+</div>
+
+<div class="variety-slide-card" onclick="selectCategory('Custom Boxes')">
+<div class="variety-slide-img">
+<img src="https://ik.imagekit.io/6icmhvax8/3x3%20megnet%20flap_.jpg" alt="Magnetic Flap Boxes">
+<span class="variety-slide-tag">MAGNETIC FLAP</span>
+</div>
+<div class="variety-slide-body">
+<h4>Magnetic Closure Boxes</h4>
+<span>3×3, 3.25×2.5 &amp; 9×2</span>
+</div>
+</div>
+
+<div class="variety-slide-card" onclick="selectCategory('Custom Boxes')">
+<div class="variety-slide-img">
+<img src="https://ik.imagekit.io/6icmhvax8/3x3%20top%20bottom_.jpg" alt="Top & Bottom Rigid Boxes">
+<span class="variety-slide-tag">LID &amp; BASE</span>
+</div>
+<div class="variety-slide-body">
+<h4>Top &amp; Bottom Boxes</h4>
+<span>2×2, 3×3 &amp; Custom</span>
+</div>
+</div>
+
+<div class="variety-slide-card" onclick="selectCategory('Necklace Boxes')">
+<div class="variety-slide-img">
+<img src="https://ik.imagekit.io/6icmhvax8/Necklace%20box%207x8.jpg" alt="Necklace Boxes">
+<span class="variety-slide-tag">NECKLACE SERIES</span>
+</div>
+<div class="variety-slide-body">
+<h4>Luxury Necklace Boxes</h4>
+<span>7×8 &amp; 8×12 Bridal</span>
+</div>
+</div>
+
+<div class="variety-slide-card" onclick="selectCategory('Ring Boxes')">
+<div class="variety-slide-img">
+<img src="https://ik.imagekit.io/6icmhvax8/2x2%20ring%20box_.jpg" alt="Ring Boxes">
+<span class="variety-slide-tag">RING EDITION</span>
+</div>
+<div class="variety-slide-body">
+<h4>Velvet Insert Ring Boxes</h4>
+<span>2×2 Compact Rigid</span>
+</div>
+</div>
+
+<div class="variety-slide-card" onclick="selectCategory('Earring Boxes')">
+<div class="variety-slide-img">
+<img src="https://ik.imagekit.io/6icmhvax8/5x6%20pendant%20set%20box.jpg" alt="Pendant & Earring Boxes">
+<span class="variety-slide-tag">EARRING &amp; PENDANT</span>
+</div>
+<div class="variety-slide-body">
+<h4>Earring &amp; Pendant Boxes</h4>
+<span>3.25×2.5 &amp; 5×6 Sets</span>
+</div>
+</div>
+
+<div class="variety-slide-card" onclick="selectCategory('Bangle Boxes')">
+<div class="variety-slide-img">
+<img src="https://ik.imagekit.io/6icmhvax8/Single%20standing%20bangle%20box%202x3.5x2.75" alt="Standing Bangle Boxes">
+<span class="variety-slide-tag">BANGLE &amp; CHAIN</span>
+</div>
+<div class="variety-slide-body">
+<h4>Standing Bangle &amp; Chain</h4>
+<span>2×3.5×2.75 &amp; 9×2</span>
+</div>
+</div>
+
+</div>
+</div>
+</div>
+
 <!-- TRUST -->
 
 <div class="trust">
 <div class="container trust-grid">
 
-<div class="trust-item">
+<div class="trust-item reveal">
 <h3>100%</h3>
-<p>Custom Sizes &amp; Branding</p>
+<p>Bespoke Sizes &amp; Foil Branding</p>
 </div>
 
-<div class="trust-item">
+<div class="trust-item reveal reveal-delay-1">
 <h3>Kappa Board</h3>
 <p>Heavy-Duty Rigid Structure</p>
 </div>
 
-<div class="trust-item">
+<div class="trust-item reveal reveal-delay-2">
 <h3>PAN India</h3>
 <p>Safe Bulk Dispatch</p>
 </div>
 
-<div class="trust-item">
+<div class="trust-item reveal reveal-delay-3">
 <h3>Direct B2B</h3>
 <p>Jaipur Manufacturing Unit</p>
 </div>
@@ -943,13 +1492,13 @@ Manufactured in Jaipur with precision Kappa board construction, magnetic flaps, 
 
 <div class="container">
 
-<div class="section-heading">
-<small>OUR COLLECTION</small>
-<h2>Explore By Box Style</h2>
-<p>Click any category to view matching rigid box sizes and designs.</p>
+<div class="section-heading reveal">
+<small>CURATED COLLECTION</small>
+<h2>Filter By Jewellery &amp; Box Style</h2>
+<p>Select a category below to explore matching dimensions and rigid box structures.</p>
 </div>
 
-<div class="category-grid">
+<div class="category-grid reveal">
 
 <div class="category-card" onclick="selectCategory('Ring Boxes')">
 <div class="category-icon">💍</div>
@@ -987,7 +1536,7 @@ Manufactured in Jaipur with precision Kappa board construction, magnetic flaps, 
 
 <div class="container">
 
-<div class="section-heading">
+<div class="section-heading reveal">
 <small>PRODUCT CATALOGUE</small>
 <h2>Custom Rigid &amp; Jewellery Boxes</h2>
 <p>Standard &amp; customizable sizes available for bulk orders (250+ / 500+ pcs).</p>
@@ -995,13 +1544,13 @@ Manufactured in Jaipur with precision Kappa board construction, magnetic flaps, 
 
 <input
 type="text"
-class="search-box"
+class="search-box reveal"
 id="productSearch"
 placeholder="Search by size or style (e.g. 4x4, magnetic, ring, necklace, drawer)..."
 oninput="searchProducts()"
 >
 
-<div class="product-controls">
+<div class="product-controls reveal">
 <button class="filter-btn active" onclick="filterProducts('All',this)">All Boxes (17)</button>
 <button class="filter-btn" onclick="filterProducts('Ring Boxes',this)">Ring Boxes</button>
 <button class="filter-btn" onclick="filterProducts('Earring Boxes',this)">Earring &amp; Pendant</button>
@@ -1013,7 +1562,7 @@ oninput="searchProducts()"
 <div class="product-grid" id="productGrid">
 
 <!-- 1 -->
-<div class="product-card" data-category="Custom Boxes">
+<div class="product-card reveal" data-category="Custom Boxes">
 <div class="product-image">
 <span class="size-badge">4 × 4 INCH</span>
 <img src="https://ik.imagekit.io/6icmhvax8/4x4%20slider%20drower%20box.jpg" alt="4x4 Slider Drawer Box" loading="lazy">
@@ -1029,7 +1578,7 @@ oninput="searchProducts()"
 </div>
 
 <!-- 2 -->
-<div class="product-card" data-category="Ring Boxes">
+<div class="product-card reveal" data-category="Ring Boxes">
 <div class="product-image">
 <span class="size-badge">2 × 2 INCH</span>
 <img src="https://ik.imagekit.io/6icmhvax8/2x2%20ring%20box.jpg" alt="2x2 Ring Box" loading="lazy">
@@ -1045,7 +1594,7 @@ oninput="searchProducts()"
 </div>
 
 <!-- 3 -->
-<div class="product-card" data-category="Ring Boxes">
+<div class="product-card reveal" data-category="Ring Boxes">
 <div class="product-image">
 <span class="size-badge">2 × 2 INCH</span>
 <img src="https://ik.imagekit.io/6icmhvax8/2x2%20ring%20box_.jpg" alt="2x2 Premium Ring Box" loading="lazy">
@@ -1061,7 +1610,7 @@ oninput="searchProducts()"
 </div>
 
 <!-- 4 -->
-<div class="product-card" data-category="Earring Boxes">
+<div class="product-card reveal" data-category="Earring Boxes">
 <div class="product-image">
 <span class="size-badge">3.25 × 2.5 INCH</span>
 <img src="https://ik.imagekit.io/6icmhvax8/3.25x2.5%20earing%20box.jpg" alt="3.25x2.5 Earring Box" loading="lazy">
@@ -1077,7 +1626,7 @@ oninput="searchProducts()"
 </div>
 
 <!-- 5 -->
-<div class="product-card" data-category="Earring Boxes">
+<div class="product-card reveal" data-category="Earring Boxes">
 <div class="product-image">
 <span class="size-badge">3.25 × 2.5 INCH</span>
 <img src="https://ik.imagekit.io/6icmhvax8/3.25x2.5%20earing%20box_.jpg" alt="3.25x2.5 Luxury Earring Box" loading="lazy">
@@ -1093,7 +1642,7 @@ oninput="searchProducts()"
 </div>
 
 <!-- 6 -->
-<div class="product-card" data-category="Earring Boxes">
+<div class="product-card reveal" data-category="Earring Boxes">
 <div class="product-image">
 <span class="size-badge">3.25 × 2.5 INCH</span>
 <img src="https://ik.imagekit.io/6icmhvax8/Earing%20box%203.25x2.5" alt="Earring Box 3.25x2.5" loading="lazy">
@@ -1109,7 +1658,7 @@ oninput="searchProducts()"
 </div>
 
 <!-- 7 -->
-<div class="product-card" data-category="Earring Boxes">
+<div class="product-card reveal" data-category="Earring Boxes">
 <div class="product-image">
 <span class="size-badge">5 × 6 INCH</span>
 <img src="https://ik.imagekit.io/6icmhvax8/5x6%20pendant%20set%20box.jpg" alt="5x6 Pendant Set Box" loading="lazy">
@@ -1125,7 +1674,7 @@ oninput="searchProducts()"
 </div>
 
 <!-- 8 -->
-<div class="product-card" data-category="Necklace Boxes">
+<div class="product-card reveal" data-category="Necklace Boxes">
 <div class="product-image">
 <span class="size-badge">7 × 8 INCH</span>
 <img src="https://ik.imagekit.io/6icmhvax8/Necklace%20box%207x8.jpg" alt="Necklace Box 7x8" loading="lazy">
@@ -1141,7 +1690,7 @@ oninput="searchProducts()"
 </div>
 
 <!-- 9 -->
-<div class="product-card" data-category="Necklace Boxes">
+<div class="product-card reveal" data-category="Necklace Boxes">
 <div class="product-image">
 <span class="size-badge">8 × 12 INCH</span>
 <img src="https://ik.imagekit.io/6icmhvax8/Haram%20box%208x12_.jpg" alt="Haram Box 8x12" loading="lazy">
@@ -1157,7 +1706,7 @@ oninput="searchProducts()"
 </div>
 
 <!-- 10 -->
-<div class="product-card" data-category="Bangle Boxes">
+<div class="product-card reveal" data-category="Bangle Boxes">
 <div class="product-image">
 <span class="size-badge">2 × 3.5 × 2.75 INCH</span>
 <img src="https://ik.imagekit.io/6icmhvax8/Single%20standing%20bangle%20box%202x3.5x2.75" alt="Single Standing Bangle Box 2x3.5x2.75" loading="lazy">
@@ -1173,7 +1722,7 @@ oninput="searchProducts()"
 </div>
 
 <!-- 11 -->
-<div class="product-card" data-category="Bangle Boxes">
+<div class="product-card reveal" data-category="Bangle Boxes">
 <div class="product-image">
 <span class="size-badge">9 × 2 INCH</span>
 <img src="https://ik.imagekit.io/6icmhvax8/9x2%20small%20chain%20box_.jpg" alt="9x2 Small Chain Box" loading="lazy">
@@ -1189,7 +1738,7 @@ oninput="searchProducts()"
 </div>
 
 <!-- 12 -->
-<div class="product-card" data-category="Custom Boxes">
+<div class="product-card reveal" data-category="Custom Boxes">
 <div class="product-image">
 <span class="size-badge">3 × 3 INCH</span>
 <img src="https://ik.imagekit.io/6icmhvax8/3x3%20megnet%20flap_.jpg" alt="3x3 Magnetic Flap Box" loading="lazy">
@@ -1205,7 +1754,7 @@ oninput="searchProducts()"
 </div>
 
 <!-- 13 -->
-<div class="product-card" data-category="Custom Boxes">
+<div class="product-card reveal" data-category="Custom Boxes">
 <div class="product-image">
 <span class="size-badge">3.25 × 2.5 INCH</span>
 <img src="https://ik.imagekit.io/6icmhvax8/3.25x2.5%20megnet%20flap_.jpg" alt="3.25x2.5 Magnetic Flap Box" loading="lazy">
@@ -1221,7 +1770,7 @@ oninput="searchProducts()"
 </div>
 
 <!-- 14 -->
-<div class="product-card" data-category="Custom Boxes">
+<div class="product-card reveal" data-category="Custom Boxes">
 <div class="product-image">
 <span class="size-badge">9 × 2 INCH</span>
 <img src="https://ik.imagekit.io/6icmhvax8/9x2%20megnet%20flap_.jpg" alt="9x2 Magnetic Flap Box" loading="lazy">
@@ -1237,7 +1786,7 @@ oninput="searchProducts()"
 </div>
 
 <!-- 15 -->
-<div class="product-card" data-category="Custom Boxes">
+<div class="product-card reveal" data-category="Custom Boxes">
 <div class="product-image">
 <span class="size-badge">2 × 2 INCH</span>
 <img src="https://ik.imagekit.io/6icmhvax8/2x2%20top%20bottom_.jpg" alt="2x2 Top Bottom Box" loading="lazy">
@@ -1253,7 +1802,7 @@ oninput="searchProducts()"
 </div>
 
 <!-- 16 -->
-<div class="product-card" data-category="Custom Boxes">
+<div class="product-card reveal" data-category="Custom Boxes">
 <div class="product-image">
 <span class="size-badge">3 × 3 INCH</span>
 <img src="https://ik.imagekit.io/6icmhvax8/3x3%20top%20bottom_.jpg" alt="3x3 Top Bottom Box" loading="lazy">
@@ -1269,7 +1818,7 @@ oninput="searchProducts()"
 </div>
 
 <!-- 17 -->
-<div class="product-card" data-category="Custom Boxes">
+<div class="product-card reveal" data-category="Custom Boxes">
 <div class="product-image">
 <span class="size-badge">3 × 3 INCH</span>
 <img src="https://ik.imagekit.io/6icmhvax8/3x3%20top%20bottom_(1).jpg" alt="3x3 Top Bottom Box Variant" loading="lazy">
@@ -1294,11 +1843,11 @@ oninput="searchProducts()"
 
 <div class="container about-grid">
 
-<div class="about-visual">
+<div class="about-visual reveal">
 <img src="https://ik.imagekit.io/6icmhvax8/Necklace%20box%207x8.jpg" alt="Boxable Packaging Jaipur Manufacturing">
 </div>
 
-<div class="about-content">
+<div class="about-content reveal reveal-delay-1">
 
 <small>ABOUT BOXABLE PACKAGING</small>
 
@@ -1320,7 +1869,7 @@ From compact 2×2 ring boxes to 8×12 bridal haram boxes, magnetic flap closures
 <li><span>✓</span> PAN India &amp; Export Shipping Support</li>
 </ul>
 
-<a href="#contact" class="btn-primary" style="display:inline-block;margin-top:20px">
+<a href="#contact" class="btn-primary" style="display:inline-block;margin-top:22px">
 Request Custom Sample / Quote
 </a>
 
@@ -1335,27 +1884,27 @@ Request Custom Sample / Quote
 
 <div class="container">
 
-<div class="section-heading">
+<div class="section-heading reveal">
 <small>OUR CAPABILITIES</small>
-<h2>Custom Manufacturing Solutions</h2>
+<h2>Bespoke Manufacturing Solutions</h2>
 <p>End-to-end rigid box production tailored to your brand specifications.</p>
 </div>
 
 <div class="manufacturing-grid">
 
-<div class="manufacturing-card">
+<div class="manufacturing-card reveal">
 <div style="font-size:40px">📦</div>
 <h3>Custom Box Sizes</h3>
 <p>Top-and-bottom, magnetic flap, and drawer/slider styles built to your exact dimensions.</p>
 </div>
 
-<div class="manufacturing-card">
+<div class="manufacturing-card reveal reveal-delay-1">
 <div style="font-size:40px">🎨</div>
-<h3>Premium Finishing</h3>
+<h3>Luxury Finishing</h3>
 <p>Imported textured papers, matte/gloss lamination, and metallic foil logo stamping.</p>
 </div>
 
-<div class="manufacturing-card">
+<div class="manufacturing-card reveal reveal-delay-2">
 <div style="font-size:40px">✨</div>
 <h3>Custom Interiors</h3>
 <p>High-density EVA foam and soft velvet inserts cut specifically for rings, earrings, and sets.</p>
@@ -1370,9 +1919,9 @@ Request Custom Sample / Quote
 
 <section class="cta">
 
-<div class="container">
+<div class="container reveal">
 
-<h2>Need Custom Rigid Boxes For Your Brand?</h2>
+<h2>Elevate Your Brand With Bespoke Rigid Boxes</h2>
 
 <p>Share your box dimensions and quantity on WhatsApp for fast factory-direct pricing.</p>
 
@@ -1387,7 +1936,7 @@ Request Custom Sample / Quote
 
 <div class="container">
 
-<div class="section-heading">
+<div class="section-heading reveal">
 <small>GET IN TOUCH</small>
 <h2>Let's Discuss Your Packaging Requirements</h2>
 <p>Direct manufacturer enquiries for bulk rigid box orders.</p>
@@ -1395,7 +1944,7 @@ Request Custom Sample / Quote
 
 <div class="contact-grid">
 
-<div class="contact-info">
+<div class="contact-info reveal">
 
 <h3>Contact Boxable Packaging</h3>
 
@@ -1416,7 +1965,7 @@ Chat On WhatsApp
 
 </div>
 
-<form class="contact-form" id="contactForm">
+<form class="contact-form reveal reveal-delay-1" id="contactForm">
 
 <input type="text" id="name" placeholder="Your Name" required>
 
@@ -1472,8 +2021,8 @@ Custom rigid box and luxury jewellery packaging manufacturer based in Jaipur, Ra
 <div>
 <h3>Quick Links</h3>
 <a href="#home">Home</a>
-<a href="#about">About Us</a>
-<a href="#products">Our Products</a>
+<a href="#variety">Box Varieties</a>
+<a href="#products">Catalogue</a>
 <a href="#contact">Contact</a>
 </div>
 
@@ -1537,6 +2086,21 @@ Send Enquiry On WhatsApp
 
 <script>
 
+/* SCROLL REVEAL ANIMATION */
+
+const revealElements=document.querySelectorAll(".reveal");
+
+const revealObserver=new IntersectionObserver((entries)=>{
+    entries.forEach(entry=>{
+        if(entry.isIntersecting){
+            entry.target.classList.add("active");
+            revealObserver.unobserve(entry.target);
+        }
+    });
+},{threshold:0.12});
+
+revealElements.forEach(el=>revealObserver.observe(el));
+
 /* MOBILE MENU */
 
 function toggleMenu(){
@@ -1564,10 +2128,11 @@ function filterProducts(category,button){
     const cards=document.querySelectorAll(".product-card");
 
     cards.forEach(card=>{
-        card.style.display=
-        category==="All" ||
-        card.dataset.category===category
-        ? "flex":"none";
+        const show=category==="All" || card.dataset.category===category;
+        card.style.display=show ? "flex":"none";
+        if(show){
+            card.classList.add("active");
+        }
     });
 
     document.querySelectorAll(".filter-btn").forEach(btn=>{
@@ -1588,8 +2153,11 @@ function searchProducts(){
     document.querySelectorAll(".product-card").forEach(card=>{
 
         const text=card.innerText.toLowerCase();
-
-        card.style.display=text.includes(query)?"flex":"none";
+        const show=text.includes(query);
+        card.style.display=show?"flex":"none";
+        if(show){
+            card.classList.add("active");
+        }
 
     });
 
