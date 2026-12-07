@@ -713,4 +713,1052 @@ footer a:hover{
 .modal{
     position:fixed;
     inset:0;
-    background:rgba(12,27,51,.72
+    background:rgba(12,27,51,.72);
+    z-index:3000;
+    display:none;
+    align-items:center;
+    justify-content:center;
+    padding:20px;
+}
+
+.modal-content{
+    background:white;
+    padding:30px;
+    width:100%;
+    max-width:450px;
+    border-radius:8px;
+    position:relative;
+}
+
+.close-modal{
+    position:absolute;
+    right:15px;
+    top:10px;
+    font-size:25px;
+    background:none;
+    color:var(--dark);
+}
+
+.modal-content h2{
+    color:var(--royal);
+    margin-bottom:18px;
+}
+
+.modal-content input,
+.modal-content textarea{
+    width:100%;
+    padding:12px;
+    margin-bottom:13px;
+    border:1px solid #d2dceb;
+    border-radius:4px;
+    outline:none;
+}
+
+/* SEARCH */
+
+.search-box{
+    width:100%;
+    max-width:430px;
+    display:block;
+    margin:0 auto 25px;
+    padding:13px 16px;
+    border:1px solid #cbd7e8;
+    border-radius:4px;
+    outline:none;
+}
+
+.search-box:focus{
+    border-color:var(--royal);
+}
+
+/* RESPONSIVE */
+
+@media(max-width:960px){
+    .hero-grid{
+        grid-template-columns:1fr;
+        text-align:center;
+    }
+
+    .hero p{
+        margin:0 auto 30px;
+    }
+
+    .hero-buttons{
+        justify-content:center;
+    }
+
+    .category-grid{
+        grid-template-columns:repeat(3,1fr);
+    }
+
+    .product-grid{
+        grid-template-columns:repeat(2,1fr);
+    }
+
+    .about-grid,
+    .contact-grid{
+        grid-template-columns:1fr;
+    }
+}
+
+@media(max-width:680px){
+    .topbar .container{
+        justify-content:center;
+        text-align:center;
+    }
+
+    .nav-links{
+        display:none;
+        position:absolute;
+        top:84px;
+        left:0;
+        width:100%;
+        background:white;
+        padding:25px;
+        flex-direction:column;
+        align-items:flex-start;
+        box-shadow:0 10px 20px rgba(0,0,0,.1);
+    }
+
+    .nav-links.show{
+        display:flex;
+    }
+
+    .menu-toggle{
+        display:block;
+    }
+
+    .nav-btn{
+        display:none;
+    }
+
+    .download-btn{
+        padding:9px 11px;
+        font-size:12px;
+    }
+
+    .floating-actions{
+        flex-direction:column;
+        align-items:flex-end;
+    }
+
+    .hero h1{
+        font-size:36px;
+    }
+
+    .trust-grid,
+    .category-grid{
+        grid-template-columns:repeat(2,1fr);
+    }
+
+    .product-grid,
+    .manufacturing-grid,
+    .footer-grid{
+        grid-template-columns:1fr;
+    }
+
+    .section-heading h2,
+    .cta h2{
+        font-size:28px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- TOP BAR -->
+
+<div class="topbar">
+<div class="container">
+<span>Custom Rigid Boxes &amp; Luxury Packaging Manufacturer | Jaipur, India</span>
+<span>Direct B2B Enquiries: +91 9521400994</span>
+</div>
+</div>
+
+<!-- HEADER -->
+
+<header>
+<div class="container navbar">
+
+<a href="#" class="logo-wrap" aria-label="Boxable Packaging Home">
+<svg class="logo-svg" viewBox="0 0 265 64" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="boxableSilver" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#142f59"/>
+      <stop offset="50%" stop-color="#275296"/>
+      <stop offset="100%" stop-color="#0c1b33"/>
+    </linearGradient>
+    <linearGradient id="boxableGold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#e5c88b"/>
+      <stop offset="100%" stop-color="#b6914f"/>
+    </linearGradient>
+  </defs>
+  <!-- Box Emblem -->
+  <polygon points="28,10 50,21 28,32 6,21" fill="url(#boxableGold)"/>
+  <polygon points="6,21 28,32 28,54 6,43" fill="url(#boxableSilver)"/>
+  <polygon points="50,21 28,32 28,54 50,43" fill="#1b3f77"/>
+  <!-- Brand Wordmark -->
+  <text x="62" y="38" font-family="Arial, Helvetica, sans-serif" font-weight="900" font-size="31" letter-spacing="2" fill="url(#boxableSilver)">BOXABLE</text>
+  <text x="64" y="53" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="10" letter-spacing="6.5" fill="#9a7b42">PACKAGING</text>
+</svg>
+</a>
+
+<ul class="nav-links" id="navLinks">
+<li><a href="#home">Home</a></li>
+<li><a href="#about">About Us</a></li>
+<li><a href="#categories">Categories</a></li>
+<li><a href="#products">Our Products</a></li>
+<li><a href="#manufacturing">Manufacturing</a></li>
+<li><a href="#contact">Contact</a></li>
+</ul>
+
+<div class="header-actions">
+<button type="button" class="download-btn" onclick="downloadHtmlFile()">Download HTML</button>
+<a class="nav-btn" href="#contact">Get A Quote</a>
+<button type="button" class="menu-toggle" onclick="toggleMenu()">☰</button>
+</div>
+
+</div>
+</header>
+
+<!-- HERO -->
+
+<section class="hero" id="home">
+<div class="container hero-grid">
+
+<div class="hero-content">
+<small>Royal Rigid Packaging Solutions</small>
+
+<h1>
+Custom <span>Rigid Boxes</span> &amp; Jewellery Packaging
+</h1>
+
+<p>
+Manufactured in Jaipur with precision Kappa board construction, magnetic flaps, sliding drawers, and custom velvet/foam inserts for jewellery brands, gifting, and retail businesses.
+</p>
+
+<div class="hero-buttons">
+<a href="#products" class="btn-primary">Explore All Sizes</a>
+<a href="#contact" class="btn-outline">Request Bulk Quote</a>
+</div>
+</div>
+
+<div class="hero-showcase">
+<div class="hero-card-frame">
+<img src="https://ik.imagekit.io/6icmhvax8/4x4%20slider%20drower%20box.jpg" alt="Boxable Custom Rigid Drawer Box">
+</div>
+</div>
+
+</div>
+</section>
+
+<!-- TRUST -->
+
+<div class="trust">
+<div class="container trust-grid">
+
+<div class="trust-item">
+<h3>100%</h3>
+<p>Custom Sizes &amp; Branding</p>
+</div>
+
+<div class="trust-item">
+<h3>Kappa Board</h3>
+<p>Heavy-Duty Rigid Structure</p>
+</div>
+
+<div class="trust-item">
+<h3>PAN India</h3>
+<p>Safe Bulk Dispatch</p>
+</div>
+
+<div class="trust-item">
+<h3>Direct B2B</h3>
+<p>Jaipur Manufacturing Unit</p>
+</div>
+
+</div>
+</div>
+
+<!-- CATEGORIES -->
+
+<section id="categories">
+
+<div class="container">
+
+<div class="section-heading">
+<small>OUR COLLECTION</small>
+<h2>Explore By Box Style</h2>
+<p>Click any category to view matching rigid box sizes and designs.</p>
+</div>
+
+<div class="category-grid">
+
+<div class="category-card" onclick="selectCategory('Ring Boxes')">
+<div class="category-icon">💍</div>
+<h3>Ring Boxes</h3>
+</div>
+
+<div class="category-card" onclick="selectCategory('Earring Boxes')">
+<div class="category-icon">✨</div>
+<h3>Earring &amp; Pendant</h3>
+</div>
+
+<div class="category-card" onclick="selectCategory('Necklace Boxes')">
+<div class="category-icon">📿</div>
+<h3>Necklace &amp; Haram</h3>
+</div>
+
+<div class="category-card" onclick="selectCategory('Bangle Boxes')">
+<div class="category-icon">💎</div>
+<h3>Bangle &amp; Chain</h3>
+</div>
+
+<div class="category-card" onclick="selectCategory('Custom Boxes')">
+<div class="category-icon">🎁</div>
+<h3>Magnetic &amp; Drawer</h3>
+</div>
+
+</div>
+
+</div>
+</section>
+
+<!-- PRODUCTS -->
+
+<section class="products-section" id="products">
+
+<div class="container">
+
+<div class="section-heading">
+<small>PRODUCT CATALOGUE</small>
+<h2>Custom Rigid &amp; Jewellery Boxes</h2>
+<p>Standard &amp; customizable sizes available for bulk orders (250+ / 500+ pcs).</p>
+</div>
+
+<input
+type="text"
+class="search-box"
+id="productSearch"
+placeholder="Search by size or style (e.g. 4x4, magnetic, ring, necklace, drawer)..."
+oninput="searchProducts()"
+>
+
+<div class="product-controls">
+<button class="filter-btn active" onclick="filterProducts('All',this)">All Boxes (17)</button>
+<button class="filter-btn" onclick="filterProducts('Ring Boxes',this)">Ring Boxes</button>
+<button class="filter-btn" onclick="filterProducts('Earring Boxes',this)">Earring &amp; Pendant</button>
+<button class="filter-btn" onclick="filterProducts('Necklace Boxes',this)">Necklace &amp; Haram</button>
+<button class="filter-btn" onclick="filterProducts('Bangle Boxes',this)">Bangle &amp; Chain</button>
+<button class="filter-btn" onclick="filterProducts('Custom Boxes',this)">Magnetic, Slider &amp; Top-Bottom</button>
+</div>
+
+<div class="product-grid" id="productGrid">
+
+<!-- 1 -->
+<div class="product-card" data-category="Custom Boxes">
+<div class="product-image">
+<span class="size-badge">4 × 4 INCH</span>
+<img src="https://ik.imagekit.io/6icmhvax8/4x4%20slider%20drower%20box.jpg" alt="4x4 Slider Drawer Box" loading="lazy">
+</div>
+<div class="product-info">
+<h3>4×4 Slider Drawer Box</h3>
+<p>Smooth pull-out rigid drawer box with outer sleeve, ideal for jewellery sets &amp; gifting.</p>
+<div class="product-actions">
+<button class="enquire-btn" onclick="openEnquiry('4x4 Slider Drawer Box')">Enquire Now</button>
+<button class="whatsapp-btn" onclick="whatsappProduct('4x4 Slider Drawer Box')">WhatsApp</button>
+</div>
+</div>
+</div>
+
+<!-- 2 -->
+<div class="product-card" data-category="Ring Boxes">
+<div class="product-image">
+<span class="size-badge">2 × 2 INCH</span>
+<img src="https://ik.imagekit.io/6icmhvax8/2x2%20ring%20box.jpg" alt="2x2 Ring Box" loading="lazy">
+</div>
+<div class="product-info">
+<h3>2×2 Classic Ring Box</h3>
+<p>Compact rigid ring box with snug velvet/foam ring slot and custom logo printing.</p>
+<div class="product-actions">
+<button class="enquire-btn" onclick="openEnquiry('2x2 Classic Ring Box')">Enquire Now</button>
+<button class="whatsapp-btn" onclick="whatsappProduct('2x2 Classic Ring Box')">WhatsApp</button>
+</div>
+</div>
+</div>
+
+<!-- 3 -->
+<div class="product-card" data-category="Ring Boxes">
+<div class="product-image">
+<span class="size-badge">2 × 2 INCH</span>
+<img src="https://ik.imagekit.io/6icmhvax8/2x2%20ring%20box_.jpg" alt="2x2 Premium Ring Box" loading="lazy">
+</div>
+<div class="product-info">
+<h3>2×2 Premium Ring Box (Edition II)</h3>
+<p>Luxury rigid ring presentation box with cushioned insert for 925 silver &amp; fine rings.</p>
+<div class="product-actions">
+<button class="enquire-btn" onclick="openEnquiry('2x2 Premium Ring Box (Edition II)')">Enquire Now</button>
+<button class="whatsapp-btn" onclick="whatsappProduct('2x2 Premium Ring Box (Edition II)')">WhatsApp</button>
+</div>
+</div>
+</div>
+
+<!-- 4 -->
+<div class="product-card" data-category="Earring Boxes">
+<div class="product-image">
+<span class="size-badge">3.25 × 2.5 INCH</span>
+<img src="https://ik.imagekit.io/6icmhvax8/3.25x2.5%20earing%20box.jpg" alt="3.25x2.5 Earring Box" loading="lazy">
+</div>
+<div class="product-info">
+<h3>3.25×2.5 Earring Box</h3>
+<p>Tailored rigid box with precision earring pad for studs, jhumkas, and drop earrings.</p>
+<div class="product-actions">
+<button class="enquire-btn" onclick="openEnquiry('3.25x2.5 Earring Box')">Enquire Now</button>
+<button class="whatsapp-btn" onclick="whatsappProduct('3.25x2.5 Earring Box')">WhatsApp</button>
+</div>
+</div>
+</div>
+
+<!-- 5 -->
+<div class="product-card" data-category="Earring Boxes">
+<div class="product-image">
+<span class="size-badge">3.25 × 2.5 INCH</span>
+<img src="https://ik.imagekit.io/6icmhvax8/3.25x2.5%20earing%20box_.jpg" alt="3.25x2.5 Luxury Earring Box" loading="lazy">
+</div>
+<div class="product-info">
+<h3>3.25×2.5 Luxury Earring Box</h3>
+<p>Textured paper wrap rigid box with custom interior insert and brand foil stamping.</p>
+<div class="product-actions">
+<button class="enquire-btn" onclick="openEnquiry('3.25x2.5 Luxury Earring Box')">Enquire Now</button>
+<button class="whatsapp-btn" onclick="whatsappProduct('3.25x2.5 Luxury Earring Box')">WhatsApp</button>
+</div>
+</div>
+</div>
+
+<!-- 6 -->
+<div class="product-card" data-category="Earring Boxes">
+<div class="product-image">
+<span class="size-badge">3.25 × 2.5 INCH</span>
+<img src="https://ik.imagekit.io/6icmhvax8/Earing%20box%203.25x2.5" alt="Earring Box 3.25x2.5" loading="lazy">
+</div>
+<div class="product-info">
+<h3>3.25×2.5 Designer Earring Box</h3>
+<p>Sturdy Kappa board construction with smooth matte finish and soft insert pad.</p>
+<div class="product-actions">
+<button class="enquire-btn" onclick="openEnquiry('3.25x2.5 Designer Earring Box')">Enquire Now</button>
+<button class="whatsapp-btn" onclick="whatsappProduct('3.25x2.5 Designer Earring Box')">WhatsApp</button>
+</div>
+</div>
+</div>
+
+<!-- 7 -->
+<div class="product-card" data-category="Earring Boxes">
+<div class="product-image">
+<span class="size-badge">5 × 6 INCH</span>
+<img src="https://ik.imagekit.io/6icmhvax8/5x6%20pendant%20set%20box.jpg" alt="5x6 Pendant Set Box" loading="lazy">
+</div>
+<div class="product-info">
+<h3>5×6 Pendant Set Box</h3>
+<p>Medium rigid box engineered to hold matching pendant and earring sets securely.</p>
+<div class="product-actions">
+<button class="enquire-btn" onclick="openEnquiry('5x6 Pendant Set Box')">Enquire Now</button>
+<button class="whatsapp-btn" onclick="whatsappProduct('5x6 Pendant Set Box')">WhatsApp</button>
+</div>
+</div>
+</div>
+
+<!-- 8 -->
+<div class="product-card" data-category="Necklace Boxes">
+<div class="product-image">
+<span class="size-badge">7 × 8 INCH</span>
+<img src="https://ik.imagekit.io/6icmhvax8/Necklace%20box%207x8.jpg" alt="Necklace Box 7x8" loading="lazy">
+</div>
+<div class="product-info">
+<h3>7×8 Necklace Box</h3>
+<p>Spacious luxury necklace rigid box with custom-cut velvet pad for statement pieces.</p>
+<div class="product-actions">
+<button class="enquire-btn" onclick="openEnquiry('7x8 Necklace Box')">Enquire Now</button>
+<button class="whatsapp-btn" onclick="whatsappProduct('7x8 Necklace Box')">WhatsApp</button>
+</div>
+</div>
+</div>
+
+<!-- 9 -->
+<div class="product-card" data-category="Necklace Boxes">
+<div class="product-image">
+<span class="size-badge">8 × 12 INCH</span>
+<img src="https://ik.imagekit.io/6icmhvax8/Haram%20box%208x12_.jpg" alt="Haram Box 8x12" loading="lazy">
+</div>
+<div class="product-info">
+<h3>8×12 Bridal Haram Box</h3>
+<p>Large-format rigid box built for heavy bridal necklaces, harams, and full jewellery sets.</p>
+<div class="product-actions">
+<button class="enquire-btn" onclick="openEnquiry('8x12 Bridal Haram Box')">Enquire Now</button>
+<button class="whatsapp-btn" onclick="whatsappProduct('8x12 Bridal Haram Box')">WhatsApp</button>
+</div>
+</div>
+</div>
+
+<!-- 10 -->
+<div class="product-card" data-category="Bangle Boxes">
+<div class="product-image">
+<span class="size-badge">2 × 3.5 × 2.75 INCH</span>
+<img src="https://ik.imagekit.io/6icmhvax8/Single%20standing%20bangle%20box%202x3.5x2.75" alt="Single Standing Bangle Box 2x3.5x2.75" loading="lazy">
+</div>
+<div class="product-info">
+<h3>Single Standing Bangle Box (2×3.5×2.75)</h3>
+<p>Upright rigid bangle &amp; bracelet box with cushioned roll holder for showroom display.</p>
+<div class="product-actions">
+<button class="enquire-btn" onclick="openEnquiry('Single Standing Bangle Box (2x3.5x2.75)')">Enquire Now</button>
+<button class="whatsapp-btn" onclick="whatsappProduct('Single Standing Bangle Box (2x3.5x2.75)')">WhatsApp</button>
+</div>
+</div>
+</div>
+
+<!-- 11 -->
+<div class="product-card" data-category="Bangle Boxes">
+<div class="product-image">
+<span class="size-badge">9 × 2 INCH</span>
+<img src="https://ik.imagekit.io/6icmhvax8/9x2%20small%20chain%20box_.jpg" alt="9x2 Small Chain Box" loading="lazy">
+</div>
+<div class="product-info">
+<h3>9×2 Chain &amp; Bracelet Box</h3>
+<p>Sleek elongated rigid box designed for chains, mangalsutras, and delicate bracelets.</p>
+<div class="product-actions">
+<button class="enquire-btn" onclick="openEnquiry('9x2 Chain & Bracelet Box')">Enquire Now</button>
+<button class="whatsapp-btn" onclick="whatsappProduct('9x2 Chain & Bracelet Box')">WhatsApp</button>
+</div>
+</div>
+</div>
+
+<!-- 12 -->
+<div class="product-card" data-category="Custom Boxes">
+<div class="product-image">
+<span class="size-badge">3 × 3 INCH</span>
+<img src="https://ik.imagekit.io/6icmhvax8/3x3%20megnet%20flap_.jpg" alt="3x3 Magnetic Flap Box" loading="lazy">
+</div>
+<div class="product-info">
+<h3>3×3 Magnetic Flap Box</h3>
+<p>Concealed magnetic closure rigid box with crisp folding edges and custom branding.</p>
+<div class="product-actions">
+<button class="enquire-btn" onclick="openEnquiry('3x3 Magnetic Flap Box')">Enquire Now</button>
+<button class="whatsapp-btn" onclick="whatsappProduct('3x3 Magnetic Flap Box')">WhatsApp</button>
+</div>
+</div>
+</div>
+
+<!-- 13 -->
+<div class="product-card" data-category="Custom Boxes">
+<div class="product-image">
+<span class="size-badge">3.25 × 2.5 INCH</span>
+<img src="https://ik.imagekit.io/6icmhvax8/3.25x2.5%20megnet%20flap_.jpg" alt="3.25x2.5 Magnetic Flap Box" loading="lazy">
+</div>
+<div class="product-info">
+<h3>3.25×2.5 Magnetic Flap Box</h3>
+<p>Book-style magnetic rigid box suitable for earrings, pendants, and luxury gifting.</p>
+<div class="product-actions">
+<button class="enquire-btn" onclick="openEnquiry('3.25x2.5 Magnetic Flap Box')">Enquire Now</button>
+<button class="whatsapp-btn" onclick="whatsappProduct('3.25x2.5 Magnetic Flap Box')">WhatsApp</button>
+</div>
+</div>
+</div>
+
+<!-- 14 -->
+<div class="product-card" data-category="Custom Boxes">
+<div class="product-image">
+<span class="size-badge">9 × 2 INCH</span>
+<img src="https://ik.imagekit.io/6icmhvax8/9x2%20megnet%20flap_.jpg" alt="9x2 Magnetic Flap Box" loading="lazy">
+</div>
+<div class="product-info">
+<h3>9×2 Magnetic Flap Chain Box</h3>
+<p>Long magnetic closure rigid box for chains, pens, watches, and slim gift items.</p>
+<div class="product-actions">
+<button class="enquire-btn" onclick="openEnquiry('9x2 Magnetic Flap Chain Box')">Enquire Now</button>
+<button class="whatsapp-btn" onclick="whatsappProduct('9x2 Magnetic Flap Chain Box')">WhatsApp</button>
+</div>
+</div>
+</div>
+
+<!-- 15 -->
+<div class="product-card" data-category="Custom Boxes">
+<div class="product-image">
+<span class="size-badge">2 × 2 INCH</span>
+<img src="https://ik.imagekit.io/6icmhvax8/2x2%20top%20bottom_.jpg" alt="2x2 Top Bottom Box" loading="lazy">
+</div>
+<div class="product-info">
+<h3>2×2 Top &amp; Bottom Rigid Box</h3>
+<p>Classic lid-and-base rigid box with clean corners and customizable paper textures.</p>
+<div class="product-actions">
+<button class="enquire-btn" onclick="openEnquiry('2x2 Top & Bottom Rigid Box')">Enquire Now</button>
+<button class="whatsapp-btn" onclick="whatsappProduct('2x2 Top & Bottom Rigid Box')">WhatsApp</button>
+</div>
+</div>
+</div>
+
+<!-- 16 -->
+<div class="product-card" data-category="Custom Boxes">
+<div class="product-image">
+<span class="size-badge">3 × 3 INCH</span>
+<img src="https://ik.imagekit.io/6icmhvax8/3x3%20top%20bottom_.jpg" alt="3x3 Top Bottom Box" loading="lazy">
+</div>
+<div class="product-info">
+<h3>3×3 Top &amp; Bottom Rigid Box</h3>
+<p>All-purpose square lid-and-base rigid packaging for jewellery, candles, and gifts.</p>
+<div class="product-actions">
+<button class="enquire-btn" onclick="openEnquiry('3x3 Top & Bottom Rigid Box')">Enquire Now</button>
+<button class="whatsapp-btn" onclick="whatsappProduct('3x3 Top & Bottom Rigid Box')">WhatsApp</button>
+</div>
+</div>
+</div>
+
+<!-- 17 -->
+<div class="product-card" data-category="Custom Boxes">
+<div class="product-image">
+<span class="size-badge">3 × 3 INCH</span>
+<img src="https://ik.imagekit.io/6icmhvax8/3x3%20top%20bottom_(1).jpg" alt="3x3 Top Bottom Box Variant" loading="lazy">
+</div>
+<div class="product-info">
+<h3>3×3 Top &amp; Bottom Rigid Box (Style B)</h3>
+<p>Custom color-wrapped top-and-bottom rigid box with optional foam or velvet insert.</p>
+<div class="product-actions">
+<button class="enquire-btn" onclick="openEnquiry('3x3 Top & Bottom Rigid Box (Style B)')">Enquire Now</button>
+<button class="whatsapp-btn" onclick="whatsappProduct('3x3 Top & Bottom Rigid Box (Style B)')">WhatsApp</button>
+</div>
+</div>
+</div>
+
+</div>
+</div>
+</section>
+
+<!-- ABOUT -->
+
+<section id="about">
+
+<div class="container about-grid">
+
+<div class="about-visual">
+<img src="https://ik.imagekit.io/6icmhvax8/Necklace%20box%207x8.jpg" alt="Boxable Packaging Jaipur Manufacturing">
+</div>
+
+<div class="about-content">
+
+<small>ABOUT BOXABLE PACKAGING</small>
+
+<h2>Precision Rigid Packaging Manufactured in Jaipur</h2>
+
+<p>
+BOXABLE PACKAGING is a dedicated custom rigid box manufacturer based in Sanganer, Jaipur, Rajasthan. We build high-strength Kappa board boxes for 925 silver &amp; fine jewellery brands, luxury perfumes, and corporate gifting companies.
+</p>
+
+<p>
+From compact 2×2 ring boxes to 8×12 bridal haram boxes, magnetic flap closures, and sliding drawer boxes—every box is crafted to match your exact brand colors and dimensions.
+</p>
+
+<ul class="about-points">
+<li><span>✓</span> Custom Dimensions &amp; Box Structures</li>
+<li><span>✓</span> Gold/Silver Foil Stamping &amp; Spot UV Branding</li>
+<li><span>✓</span> Precision Foam &amp; Velvet Jewellery Inserts</li>
+<li><span>✓</span> Bulk B2B Production with Reliable Timelines</li>
+<li><span>✓</span> PAN India &amp; Export Shipping Support</li>
+</ul>
+
+<a href="#contact" class="btn-primary" style="display:inline-block;margin-top:20px">
+Request Custom Sample / Quote
+</a>
+
+</div>
+
+</div>
+</section>
+
+<!-- MANUFACTURING -->
+
+<section class="manufacturing" id="manufacturing">
+
+<div class="container">
+
+<div class="section-heading">
+<small>OUR CAPABILITIES</small>
+<h2>Custom Manufacturing Solutions</h2>
+<p>End-to-end rigid box production tailored to your brand specifications.</p>
+</div>
+
+<div class="manufacturing-grid">
+
+<div class="manufacturing-card">
+<div style="font-size:40px">📦</div>
+<h3>Custom Box Sizes</h3>
+<p>Top-and-bottom, magnetic flap, and drawer/slider styles built to your exact dimensions.</p>
+</div>
+
+<div class="manufacturing-card">
+<div style="font-size:40px">🎨</div>
+<h3>Premium Finishing</h3>
+<p>Imported textured papers, matte/gloss lamination, and metallic foil logo stamping.</p>
+</div>
+
+<div class="manufacturing-card">
+<div style="font-size:40px">✨</div>
+<h3>Custom Interiors</h3>
+<p>High-density EVA foam and soft velvet inserts cut specifically for rings, earrings, and sets.</p>
+</div>
+
+</div>
+
+</div>
+</section>
+
+<!-- CTA -->
+
+<section class="cta">
+
+<div class="container">
+
+<h2>Need Custom Rigid Boxes For Your Brand?</h2>
+
+<p>Share your box dimensions and quantity on WhatsApp for fast factory-direct pricing.</p>
+
+<a href="#contact" class="btn-primary">Get A Quote Today</a>
+
+</div>
+</section>
+
+<!-- CONTACT -->
+
+<section id="contact">
+
+<div class="container">
+
+<div class="section-heading">
+<small>GET IN TOUCH</small>
+<h2>Let's Discuss Your Packaging Requirements</h2>
+<p>Direct manufacturer enquiries for bulk rigid box orders.</p>
+</div>
+
+<div class="contact-grid">
+
+<div class="contact-info">
+
+<h3>Contact Boxable Packaging</h3>
+
+<p>📍 Sanganer, Jaipur, Rajasthan, India</p>
+
+<p>📞 +91 9521400994</p>
+
+<p>📦 Custom Rigid Boxes, Magnetic Boxes, Drawer Boxes &amp; Jewellery Packaging</p>
+
+<p>🌐 PAN India Supply &amp; Export</p>
+
+<a class="btn-primary" style="display:inline-block;margin-top:20px"
+href="https://wa.me/919521400994"
+target="_blank"
+rel="noopener noreferrer">
+Chat On WhatsApp
+</a>
+
+</div>
+
+<form class="contact-form" id="contactForm">
+
+<input type="text" id="name" placeholder="Your Name" required>
+
+<input type="text" id="company" placeholder="Brand / Company Name">
+
+<input type="tel" id="phone" placeholder="Mobile / WhatsApp Number" required>
+
+<input type="email" id="email" placeholder="Email Address">
+
+<select id="product" required>
+<option value="">Select Box Style</option>
+<option>Ring Boxes (2x2)</option>
+<option>Earring Boxes (3.25x2.5)</option>
+<option>Pendant Set Box (5x6)</option>
+<option>Necklace Box (7x8)</option>
+<option>Bridal Haram Box (8x12)</option>
+<option>Bangle / Chain Box</option>
+<option>Magnetic Flap Box</option>
+<option>Slider / Drawer Box (4x4)</option>
+<option>Top &amp; Bottom Rigid Box</option>
+<option>Custom Size Rigid Box</option>
+</select>
+
+<input type="number" id="quantity" placeholder="Required Quantity (e.g. 250, 500, 1000)">
+
+<textarea id="message" rows="4" placeholder="Share custom size, color, or logo branding details"></textarea>
+
+<button type="submit" class="submit-btn">
+Send Enquiry On WhatsApp
+</button>
+
+</form>
+
+</div>
+</div>
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+
+<div class="container">
+
+<div class="footer-grid">
+
+<div>
+<h3>BOXABLE PACKAGING</h3>
+<p>
+Custom rigid box and luxury jewellery packaging manufacturer based in Jaipur, Rajasthan, India.
+</p>
+</div>
+
+<div>
+<h3>Quick Links</h3>
+<a href="#home">Home</a>
+<a href="#about">About Us</a>
+<a href="#products">Our Products</a>
+<a href="#contact">Contact</a>
+</div>
+
+<div>
+<h3>Popular Sizes</h3>
+<a href="#products">2×2 Ring Boxes</a>
+<a href="#products">3.25×2.5 Earring Boxes</a>
+<a href="#products">4×4 Slider Drawer Boxes</a>
+<a href="#products">7×8 Necklace &amp; 8×12 Haram Boxes</a>
+</div>
+
+</div>
+
+<div class="copyright">
+© 2026 BOXABLE PACKAGING. All Rights Reserved.
+</div>
+
+</div>
+
+</footer>
+
+<!-- FLOATING ACTIONS -->
+
+<div class="floating-actions">
+<button type="button" class="floating-download" onclick="downloadHtmlFile()">
+Download HTML
+</button>
+<a href="https://wa.me/919521400994"
+class="floating-whatsapp"
+target="_blank"
+rel="noopener noreferrer">
+WhatsApp Us
+</a>
+</div>
+
+<!-- ENQUIRY MODAL -->
+
+<div class="modal" id="enquiryModal">
+
+<div class="modal-content">
+
+<button type="button" class="close-modal" onclick="closeEnquiry()">×</button>
+
+<h2>Product Enquiry</h2>
+
+<form id="modalForm">
+
+<input type="text" id="modalProduct" readonly style="background:#f4f7fc;font-weight:bold;color:#142f59;">
+
+<input type="text" id="modalName" placeholder="Your Name" required>
+
+<input type="tel" id="modalPhone" placeholder="Mobile Number" required>
+
+<input type="number" id="modalQuantity" placeholder="Required Quantity (e.g. 250, 500)">
+
+<textarea id="modalMessage" placeholder="Color, Logo Branding or Custom Requirements" rows="3"></textarea>
+
+<button class="submit-btn" type="submit">
+Send Enquiry On WhatsApp
+</button>
+
+</form>
+
+</div>
+</div>
+
+<script>
+
+/* DOWNLOAD CURRENT PAGE AS INDEX.HTML */
+
+function downloadHtmlFile(){
+    const htmlContent="<!DOCTYPE html>\n"+document.documentElement.outerHTML;
+    const blob=new Blob([htmlContent],{type:"text/html;charset=utf-8"});
+    const url=URL.createObjectURL(blob);
+    const link=document.createElement("a");
+    link.href=url;
+    link.download="index.html";
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    URL.revokeObjectURL(url);
+}
+
+/* MOBILE MENU */
+
+function toggleMenu(){
+    document.getElementById("navLinks").classList.toggle("show");
+}
+
+/* CATEGORY CARD CLICK + SCROLL */
+
+function selectCategory(category){
+    const buttons=document.querySelectorAll(".filter-btn");
+    let matchedBtn=null;
+    buttons.forEach(btn=>{
+        if(btn.getAttribute("onclick").includes("'"+category+"'")){
+            matchedBtn=btn;
+        }
+    });
+    filterProducts(category, matchedBtn);
+    document.getElementById("products").scrollIntoView({behavior:"smooth"});
+}
+
+/* CATEGORY FILTER */
+
+function filterProducts(category,button){
+
+    const cards=document.querySelectorAll(".product-card");
+
+    cards.forEach(card=>{
+        card.style.display=
+        category==="All" ||
+        card.dataset.category===category
+        ? "flex":"none";
+    });
+
+    document.querySelectorAll(".filter-btn").forEach(btn=>{
+        btn.classList.remove("active");
+    });
+
+    if(button){
+        button.classList.add("active");
+    }
+}
+
+/* PRODUCT SEARCH */
+
+function searchProducts(){
+
+    const query=document.getElementById("productSearch").value.toLowerCase();
+
+    document.querySelectorAll(".product-card").forEach(card=>{
+
+        const text=card.innerText.toLowerCase();
+
+        card.style.display=text.includes(query)?"flex":"none";
+
+    });
+
+}
+
+/* WHATSAPP PRODUCT ENQUIRY */
+
+const whatsappNumber="919521400994";
+
+function whatsappProduct(product){
+
+    const message=
+    "Hello Boxable Packaging, I am interested in "+product+
+    ". Please share MOQ, pricing, and customization details.";
+
+    window.open(
+        "https://wa.me/"+whatsappNumber+
+        "?text="+encodeURIComponent(message),
+        "_blank",
+        "noopener,noreferrer"
+    );
+
+}
+
+/* OPEN MODAL */
+
+function openEnquiry(product){
+
+    document.getElementById("modalProduct").value=product;
+
+    document.getElementById("enquiryModal").style.display="flex";
+
+}
+
+function closeEnquiry(){
+
+    document.getElementById("enquiryModal").style.display="none";
+
+}
+
+/* MAIN CONTACT FORM */
+
+document.getElementById("contactForm").addEventListener("submit",function(e){
+
+    e.preventDefault();
+
+    const name=document.getElementById("name").value;
+    const company=document.getElementById("company").value;
+    const phone=document.getElementById("phone").value;
+    const email=document.getElementById("email").value;
+    const product=document.getElementById("product").value;
+    const quantity=document.getElementById("quantity").value;
+    const message=document.getElementById("message").value;
+
+    const text=
+    "NEW WEBSITE ENQUIRY\n"+
+    "Name: "+name+"\n"+
+    "Company: "+company+"\n"+
+    "Phone: "+phone+"\n"+
+    "Email: "+email+"\n"+
+    "Product: "+product+"\n"+
+    "Quantity: "+quantity+"\n"+
+    "Message: "+message;
+
+    window.open(
+        "https://wa.me/"+whatsappNumber+
+        "?text="+encodeURIComponent(text),
+        "_blank",
+        "noopener,noreferrer"
+    );
+
+});
+
+/* PRODUCT MODAL FORM */
+
+document.getElementById("modalForm").addEventListener("submit",function(e){
+
+    e.preventDefault();
+
+    const product=document.getElementById("modalProduct").value;
+    const name=document.getElementById("modalName").value;
+    const phone=document.getElementById("modalPhone").value;
+    const quantity=document.getElementById("modalQuantity").value;
+    const message=document.getElementById("modalMessage").value;
+
+    const text=
+    "Hello Boxable Packaging!\n"+
+    "Product: "+product+"\n"+
+    "Name: "+name+"\n"+
+    "Phone: "+phone+"\n"+
+    "Quantity: "+quantity+"\n"+
+    "Requirements: "+message;
+
+    window.open(
+        "https://wa.me/"+whatsappNumber+
+        "?text="+encodeURIComponent(text),
+        "_blank",
+        "noopener,noreferrer"
+    );
+
+    closeEnquiry();
+
+});
+
+</script>
+
+</body>
+</html>
