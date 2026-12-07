@@ -17,14 +17,20 @@
 }
 
 :root{
-    --purple:#5c347e;
-    --dark:#292033;
-    --light:#f8f6fa;
+    --royal:#142f59;
+    --royal-mid:#1e437a;
+    --dark:#0c1b33;
+    --light:#f4f7fc;
     --gold:#c6a56a;
+    --gold-light:#e2c68f;
+}
+
+html{
+    scroll-behavior:smooth;
 }
 
 body{
-    color:#292929;
+    color:#222831;
     background:#fff;
     line-height:1.6;
 }
@@ -48,8 +54,8 @@ button{
 /* TOP BAR */
 
 .topbar{
-    background:var(--purple);
-    color:white;
+    background:var(--dark);
+    color:#e6eef8;
     padding:9px 0;
     font-size:13px;
 }
@@ -57,6 +63,9 @@ button{
 .topbar .container{
     display:flex;
     justify-content:space-between;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:8px;
 }
 
 /* HEADER */
@@ -66,35 +75,32 @@ header{
     position:sticky;
     top:0;
     z-index:1000;
-    box-shadow:0 2px 15px rgba(0,0,0,.06);
+    box-shadow:0 2px 15px rgba(12,27,51,.08);
 }
 
 .navbar{
-    min-height:82px;
+    min-height:84px;
     display:flex;
     align-items:center;
     justify-content:space-between;
     gap:12px;
 }
 
-.logo{
-    font-size:29px;
-    font-weight:800;
-    color:var(--purple);
-    letter-spacing:2px;
+.logo-wrap{
+    display:flex;
+    align-items:center;
+    gap:10px;
 }
 
-.logo span{
+.logo-svg{
+    height:46px;
+    width:auto;
     display:block;
-    font-size:10px;
-    letter-spacing:5px;
-    color:#777;
-    text-align:center;
 }
 
 .nav-links{
     display:flex;
-    gap:27px;
+    gap:25px;
     align-items:center;
     list-style:none;
 }
@@ -102,10 +108,12 @@ header{
 .nav-links a{
     font-size:14px;
     font-weight:600;
+    color:var(--dark);
+    transition:.2s;
 }
 
 .nav-links a:hover{
-    color:var(--purple);
+    color:var(--royal-mid);
 }
 
 .header-actions{
@@ -115,33 +123,40 @@ header{
 }
 
 .nav-btn{
-    background:var(--purple);
+    background:var(--royal);
     color:white;
     padding:12px 22px;
     border-radius:4px;
     font-weight:bold;
+    font-size:14px;
+    transition:.25s;
+}
+
+.nav-btn:hover{
+    background:var(--royal-mid);
 }
 
 .download-btn{
     background:var(--gold);
-    color:#21172c;
-    padding:12px 18px;
+    color:var(--dark);
+    padding:12px 16px;
     border-radius:4px;
     font-weight:bold;
-    font-size:14px;
+    font-size:13px;
 }
 
 .menu-toggle{
     display:none;
     font-size:26px;
     background:none;
+    color:var(--royal);
 }
 
 /* HERO */
 
 .hero{
-    min-height:530px;
-    background:linear-gradient(110deg,#21172c,#5c347e);
+    min-height:540px;
+    background:linear-gradient(115deg, #0b192e 0%, #142f59 55%, #1e4682 100%);
     color:white;
     display:flex;
     align-items:center;
@@ -149,32 +164,36 @@ header{
     overflow:hidden;
 }
 
-.hero-content{
-    max-width:650px;
-    padding:80px 0;
+.hero-grid{
+    display:grid;
+    grid-template-columns:1.25fr 0.75fr;
+    gap:40px;
+    align-items:center;
+    padding:70px 0;
 }
 
 .hero small{
-    color:#d8c2e9;
+    color:var(--gold-light);
     letter-spacing:3px;
     text-transform:uppercase;
     font-weight:bold;
 }
 
 .hero h1{
-    font-size:53px;
+    font-size:50px;
     line-height:1.15;
-    margin:20px 0;
+    margin:18px 0;
 }
 
 .hero h1 span{
-    color:#d8b77e;
+    color:var(--gold-light);
 }
 
 .hero p{
-    color:#e7deed;
+    color:#dce6f5;
     font-size:17px;
     margin-bottom:30px;
+    max-width:600px;
 }
 
 .hero-buttons{
@@ -185,52 +204,58 @@ header{
 
 .btn-primary{
     background:var(--gold);
-    color:#21172c;
-    padding:15px 27px;
+    color:var(--dark);
+    padding:15px 28px;
     font-weight:bold;
     border-radius:4px;
+    transition:.25s;
+}
+
+.btn-primary:hover{
+    background:var(--gold-light);
 }
 
 .btn-outline{
-    border:1px solid white;
+    border:1px solid rgba(255,255,255,.75);
     color:white;
-    padding:14px 27px;
+    padding:14px 28px;
     border-radius:4px;
+    transition:.25s;
 }
 
-.hero-decoration{
-    position:absolute;
-    right:8%;
-    top:20%;
-    width:350px;
-    height:350px;
-    border:1px solid rgba(255,255,255,.25);
-    border-radius:50%;
-    display:flex;
-    align-items:center;
-    justify-content:center;
+.btn-outline:hover{
+    background:rgba(255,255,255,.1);
 }
 
-.hero-box{
-    width:220px;
-    height:160px;
-    background:linear-gradient(145deg,#d8c5a6,#92734d);
-    transform:rotate(-8deg);
-    box-shadow:15px 20px 35px rgba(0,0,0,.4);
+.hero-showcase{
     display:flex;
-    align-items:center;
     justify-content:center;
-    color:#49331c;
-    font-size:23px;
-    font-weight:bold;
-    letter-spacing:3px;
+    align-items:center;
+}
+
+.hero-card-frame{
+    width:320px;
+    height:320px;
+    border-radius:16px;
+    padding:12px;
+    background:rgba(255,255,255,.08);
+    border:1px solid rgba(198,165,106,.45);
+    box-shadow:0 20px 45px rgba(0,0,0,.4);
+}
+
+.hero-card-frame img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    border-radius:10px;
 }
 
 /* TRUST */
 
 .trust{
     padding:35px 0;
-    background:#f8f6fa;
+    background:var(--light);
+    border-bottom:1px solid #e2e8f2;
 }
 
 .trust-grid{
@@ -241,13 +266,13 @@ header{
 }
 
 .trust-item h3{
-    color:var(--purple);
+    color:var(--royal);
     font-size:25px;
 }
 
 .trust-item p{
     font-size:13px;
-    color:#666;
+    color:#556275;
 }
 
 /* SECTION */
@@ -262,7 +287,7 @@ section{
 }
 
 .section-heading small{
-    color:var(--purple);
+    color:var(--royal-mid);
     letter-spacing:3px;
     font-weight:bold;
 }
@@ -274,46 +299,47 @@ section{
 }
 
 .section-heading p{
-    color:#777;
+    color:#5e6b7e;
 }
 
 /* CATEGORIES */
 
 .category-grid{
     display:grid;
-    grid-template-columns:repeat(4,1fr);
-    gap:20px;
+    grid-template-columns:repeat(5,1fr);
+    gap:18px;
 }
 
 .category-card{
-    padding:30px 15px;
+    padding:28px 14px;
     text-align:center;
-    background:#f8f6fa;
-    border:1px solid #eee;
+    background:var(--light);
+    border:1px solid #dfe7f3;
     transition:.3s;
     cursor:pointer;
-    border-radius:5px;
+    border-radius:6px;
 }
 
 .category-card:hover{
-    background:var(--purple);
+    background:var(--royal);
     color:white;
     transform:translateY(-5px);
+    box-shadow:0 10px 24px rgba(20,47,89,.18);
 }
 
 .category-icon{
-    font-size:40px;
+    font-size:36px;
     margin-bottom:10px;
 }
 
 .category-card h3{
-    font-size:17px;
+    font-size:16px;
 }
 
 /* PRODUCTS */
 
 .products-section{
-    background:#faf9fb;
+    background:#f8fafd;
 }
 
 .product-controls{
@@ -321,98 +347,97 @@ section{
     justify-content:center;
     gap:10px;
     flex-wrap:wrap;
-    margin-bottom:30px;
+    margin-bottom:32px;
 }
 
 .filter-btn{
     padding:10px 20px;
     background:white;
-    border:1px solid #ddd;
+    border:1px solid #d5dfec;
     border-radius:30px;
+    font-weight:600;
+    color:var(--dark);
+    transition:.25s;
 }
 
 .filter-btn.active,
 .filter-btn:hover{
-    background:var(--purple);
+    background:var(--royal);
     color:white;
-    border-color:var(--purple);
+    border-color:var(--royal);
 }
 
 .product-grid{
     display:grid;
     grid-template-columns:repeat(3,1fr);
-    gap:25px;
+    gap:26px;
 }
 
 .product-card{
     background:white;
-    border:1px solid #eee;
-    border-radius:6px;
+    border:1px solid #e3eaf4;
+    border-radius:8px;
     overflow:hidden;
     transition:.3s;
+    display:flex;
+    flex-direction:column;
 }
 
 .product-card:hover{
     transform:translateY(-6px);
-    box-shadow:0 12px 30px rgba(0,0,0,.09);
+    box-shadow:0 14px 32px rgba(12,27,51,.12);
 }
 
 .product-image{
-    height:240px;
-    display:flex;
-    justify-content:center;
-    align-items:center;
-    background:#eee8f2;
+    height:260px;
+    background:#edf2f9;
     position:relative;
     overflow:hidden;
 }
 
-.box-art{
-    width:160px;
-    height:115px;
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    font-size:15px;
+.product-image img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    display:block;
+    transition:transform .4s ease;
+}
+
+.product-card:hover .product-image img{
+    transform:scale(1.05);
+}
+
+.size-badge{
+    position:absolute;
+    top:12px;
+    left:12px;
+    background:rgba(12,27,51,.85);
+    color:var(--gold-light);
+    font-size:11px;
     font-weight:bold;
-    letter-spacing:2px;
-    box-shadow:8px 12px 20px rgba(0,0,0,.2);
-    transform:rotate(-5deg);
-}
-
-.purple-box{
-    background:linear-gradient(135deg,#4b285f,#9b78ad);
-    color:white;
-}
-
-.black-box{
-    background:linear-gradient(135deg,#151515,#444);
-    color:#d9bd85;
-}
-
-.gold-box{
-    background:linear-gradient(135deg,#d5b985,#8c6d3c);
-    color:#352514;
-}
-
-.blue-box{
-    background:linear-gradient(135deg,#142c49,#42638a);
-    color:#e5d5b0;
+    padding:5px 10px;
+    border-radius:4px;
+    letter-spacing:.5px;
 }
 
 .product-info{
     padding:20px;
+    display:flex;
+    flex-direction:column;
+    flex:1;
 }
 
 .product-info h3{
-    font-size:19px;
+    font-size:18px;
+    color:var(--dark);
     margin-bottom:7px;
 }
 
 .product-info p{
-    color:#777;
+    color:#5e6b7e;
     font-size:13px;
-    margin-bottom:15px;
+    margin-bottom:16px;
+    flex:1;
 }
 
 .product-actions{
@@ -422,17 +447,24 @@ section{
 
 .enquire-btn{
     flex:1;
-    background:var(--purple);
+    background:var(--royal);
     color:white;
     padding:11px;
-    border-radius:3px;
+    border-radius:4px;
+    font-weight:600;
+    transition:.2s;
+}
+
+.enquire-btn:hover{
+    background:var(--royal-mid);
 }
 
 .whatsapp-btn{
     background:#25d366;
     color:white;
     padding:11px 15px;
-    border-radius:3px;
+    border-radius:4px;
+    font-weight:600;
 }
 
 /* ABOUT */
@@ -445,25 +477,28 @@ section{
 }
 
 .about-visual{
-    min-height:350px;
-    background:linear-gradient(135deg,#372347,#8a68a0);
+    min-height:360px;
+    background:linear-gradient(135deg, var(--dark), var(--royal-mid));
     display:flex;
     align-items:center;
     justify-content:center;
-    border-radius:5px;
+    border-radius:8px;
+    padding:24px;
+    position:relative;
+    overflow:hidden;
 }
 
-.about-visual div{
-    border:2px solid #d6b77c;
-    padding:55px 35px;
-    color:white;
-    font-size:30px;
-    font-weight:bold;
-    letter-spacing:4px;
+.about-visual img{
+    width:100%;
+    max-width:420px;
+    height:310px;
+    object-fit:cover;
+    border-radius:6px;
+    border:2px solid var(--gold);
 }
 
 .about-content small{
-    color:var(--purple);
+    color:var(--royal-mid);
     letter-spacing:3px;
     font-weight:bold;
 }
@@ -471,10 +506,11 @@ section{
 .about-content h2{
     font-size:35px;
     margin:15px 0;
+    color:var(--dark);
 }
 
 .about-content p{
-    color:#666;
+    color:#556275;
     margin-bottom:18px;
 }
 
@@ -483,13 +519,20 @@ section{
 }
 
 .about-points li{
-    margin:12px 0;
+    margin:11px 0;
+    color:var(--dark);
+    font-weight:600;
+}
+
+.about-points li span{
+    color:var(--royal-mid);
+    margin-right:8px;
 }
 
 /* MANUFACTURING */
 
 .manufacturing{
-    background:#f8f6fa;
+    background:var(--light);
 }
 
 .manufacturing-grid{
@@ -500,20 +543,26 @@ section{
 
 .manufacturing-card{
     background:white;
-    padding:30px;
+    padding:32px;
     text-align:center;
-    border-radius:5px;
+    border-radius:6px;
+    border:1px solid #e2e8f2;
 }
 
 .manufacturing-card h3{
     margin:12px 0;
-    color:var(--purple);
+    color:var(--royal);
+}
+
+.manufacturing-card p{
+    color:#5e6b7e;
+    font-size:14px;
 }
 
 /* CTA */
 
 .cta{
-    background:linear-gradient(110deg,#291a36,#684387);
+    background:linear-gradient(110deg, var(--dark), var(--royal-mid));
     color:white;
     text-align:center;
 }
@@ -524,7 +573,7 @@ section{
 }
 
 .cta p{
-    color:#e1d6e9;
+    color:#dce6f5;
     margin-bottom:25px;
 }
 
@@ -539,17 +588,19 @@ section{
 .contact-info h3{
     font-size:26px;
     margin-bottom:20px;
+    color:var(--dark);
 }
 
 .contact-info p{
     margin:15px 0;
-    color:#666;
+    color:#556275;
 }
 
 .contact-form{
-    background:#faf9fb;
+    background:var(--light);
     padding:30px;
-    border-radius:5px;
+    border-radius:6px;
+    border:1px solid #dfe7f3;
 }
 
 .contact-form input,
@@ -558,31 +609,37 @@ section{
     width:100%;
     padding:13px;
     margin-bottom:15px;
-    border:1px solid #ddd;
+    border:1px solid #d2dceb;
     background:white;
-    border-radius:3px;
+    border-radius:4px;
     outline:none;
 }
 
 .contact-form input:focus,
+.contact-form select:focus,
 .contact-form textarea:focus{
-    border-color:var(--purple);
+    border-color:var(--royal);
 }
 
 .submit-btn{
-    background:var(--purple);
+    background:var(--royal);
     color:white;
     width:100%;
     padding:14px;
     font-size:15px;
     font-weight:bold;
-    border-radius:3px;
+    border-radius:4px;
+    transition:.2s;
+}
+
+.submit-btn:hover{
+    background:var(--royal-mid);
 }
 
 /* FOOTER */
 
 footer{
-    background:#21172c;
+    background:var(--dark);
     color:white;
     padding:55px 0 20px;
 }
@@ -595,11 +652,12 @@ footer{
 
 footer h3{
     margin-bottom:18px;
+    color:var(--gold-light);
 }
 
 footer p,
 footer a{
-    color:#c8bdce;
+    color:#c6d2e3;
     font-size:14px;
 }
 
@@ -608,13 +666,17 @@ footer a{
     margin:10px 0;
 }
 
+footer a:hover{
+    color:white;
+}
+
 .copyright{
     text-align:center;
-    border-top:1px solid #493b53;
+    border-top:1px solid #243b5e;
     padding-top:20px;
     margin-top:40px;
     font-size:13px;
-    color:#aaa;
+    color:#9fb0c7;
 }
 
 /* FLOATING ACTION BUTTONS */
@@ -630,20 +692,20 @@ footer a{
 
 .floating-download{
     background:var(--gold);
-    color:#21172c;
-    padding:15px 18px;
+    color:var(--dark);
+    padding:14px 18px;
     border-radius:40px;
     font-weight:bold;
-    box-shadow:0 5px 20px rgba(0,0,0,.2);
+    box-shadow:0 5px 20px rgba(0,0,0,.25);
 }
 
 .floating-whatsapp{
     background:#25d366;
     color:white;
-    padding:15px 20px;
+    padding:14px 20px;
     border-radius:40px;
     font-weight:bold;
-    box-shadow:0 5px 20px rgba(0,0,0,.2);
+    box-shadow:0 5px 20px rgba(0,0,0,.25);
 }
 
 /* MODAL */
@@ -651,858 +713,4 @@ footer a{
 .modal{
     position:fixed;
     inset:0;
-    background:rgba(0,0,0,.65);
-    z-index:3000;
-    display:none;
-    align-items:center;
-    justify-content:center;
-    padding:20px;
-}
-
-.modal-content{
-    background:white;
-    padding:30px;
-    width:100%;
-    max-width:450px;
-    border-radius:6px;
-    position:relative;
-}
-
-.close-modal{
-    position:absolute;
-    right:15px;
-    top:10px;
-    font-size:25px;
-    background:none;
-}
-
-.modal-content h2{
-    color:var(--purple);
-    margin-bottom:20px;
-}
-
-/* SEARCH */
-
-.search-box{
-    width:100%;
-    max-width:400px;
-    display:block;
-    margin:0 auto 25px;
-    padding:13px;
-    border:1px solid #ddd;
-    border-radius:4px;
-}
-
-/* RESPONSIVE */
-
-@media(max-width:900px){
-
-    .hero-decoration{
-        opacity:.2;
-        right:-100px;
-    }
-
-    .product-grid{
-        grid-template-columns:repeat(2,1fr);
-    }
-
-    .category-grid{
-        grid-template-columns:repeat(2,1fr);
-    }
-
-    .about-grid,
-    .contact-grid{
-        grid-template-columns:1fr;
-    }
-
-}
-
-@media(max-width:650px){
-
-    .topbar{
-        text-align:center;
-    }
-
-    .topbar .container{
-        justify-content:center;
-    }
-
-    .nav-links{
-        display:none;
-        position:absolute;
-        top:82px;
-        left:0;
-        width:100%;
-        background:white;
-        padding:25px;
-        flex-direction:column;
-        align-items:flex-start;
-        box-shadow:0 10px 20px rgba(0,0,0,.1);
-    }
-
-    .nav-links.show{
-        display:flex;
-    }
-
-    .menu-toggle{
-        display:block;
-    }
-
-    .nav-btn{
-        display:none;
-    }
-
-    .download-btn{
-        padding:10px 12px;
-        font-size:12px;
-    }
-
-    .floating-actions{
-        flex-direction:column;
-        align-items:flex-end;
-    }
-
-    .hero h1{
-        font-size:37px;
-    }
-
-    .hero{
-        min-height:480px;
-    }
-
-    .trust-grid{
-        grid-template-columns:repeat(2,1fr);
-    }
-
-    .product-grid{
-        grid-template-columns:1fr;
-    }
-
-    .category-grid{
-        grid-template-columns:repeat(2,1fr);
-    }
-
-    .manufacturing-grid{
-        grid-template-columns:1fr;
-    }
-
-    .footer-grid{
-        grid-template-columns:1fr;
-    }
-
-    .section-heading h2{
-        font-size:28px;
-    }
-
-    .cta h2{
-        font-size:28px;
-    }
-}
-</style>
-</head>
-
-<body>
-
-<!-- TOP BAR -->
-
-<div class="topbar">
-<div class="container">
-<span>Custom Rigid Boxes &amp; Luxury Packaging Manufacturer | Jaipur, India</span>
-</div>
-</div>
-
-<!-- HEADER -->
-
-<header>
-<div class="container navbar">
-
-<a href="#" class="logo">
-BOXABLE
-<span>PACKAGING</span>
-</a>
-
-<ul class="nav-links" id="navLinks">
-<li><a href="#home">Home</a></li>
-<li><a href="#about">About Us</a></li>
-<li><a href="#categories">Categories</a></li>
-<li><a href="#products">Our Products</a></li>
-<li><a href="#manufacturing">Manufacturing</a></li>
-<li><a href="#contact">Contact</a></li>
-</ul>
-
-<div class="header-actions">
-<button type="button" class="download-btn" onclick="downloadHtmlFile()">Download HTML</button>
-<a class="nav-btn" href="#contact">Get A Quote</a>
-<button type="button" class="menu-toggle" onclick="toggleMenu()">☰</button>
-</div>
-
-</div>
-</header>
-
-<!-- HERO -->
-
-<section class="hero" id="home">
-
-<div class="container">
-<div class="hero-content">
-
-<small>Luxury Rigid Packaging Solutions</small>
-
-<h1>
-Custom <span>Rigid Boxes</span> Manufacturer
-</h1>
-
-<p>
-We manufacture custom rigid boxes, magnetic boxes, drawer boxes, and jewellery packaging designed to elevate your brand identity for retail, gifting, and B2B businesses.
-</p>
-
-<div class="hero-buttons">
-<a href="#products" class="btn-primary">Explore Products</a>
-<a href="#contact" class="btn-outline">Request A Quote</a>
-</div>
-
-</div>
-</div>
-
-<div class="hero-decoration">
-<div class="hero-box">BOXABLE</div>
-</div>
-
-</section>
-
-<!-- TRUST -->
-
-<div class="trust">
-<div class="container trust-grid">
-
-<div class="trust-item">
-<h3>100%</h3>
-<p>Custom Packaging</p>
-</div>
-
-<div class="trust-item">
-<h3>Premium</h3>
-<p>Quality Materials</p>
-</div>
-
-<div class="trust-item">
-<h3>PAN India</h3>
-<p>Shipping Available</p>
-</div>
-
-<div class="trust-item">
-<h3>B2B</h3>
-<p>Manufacturing Solutions</p>
-</div>
-
-</div>
-</div>
-
-<!-- CATEGORIES -->
-
-<section id="categories">
-
-<div class="container">
-
-<div class="section-heading">
-<small>OUR COLLECTION</small>
-<h2>Explore Our Categories</h2>
-<p>Custom rigid packaging solutions for jewellery, gifting, and retail products.</p>
-</div>
-
-<div class="category-grid">
-
-<div class="category-card" onclick="filterProducts('Ring Boxes')">
-<div class="category-icon">💍</div>
-<h3>Ring Boxes</h3>
-</div>
-
-<div class="category-card" onclick="filterProducts('Earring Boxes')">
-<div class="category-icon">✨</div>
-<h3>Earring Boxes</h3>
-</div>
-
-<div class="category-card" onclick="filterProducts('Necklace Boxes')">
-<div class="category-icon">📿</div>
-<h3>Necklace Boxes</h3>
-</div>
-
-<div class="category-card" onclick="filterProducts('Bangle Boxes')">
-<div class="category-icon">💎</div>
-<h3>Bangle Boxes</h3>
-</div>
-
-</div>
-
-</div>
-</section>
-
-<!-- PRODUCTS -->
-
-<section class="products-section" id="products">
-
-<div class="container">
-
-<div class="section-heading">
-<small>OUR PRODUCTS</small>
-<h2>Custom Rigid &amp; Jewellery Boxes</h2>
-<p>Discover our range of customizable rigid packaging boxes.</p>
-</div>
-
-<input
-type="text"
-class="search-box"
-id="productSearch"
-placeholder="Search boxes..."
-oninput="searchProducts()"
->
-
-<div class="product-controls">
-
-<button class="filter-btn active" onclick="filterProducts('All',this)">All Products</button>
-
-<button class="filter-btn" onclick="filterProducts('Ring Boxes',this)">Ring Boxes</button>
-
-<button class="filter-btn" onclick="filterProducts('Earring Boxes',this)">Earring Boxes</button>
-
-<button class="filter-btn" onclick="filterProducts('Necklace Boxes',this)">Necklace Boxes</button>
-
-<button class="filter-btn" onclick="filterProducts('Bangle Boxes',this)">Bangle Boxes</button>
-
-<button class="filter-btn" onclick="filterProducts('Custom Boxes',this)">Custom Boxes</button>
-
-</div>
-
-<div class="product-grid" id="productGrid">
-
-<!-- PRODUCT 1 -->
-
-<div class="product-card" data-category="Ring Boxes">
-
-<div class="product-image">
-<div class="box-art purple-box">BOXABLE</div>
-</div>
-
-<div class="product-info">
-<h3>Premium Ring Box</h3>
-<p>Rigid ring packaging with customized interiors and brand finishing.</p>
-<div class="product-actions">
-<button class="enquire-btn" onclick="openEnquiry('Premium Ring Box')">Enquire Now</button>
-<button class="whatsapp-btn" onclick="whatsappProduct('Premium Ring Box')">WhatsApp</button>
-</div>
-</div>
-
-</div>
-
-<!-- PRODUCT 2 -->
-
-<div class="product-card" data-category="Earring Boxes">
-
-<div class="product-image">
-<div class="box-art black-box">BOXABLE</div>
-</div>
-
-<div class="product-info">
-<h3>Luxury Earring Box</h3>
-<p>Custom rigid packaging for earrings and jewellery collections.</p>
-<div class="product-actions">
-<button class="enquire-btn" onclick="openEnquiry('Luxury Earring Box')">Enquire Now</button>
-<button class="whatsapp-btn" onclick="whatsappProduct('Luxury Earring Box')">WhatsApp</button>
-</div>
-</div>
-
-</div>
-
-<!-- PRODUCT 3 -->
-
-<div class="product-card" data-category="Necklace Boxes">
-
-<div class="product-image">
-<div class="box-art gold-box">BOXABLE</div>
-</div>
-
-<div class="product-info">
-<h3>Necklace Box</h3>
-<p>Rigid boxes with custom foam and velvet inserts for presentation.</p>
-<div class="product-actions">
-<button class="enquire-btn" onclick="openEnquiry('Necklace Box')">Enquire Now</button>
-<button class="whatsapp-btn" onclick="whatsappProduct('Necklace Box')">WhatsApp</button>
-</div>
-</div>
-
-</div>
-
-<!-- PRODUCT 4 -->
-
-<div class="product-card" data-category="Bangle Boxes">
-
-<div class="product-image">
-<div class="box-art blue-box">BOXABLE</div>
-</div>
-
-<div class="product-info">
-<h3>Premium Bangle Box</h3>
-<p>Custom-sized rigid packaging for bangles and bracelets.</p>
-<div class="product-actions">
-<button class="enquire-btn" onclick="openEnquiry('Premium Bangle Box')">Enquire Now</button>
-<button class="whatsapp-btn" onclick="whatsappProduct('Premium Bangle Box')">WhatsApp</button>
-</div>
-</div>
-
-</div>
-
-<!-- PRODUCT 5 -->
-
-<div class="product-card" data-category="Custom Boxes">
-
-<div class="product-image">
-<div class="box-art black-box">LUXURY</div>
-</div>
-
-<div class="product-info">
-<h3>Magnetic Closure Box</h3>
-<p>Sturdy magnetic flap rigid boxes with customized branding.</p>
-<div class="product-actions">
-<button class="enquire-btn" onclick="openEnquiry('Magnetic Closure Box')">Enquire Now</button>
-<button class="whatsapp-btn" onclick="whatsappProduct('Magnetic Closure Box')">WhatsApp</button>
-</div>
-</div>
-
-</div>
-
-<!-- PRODUCT 6 -->
-
-<div class="product-card" data-category="Custom Boxes">
-
-<div class="product-image">
-<div class="box-art purple-box">BOXABLE</div>
-</div>
-
-<div class="product-info">
-<h3>Drawer / Slider Box</h3>
-<p>Slide-out rigid drawer packaging with custom interiors and sleeves.</p>
-<div class="product-actions">
-<button class="enquire-btn" onclick="openEnquiry('Drawer Slider Box')">Enquire Now</button>
-<button class="whatsapp-btn" onclick="whatsappProduct('Drawer Slider Box')">WhatsApp</button>
-</div>
-</div>
-
-</div>
-
-</div>
-</div>
-</section>
-
-<!-- ABOUT -->
-
-<section id="about">
-
-<div class="container about-grid">
-
-<div class="about-visual">
-<div>BOXABLE</div>
-</div>
-
-<div class="about-content">
-
-<small>ABOUT BOXABLE</small>
-
-<h2>Packaging That Builds Your Brand Identity</h2>
-
-<p>
-BOXABLE PACKAGING is a manufacturer of custom rigid boxes based in Jaipur, Rajasthan.
-</p>
-
-<p>
-We specialize in customized rigid packaging and jewellery box solutions designed to give brands a durable structure and professional presentation.
-</p>
-
-<ul class="about-points">
-<li>✓ Custom Sizes &amp; Designs</li>
-<li>✓ Premium Finishing Options</li>
-<li>✓ Customized Branding</li>
-<li>✓ Multiple Box Styles</li>
-<li>✓ B2B Manufacturing</li>
-</ul>
-
-<a href="#contact" class="btn-primary" style="display:inline-block;margin-top:20px">
-Contact Us
-</a>
-
-</div>
-
-</div>
-</section>
-
-<!-- MANUFACTURING -->
-
-<section class="manufacturing" id="manufacturing">
-
-<div class="container">
-
-<div class="section-heading">
-<small>OUR CAPABILITIES</small>
-<h2>Custom Manufacturing Solutions</h2>
-<p>Packaging designed according to your brand and product requirements.</p>
-</div>
-
-<div class="manufacturing-grid">
-
-<div class="manufacturing-card">
-<div style="font-size:40px">📦</div>
-<h3>Custom Box Sizes</h3>
-<p>Customized dimensions and rigid structures for different products.</p>
-</div>
-
-<div class="manufacturing-card">
-<div style="font-size:40px">🎨</div>
-<h3>Premium Finishing</h3>
-<p>Multiple printing, lamination, foil and branding options.</p>
-</div>
-
-<div class="manufacturing-card">
-<div style="font-size:40px">✨</div>
-<h3>Custom Interiors</h3>
-<p>Foam, velvet and customized inserts for secure presentation.</p>
-</div>
-
-</div>
-
-</div>
-</section>
-
-<!-- CTA -->
-
-<section class="cta">
-
-<div class="container">
-
-<h2>Looking For Custom Rigid Boxes?</h2>
-
-<p>Tell us your requirements and get a customized packaging solution.</p>
-
-<a href="#contact" class="btn-primary">Get A Quote Today</a>
-
-</div>
-</section>
-
-<!-- CONTACT -->
-
-<section id="contact">
-
-<div class="container">
-
-<div class="section-heading">
-<small>GET IN TOUCH</small>
-<h2>Let's Discuss Your Packaging Requirements</h2>
-<p>Contact us for customized rigid packaging solutions.</p>
-</div>
-
-<div class="contact-grid">
-
-<div class="contact-info">
-
-<h3>Contact Boxable Packaging</h3>
-
-<p>📍 Jaipur, Rajasthan, India</p>
-
-<p>📞 +91 9521400994</p>
-
-<p>📦 Custom Rigid &amp; Jewellery Boxes</p>
-
-<p>🌐 PAN India Supply</p>
-
-<a class="btn-primary" style="display:inline-block;margin-top:20px"
-href="https://wa.me/919521400994"
-target="_blank"
-rel="noopener noreferrer">
-Chat On WhatsApp
-</a>
-
-</div>
-
-<form class="contact-form" id="contactForm">
-
-<input type="text" id="name" placeholder="Your Name" required>
-
-<input type="text" id="company" placeholder="Company Name">
-
-<input type="tel" id="phone" placeholder="Mobile Number" required>
-
-<input type="email" id="email" placeholder="Email Address">
-
-<select id="product" required>
-<option value="">Select Product</option>
-<option>Ring Boxes</option>
-<option>Earring Boxes</option>
-<option>Necklace Boxes</option>
-<option>Bangle Boxes</option>
-<option>Magnetic Boxes</option>
-<option>Drawer Boxes</option>
-<option>Custom Packaging</option>
-</select>
-
-<input type="number" id="quantity" placeholder="Required Quantity">
-
-<textarea id="message" rows="4" placeholder="Tell us about your requirements"></textarea>
-
-<button type="submit" class="submit-btn">
-Submit Enquiry
-</button>
-
-</form>
-
-</div>
-</div>
-</section>
-
-<!-- FOOTER -->
-
-<footer>
-
-<div class="container">
-
-<div class="footer-grid">
-
-<div>
-<h3>BOXABLE PACKAGING</h3>
-<p>
-Custom rigid box and luxury packaging manufacturer based in Jaipur, Rajasthan, India.
-</p>
-</div>
-
-<div>
-<h3>Quick Links</h3>
-<a href="#home">Home</a>
-<a href="#about">About Us</a>
-<a href="#products">Our Products</a>
-<a href="#contact">Contact</a>
-</div>
-
-<div>
-<h3>Our Products</h3>
-<a href="#products">Ring Boxes</a>
-<a href="#products">Earring Boxes</a>
-<a href="#products">Necklace Boxes</a>
-<a href="#products">Custom Boxes</a>
-</div>
-
-</div>
-
-<div class="copyright">
-© 2026 BOXABLE PACKAGING. All Rights Reserved.
-</div>
-
-</div>
-
-</footer>
-
-<!-- FLOATING ACTIONS -->
-
-<div class="floating-actions">
-<button type="button" class="floating-download" onclick="downloadHtmlFile()">
-Download HTML
-</button>
-<a href="https://wa.me/919521400994"
-class="floating-whatsapp"
-target="_blank"
-rel="noopener noreferrer">
-WhatsApp Us
-</a>
-</div>
-
-<!-- ENQUIRY MODAL -->
-
-<div class="modal" id="enquiryModal">
-
-<div class="modal-content">
-
-<button class="close-modal" onclick="closeEnquiry()">×</button>
-
-<h2>Product Enquiry</h2>
-
-<form id="modalForm">
-
-<input type="hidden" id="modalProduct">
-
-<input type="text" id="modalName" placeholder="Your Name" required>
-
-<input type="tel" id="modalPhone" placeholder="Mobile Number" required>
-
-<input type="number" id="modalQuantity" placeholder="Required Quantity">
-
-<textarea id="modalMessage" placeholder="Your Requirements" rows="3"></textarea>
-
-<button class="submit-btn" type="submit">
-Send Enquiry On WhatsApp
-</button>
-
-</form>
-
-</div>
-</div>
-
-<script>
-
-/* DOWNLOAD CURRENT PAGE AS INDEX.HTML */
-
-function downloadHtmlFile(){
-    const htmlContent="<!DOCTYPE html>\n"+document.documentElement.outerHTML;
-    const blob=new Blob([htmlContent],{type:"text/html;charset=utf-8"});
-    const url=URL.createObjectURL(blob);
-    const link=document.createElement("a");
-    link.href=url;
-    link.download="index.html";
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
-    URL.revokeObjectURL(url);
-}
-
-/* MOBILE MENU */
-
-function toggleMenu(){
-    document.getElementById("navLinks").classList.toggle("show");
-}
-
-/* CATEGORY FILTER */
-
-function filterProducts(category,button){
-
-    const cards=document.querySelectorAll(".product-card");
-
-    cards.forEach(card=>{
-        card.style.display=
-        category==="All" ||
-        card.dataset.category===category
-        ? "block":"none";
-    });
-
-    document.querySelectorAll(".filter-btn").forEach(btn=>{
-        btn.classList.remove("active");
-    });
-
-    if(button){
-        button.classList.add("active");
-    }
-}
-
-/* PRODUCT SEARCH */
-
-function searchProducts(){
-
-    const query=document.getElementById("productSearch").value.toLowerCase();
-
-    document.querySelectorAll(".product-card").forEach(card=>{
-
-        const text=card.innerText.toLowerCase();
-
-        card.style.display=text.includes(query)?"block":"none";
-
-    });
-
-}
-
-/* WHATSAPP PRODUCT ENQUIRY */
-
-const whatsappNumber="919521400994";
-
-function whatsappProduct(product){
-
-    const message=
-    "Hello Boxable Packaging, I am interested in "+product+
-    ". Please share details and pricing.";
-
-    window.open(
-        "https://wa.me/"+whatsappNumber+
-        "?text="+encodeURIComponent(message),
-        "_blank",
-        "noopener,noreferrer"
-    );
-
-}
-
-/* OPEN MODAL */
-
-function openEnquiry(product){
-
-    document.getElementById("modalProduct").value=product;
-
-    document.getElementById("enquiryModal").style.display="flex";
-
-}
-
-function closeEnquiry(){
-
-    document.getElementById("enquiryModal").style.display="none";
-
-}
-
-/* MAIN CONTACT FORM */
-
-document.getElementById("contactForm").addEventListener("submit",function(e){
-
-    e.preventDefault();
-
-    const name=document.getElementById("name").value;
-    const company=document.getElementById("company").value;
-    const phone=document.getElementById("phone").value;
-    const email=document.getElementById("email").value;
-    const product=document.getElementById("product").value;
-    const quantity=document.getElementById("quantity").value;
-    const message=document.getElementById("message").value;
-
-    const text=
-    "NEW WEBSITE ENQUIRY\n"+
-    "Name: "+name+"\n"+
-    "Company: "+company+"\n"+
-    "Phone: "+phone+"\n"+
-    "Email: "+email+"\n"+
-    "Product: "+product+"\n"+
-    "Quantity: "+quantity+"\n"+
-    "Message: "+message;
-
-    window.open(
-        "https://wa.me/"+whatsappNumber+
-        "?text="+encodeURIComponent(text),
-        "_blank",
-        "noopener,noreferrer"
-    );
-
-});
-
-/* PRODUCT MODAL FORM */
-
-document.getElementById("modalForm").addEventListener("submit",function(e){
-
-    e.preventDefault();
-
-    const product=document.getElementById("modalProduct").value;
-    const name=document.getElementById("modalName").value;
-    const phone=document.getElementById("modalPhone").value;
-    const quantity=document.getElementById("modalQuantity").value;
-    const message=document.getElementById("modalMessage").value;
-
-    const text=
-    "Hello Boxable Packaging!\n"+
-    "Product: "+product+"\n"+
-    "Name: "+name+"\n"+
-    "Phone: "+phone+"\n"+
-    "Quantity: "+quantity+"\n"+
-    "Requirements: "+message;
-
-    window.open(
-        "https://wa.me/"+whatsappNumber+
-        "?text="+encodeURIComponent(text),
-        "_blank",
-        "noopener,noreferrer"
-    );
-
-    closeEnquiry();
-
-});
-
-</script>
-
-</body>
-</html>
+    background:rgba(12,27,51,.72
