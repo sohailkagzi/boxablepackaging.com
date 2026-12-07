@@ -220,7 +220,7 @@ header{
 /* HERO */
 
 .hero{
-    min-height:590px;
+    min-height:610px;
     background:radial-gradient(circle at 80% 30%, #1f4885 0%, #11294f 45%, #071122 100%);
     color:white;
     display:flex;
@@ -243,7 +243,7 @@ header{
 
 .hero-grid{
     display:grid;
-    grid-template-columns:1.22fr 0.78fr;
+    grid-template-columns:1.15fr 0.85fr;
     gap:45px;
     align-items:center;
     padding:75px 0;
@@ -330,52 +330,194 @@ header{
     transform:translateY(-3px);
 }
 
+/* 3D CGI BOX OPEN SHOWCASE */
+
 .hero-showcase{
     display:flex;
-    justify-content:center;
+    flex-direction:column;
     align-items:center;
-    position:relative;
+    justify-content:center;
+    gap:18px;
 }
 
-.hero-card-frame{
-    width:350px;
-    height:350px;
-    border-radius:18px;
-    padding:14px;
-    background:linear-gradient(145deg, rgba(255,255,255,.14), rgba(255,255,255,.03));
-    border:1px solid rgba(199,166,104,.55);
-    box-shadow:0 28px 60px rgba(0,0,0,.5);
-    animation:floatBox 5.5s ease-in-out infinite;
+.cgi-stage{
+    width:360px;
+    height:360px;
+    perspective:1200px;
     position:relative;
+    display:flex;
+    align-items:center;
+    justify-content:center;
 }
 
-.hero-card-frame img{
+.cgi-box-3d{
+    width:320px;
+    height:320px;
+    position:relative;
+    transform-style:preserve-3d;
+    border-radius:16px;
+    background:linear-gradient(145deg, #102445, #060e1c);
+    border:1px solid rgba(199,166,104,.65);
+    box-shadow:0 30px 65px rgba(0,0,0,.58), 0 0 40px rgba(199,166,104,.16);
+    overflow:hidden;
+}
+
+.cgi-inner-glow{
+    position:absolute;
+    inset:0;
+    background:radial-gradient(circle at 50% 45%, rgba(230,204,152,.35), rgba(199,166,104,.08) 45%, transparent 75%);
+    opacity:0;
+    z-index:2;
+    pointer-events:none;
+    animation:cgiGlowReveal 4.2s cubic-bezier(.16,1,.3,1) forwards;
+}
+
+.cgi-box-photo{
     width:100%;
     height:100%;
     object-fit:cover;
-    border-radius:12px;
+    border-radius:15px;
+    transform:scale(1.08);
+    filter:brightness(.82) contrast(1.05);
+    animation:cgiInnerZoom 4.2s cubic-bezier(.16,1,.3,1) forwards;
 }
 
-.hero-floating-tag{
+.cgi-lid-flap{
     position:absolute;
-    bottom:-14px;
+    top:0;
+    left:0;
+    width:100%;
+    height:52%;
+    background:linear-gradient(160deg, #1b3d70 0%, #0d1f3d 75%, #071122 100%);
+    border-bottom:2px solid var(--gold);
+    transform-origin:top center;
+    transform:rotateX(0deg);
+    z-index:4;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    box-shadow:0 14px 30px rgba(0,0,0,.55);
+    animation:cgiLidSwingOpen 4.2s cubic-bezier(.22,1,.36,1) forwards;
+}
+
+.cgi-lid-gold-line{
+    width:58px;
+    height:2px;
+    background:linear-gradient(90deg, transparent, var(--gold-light), transparent);
+    margin-bottom:8px;
+}
+
+.cgi-lid-brand{
+    font-family:'Playfair Display', serif;
+    color:var(--gold-light);
+    font-size:15px;
+    letter-spacing:2.5px;
+    font-weight:700;
+}
+
+.cgi-lid-sub{
+    color:#cbd8ec;
+    font-size:10px;
+    letter-spacing:2px;
+    margin-top:4px;
+    text-transform:uppercase;
+}
+
+.cgi-reveal-ribbon{
+    position:absolute;
+    bottom:14px;
     left:50%;
-    transform:translateX(-50%);
-    background:var(--darker);
+    transform:translateX(-50%) translateY(14px);
+    background:rgba(5,13,26,.92);
     border:1px solid var(--gold);
     color:var(--gold-light);
-    padding:7px 18px;
+    padding:7px 16px;
     border-radius:30px;
-    font-size:12px;
-    font-weight:600;
+    font-size:11.5px;
+    font-weight:700;
     letter-spacing:1px;
     white-space:nowrap;
-    box-shadow:0 10px 25px rgba(0,0,0,.4);
+    z-index:5;
+    opacity:0;
+    box-shadow:0 10px 24px rgba(0,0,0,.45);
+    animation:cgiTagPop 4.2s cubic-bezier(.16,1,.3,1) forwards;
 }
 
-@keyframes floatBox{
-    0%, 100%{ transform:translateY(0px); }
-    50%{ transform:translateY(-12px); }
+.cgi-replay-anim .cgi-inner-glow,
+.cgi-replay-anim .cgi-box-photo,
+.cgi-replay-anim .cgi-lid-flap,
+.cgi-replay-anim .cgi-reveal-ribbon{
+    animation:none;
+}
+
+@keyframes cgiLidSwingOpen{
+    0%, 14%{
+        transform:rotateX(0deg);
+        opacity:1;
+    }
+    48%, 82%{
+        transform:rotateX(118deg);
+        opacity:.96;
+    }
+    100%{
+        transform:rotateX(132deg);
+        opacity:0;
+        pointer-events:none;
+    }
+}
+
+@keyframes cgiInnerZoom{
+    0%, 16%{
+        transform:scale(1.08);
+        filter:brightness(.78) contrast(1.04);
+    }
+    55%, 100%{
+        transform:scale(1);
+        filter:brightness(1.03) contrast(1.06);
+    }
+}
+
+@keyframes cgiGlowReveal{
+    0%, 18%{ opacity:0; }
+    45%{ opacity:1; }
+    100%{ opacity:.35; }
+}
+
+@keyframes cgiTagPop{
+    0%, 34%{
+        opacity:0;
+        transform:translateX(-50%) translateY(14px);
+    }
+    56%, 100%{
+        opacity:1;
+        transform:translateX(-50%) translateY(0);
+    }
+}
+
+.cgi-controls{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:8px;
+}
+
+.cgi-chip{
+    background:rgba(255,255,255,.08);
+    border:1px solid rgba(199,166,104,.38);
+    color:#e6eef9;
+    padding:6px 13px;
+    border-radius:20px;
+    font-size:11.5px;
+    font-weight:600;
+    transition:all .25s ease;
+}
+
+.cgi-chip:hover,
+.cgi-chip.active{
+    background:var(--gold);
+    color:var(--darker);
+    border-color:var(--gold-light);
 }
 
 @keyframes fadeUp{
@@ -1248,9 +1390,14 @@ footer a:hover{
         font-size:37px;
     }
 
-    .hero-card-frame{
-        width:290px;
-        height:290px;
+    .cgi-stage{
+        width:300px;
+        height:300px;
+    }
+
+    .cgi-box-3d{
+        width:280px;
+        height:280px;
     }
 
     .trust-grid,
@@ -1332,9 +1479,24 @@ Manufactured in Jaipur with heavy-duty Kappa board, concealed magnetic flaps, sm
 </div>
 
 <div class="hero-showcase">
-<div class="hero-card-frame">
-<img src="https://ik.imagekit.io/6icmhvax8/4x4%20slider%20drower%20box.jpg" alt="Boxable Custom Rigid Drawer Box">
-<div class="hero-floating-tag">✦ SIGNATURE RIGID COLLECTION</div>
+<div class="cgi-stage" id="cgiStage">
+<div class="cgi-box-3d">
+<div class="cgi-inner-glow"></div>
+<img id="cgiBoxImage" class="cgi-box-photo" src="https://ik.imagekit.io/6icmhvax8/4x4%20slider%20drower%20box.jpg" alt="Boxable 3D Opening Rigid Box">
+<div class="cgi-lid-flap">
+<div class="cgi-lid-gold-line"></div>
+<div class="cgi-lid-brand">BOXABLE</div>
+<div class="cgi-lid-sub">Jaipur Rigid Craft</div>
+</div>
+<div class="cgi-reveal-ribbon" id="cgiRibbonLabel">✦ 4×4 SLIDER DRAWER • VELVET READY</div>
+</div>
+</div>
+
+<div class="cgi-controls">
+<button type="button" class="cgi-chip active" onclick="switchCgiBox('https://ik.imagekit.io/6icmhvax8/4x4%20slider%20drower%20box.jpg', '✦ 4×4 SLIDER DRAWER • VELVET READY', this)">Drawer</button>
+<button type="button" class="cgi-chip" onclick="switchCgiBox('https://ik.imagekit.io/6icmhvax8/3x3%20megnet%20flap_.jpg', '✦ 3×3 MAGNETIC FLAP • CONCEALED LOCK', this)">Magnetic</button>
+<button type="button" class="cgi-chip" onclick="switchCgiBox('https://ik.imagekit.io/6icmhvax8/Necklace%20box%207x8.jpg', '✦ 7×8 NECKLACE • LUXURY PAD', this)">Necklace</button>
+<button type="button" class="cgi-chip" onclick="replayCgiOpen()">↻ Replay Open</button>
 </div>
 </div>
 
@@ -2158,6 +2320,32 @@ Send Enquiry On WhatsApp
 </div>
 
 <script>
+
+/* 3D CGI BOX OPEN CONTROLS */
+
+function replayCgiOpen(){
+    const stage=document.getElementById("cgiStage");
+    stage.classList.add("cgi-replay-anim");
+    void stage.offsetWidth;
+    stage.classList.remove("cgi-replay-anim");
+}
+
+function switchCgiBox(imgUrl, labelText, btn){
+    const img=document.getElementById("cgiBoxImage");
+    const label=document.getElementById("cgiRibbonLabel");
+    img.src=imgUrl;
+    label.textContent=labelText;
+
+    document.querySelectorAll(".cgi-chip").forEach(chip=>{
+        if(chip.textContent.trim()!=="↻ Replay Open"){
+            chip.classList.remove("active");
+        }
+    });
+    if(btn){
+        btn.classList.add("active");
+    }
+    replayCgiOpen();
+}
 
 /* SCROLL REVEAL ANIMATION */
 
