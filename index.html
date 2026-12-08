@@ -70,11 +70,6 @@
     --gold:#c7a668;
     --gold-light:#e6cc98;
     --border:#e2e8f2;
-    --box-lid-start:#1b3d70;
-    --box-lid-end:#071122;
-    --box-glow:rgba(230,204,152,.35);
-    --box-tint-bg:rgba(20,47,89,.12);
-    --box-photo-filter:brightness(1) contrast(1.04) saturate(1);
 }
 
 html{
@@ -259,7 +254,7 @@ header{
 /* HERO */
 
 .hero{
-    min-height:630px;
+    min-height:610px;
     background:radial-gradient(circle at 80% 30%, #1f4885 0%, #11294f 45%, #071122 100%);
     color:white;
     display:flex;
@@ -282,10 +277,10 @@ header{
 
 .hero-grid{
     display:grid;
-    grid-template-columns:1.1fr 0.9fr;
+    grid-template-columns:1.15fr 0.85fr;
     gap:45px;
     align-items:center;
-    padding:70px 0;
+    padding:75px 0;
     position:relative;
     z-index:2;
 }
@@ -307,7 +302,7 @@ header{
 }
 
 .hero h1{
-    font-size:52px;
+    font-size:54px;
     line-height:1.14;
     margin:20px 0;
     font-weight:700;
@@ -369,24 +364,19 @@ header{
     transform:translateY(-3px);
 }
 
-/* 3D CGI BOX OPEN + IPHONE COLOUR FINISH CUSTOMIZER */
+/* 3D CGI BOX OPEN SHOWCASE */
 
 .hero-showcase{
     display:flex;
     flex-direction:column;
     align-items:center;
     justify-content:center;
-    gap:14px;
-    background:rgba(255,255,255,.04);
-    border:1px solid rgba(255,255,255,.12);
-    border-radius:20px;
-    padding:20px;
-    backdrop-filter:blur(8px);
+    gap:18px;
 }
 
 .cgi-stage{
-    width:340px;
-    height:320px;
+    width:360px;
+    height:360px;
     perspective:1200px;
     position:relative;
     display:flex;
@@ -395,32 +385,21 @@ header{
 }
 
 .cgi-box-3d{
-    width:300px;
-    height:300px;
+    width:320px;
+    height:320px;
     position:relative;
     transform-style:preserve-3d;
     border-radius:16px;
     background:linear-gradient(145deg, #102445, #060e1c);
-    border:1px solid rgba(199,166,104,.7);
-    box-shadow:0 28px 60px rgba(0,0,0,.58), 0 0 38px var(--box-glow);
+    border:1px solid rgba(199,166,104,.65);
+    box-shadow:0 30px 65px rgba(0,0,0,.58), 0 0 40px rgba(199,166,104,.16);
     overflow:hidden;
-    transition:box-shadow .4s ease, border-color .4s ease;
-}
-
-.cgi-color-overlay{
-    position:absolute;
-    inset:0;
-    background:var(--box-tint-bg);
-    mix-blend-mode:color;
-    z-index:2;
-    pointer-events:none;
-    transition:background .4s ease;
 }
 
 .cgi-inner-glow{
     position:absolute;
     inset:0;
-    background:radial-gradient(circle at 50% 45%, var(--box-glow), rgba(199,166,104,.06) 50%, transparent 78%);
+    background:radial-gradient(circle at 50% 45%, rgba(230,204,152,.35), rgba(199,166,104,.08) 45%, transparent 75%);
     opacity:0;
     z-index:2;
     pointer-events:none;
@@ -432,8 +411,8 @@ header{
     height:100%;
     object-fit:cover;
     border-radius:15px;
-    filter:var(--box-photo-filter);
-    transition:filter .4s ease;
+    transform:scale(1.08);
+    filter:brightness(.82) contrast(1.05);
     animation:cgiInnerZoom 4.2s cubic-bezier(.16,1,.3,1) forwards;
 }
 
@@ -443,7 +422,7 @@ header{
     left:0;
     width:100%;
     height:52%;
-    background:linear-gradient(160deg, var(--box-lid-start) 0%, var(--box-lid-end) 100%);
+    background:linear-gradient(160deg, #1b3d70 0%, #0d1f3d 75%, #071122 100%);
     border-bottom:2px solid var(--gold);
     transform-origin:top center;
     transform:rotateX(0deg);
@@ -453,7 +432,6 @@ header{
     align-items:center;
     justify-content:center;
     box-shadow:0 14px 30px rgba(0,0,0,.55);
-    transition:background .4s ease;
     animation:cgiLidSwingOpen 4.2s cubic-bezier(.22,1,.36,1) forwards;
 }
 
@@ -473,7 +451,7 @@ header{
 }
 
 .cgi-lid-sub{
-    color:#eef4fc;
+    color:#cbd8ec;
     font-size:10px;
     letter-spacing:2px;
     margin-top:4px;
@@ -482,17 +460,17 @@ header{
 
 .cgi-reveal-ribbon{
     position:absolute;
-    bottom:12px;
+    bottom:14px;
     left:50%;
     transform:translateX(-50%) translateY(14px);
     background:rgba(5,13,26,.92);
     border:1px solid var(--gold);
     color:var(--gold-light);
-    padding:6px 14px;
+    padding:7px 16px;
     border-radius:30px;
-    font-size:11px;
+    font-size:11.5px;
     font-weight:700;
-    letter-spacing:.8px;
+    letter-spacing:1px;
     white-space:nowrap;
     z-index:5;
     opacity:0;
@@ -525,10 +503,12 @@ header{
 
 @keyframes cgiInnerZoom{
     0%, 16%{
-        transform:scale(1.07);
+        transform:scale(1.08);
+        filter:brightness(.78) contrast(1.04);
     }
     55%, 100%{
         transform:scale(1);
+        filter:brightness(1.03) contrast(1.06);
     }
 }
 
@@ -553,16 +533,16 @@ header{
     display:flex;
     flex-wrap:wrap;
     justify-content:center;
-    gap:7px;
+    gap:8px;
 }
 
 .cgi-chip{
     background:rgba(255,255,255,.08);
     border:1px solid rgba(199,166,104,.38);
     color:#e6eef9;
-    padding:6px 12px;
+    padding:6px 13px;
     border-radius:20px;
-    font-size:11px;
+    font-size:11.5px;
     font-weight:600;
     transition:all .25s ease;
 }
@@ -572,73 +552,6 @@ header{
     background:var(--gold);
     color:var(--darker);
     border-color:var(--gold-light);
-}
-
-/* APPLE-STYLE FINISH COLOUR PICKER */
-
-.finish-picker-box{
-    width:100%;
-    text-align:center;
-    padding-top:6px;
-    border-top:1px solid rgba(255,255,255,.1);
-}
-
-.finish-label{
-    font-size:13.5px;
-    font-weight:700;
-    color:#ffffff;
-    margin-bottom:10px;
-}
-
-.finish-label span{
-    color:var(--gold-light);
-}
-
-.swatch-row{
-    display:flex;
-    justify-content:center;
-    align-items:center;
-    gap:12px;
-    flex-wrap:wrap;
-    margin-bottom:12px;
-}
-
-.swatch-btn{
-    width:32px;
-    height:32px;
-    border-radius:50%;
-    border:2px solid rgba(255,255,255,.35);
-    outline:2px solid transparent;
-    outline-offset:2px;
-    transition:transform .2s ease, outline-color .2s ease, border-color .2s ease;
-    position:relative;
-}
-
-.swatch-btn:hover{
-    transform:scale(1.1);
-}
-
-.swatch-btn.active{
-    outline-color:#3b82f6;
-    border-color:#ffffff;
-    transform:scale(1.08);
-}
-
-.finish-quote-btn{
-    width:100%;
-    padding:10px 16px;
-    border-radius:8px;
-    background:rgba(199,166,104,.16);
-    border:1px solid rgba(199,166,104,.55);
-    color:var(--gold-light);
-    font-size:12.5px;
-    font-weight:700;
-    transition:all .25s ease;
-}
-
-.finish-quote-btn:hover{
-    background:var(--gold);
-    color:var(--darker);
 }
 
 @keyframes fadeUp{
@@ -1513,12 +1426,12 @@ footer a:hover{
 
     .cgi-stage{
         width:300px;
-        height:285px;
+        height:300px;
     }
 
     .cgi-box-3d{
-        width:270px;
-        height:270px;
+        width:280px;
+        height:280px;
     }
 
     .trust-grid,
@@ -1602,7 +1515,6 @@ Manufactured in Jaipur with heavy-duty Kappa board, concealed magnetic closure f
 <div class="hero-showcase">
 <div class="cgi-stage" id="cgiStage">
 <div class="cgi-box-3d">
-<div class="cgi-color-overlay"></div>
 <div class="cgi-inner-glow"></div>
 <img id="cgiBoxImage" class="cgi-box-photo" src="https://ik.imagekit.io/6icmhvax8/4x4%20slider%20drower%20box.jpg" alt="Custom Rigid Slider Drawer Box in Jaipur">
 <div class="cgi-lid-flap">
@@ -1615,24 +1527,10 @@ Manufactured in Jaipur with heavy-duty Kappa board, concealed magnetic closure f
 </div>
 
 <div class="cgi-controls">
-<button type="button" class="cgi-chip active" onclick="switchCgiBox('https://ik.imagekit.io/6icmhvax8/4x4%20slider%20drower%20box.jpg', '4x4 Slider Drawer Box', '✦ 4×4 SLIDER DRAWER • VELVET READY', this)">Drawer</button>
-<button type="button" class="cgi-chip" onclick="switchCgiBox('https://ik.imagekit.io/6icmhvax8/3x3%20megnet%20flap_.jpg', '3x3 Magnetic Flap Box', '✦ 3×3 MAGNETIC FLAP • CONCEALED LOCK', this)">Magnetic</button>
-<button type="button" class="cgi-chip" onclick="switchCgiBox('https://ik.imagekit.io/6icmhvax8/Necklace%20box%207x8.jpg', '7x8 Necklace Box', '✦ 7×8 NECKLACE • LUXURY PAD', this)">Necklace</button>
+<button type="button" class="cgi-chip active" onclick="switchCgiBox('https://ik.imagekit.io/6icmhvax8/4x4%20slider%20drower%20box.jpg', '✦ 4×4 SLIDER DRAWER • VELVET READY', this)">Drawer</button>
+<button type="button" class="cgi-chip" onclick="switchCgiBox('https://ik.imagekit.io/6icmhvax8/3x3%20megnet%20flap_.jpg', '✦ 3×3 MAGNETIC FLAP • CONCEALED LOCK', this)">Magnetic</button>
+<button type="button" class="cgi-chip" onclick="switchCgiBox('https://ik.imagekit.io/6icmhvax8/Necklace%20box%207x8.jpg', '✦ 7×8 NECKLACE • LUXURY PAD', this)">Necklace</button>
 <button type="button" class="cgi-chip" onclick="replayCgiOpen()">↻ Replay Open</button>
-</div>
-
-<!-- IPHONE-STYLE COLOUR SWATCH PICKER -->
-<div class="finish-picker-box">
-<div class="finish-label" id="finishLabel">Colour - <span>Royal Navy</span></div>
-<div class="swatch-row">
-<button type="button" class="swatch-btn active" title="Royal Navy" aria-label="Royal Navy" style="background:#163666;" onclick="selectBoxFinish('Royal Navy', '#1e447d', '#091529', 'rgba(22,54,102,.22)', 'rgba(130,175,245,.32)', 'brightness(1) contrast(1.04) saturate(1.05)', this)"></button>
-<button type="button" class="swatch-btn" title="Burgundy" aria-label="Burgundy" style="background:#5a1626;" onclick="selectBoxFinish('Burgundy', '#7a1c32', '#2b060f', 'rgba(122,28,50,.38)', 'rgba(214,82,114,.32)', 'brightness(.96) contrast(1.08) saturate(1.2)', this)"></button>
-<button type="button" class="swatch-btn" title="Emerald Green" aria-label="Emerald Green" style="background:#134e3a;" onclick="selectBoxFinish('Emerald Green', '#1b6e52', '#06241a', 'rgba(27,110,82,.35)', 'rgba(68,204,158,.28)', 'brightness(.98) contrast(1.06) saturate(1.18)', this)"></button>
-<button type="button" class="swatch-btn" title="Obsidian Black" aria-label="Obsidian Black" style="background:#1c1f26;" onclick="selectBoxFinish('Obsidian Black', '#2b303b', '#07080a', 'rgba(20,23,28,.45)', 'rgba(199,166,104,.28)', 'brightness(.88) contrast(1.12) saturate(.85)', this)"></button>
-<button type="button" class="swatch-btn" title="Ivory Cream" aria-label="Ivory Cream" style="background:#efe6d5;" onclick="selectBoxFinish('Ivory Cream', '#d8cbb4', '#8f7e63', 'rgba(239,230,213,.32)', 'rgba(245,232,204,.38)', 'brightness(1.06) contrast(1.02) saturate(.9)', this)"></button>
-<button type="button" class="swatch-btn" title="Champagne Gold" aria-label="Champagne Gold" style="background:#c7a668;" onclick="selectBoxFinish('Champagne Gold', '#cfa963', '#6b5022', 'rgba(199,166,104,.35)', 'rgba(235,202,136,.38)', 'brightness(1.03) contrast(1.05) saturate(1.15)', this)"></button>
-</div>
-<button type="button" class="finish-quote-btn" onclick="enquireSelectedFinish()">Enquire This Colour on WhatsApp →</button>
 </div>
 </div>
 
@@ -2457,10 +2355,7 @@ Send Enquiry On WhatsApp
 
 <script>
 
-/* 3D CGI BOX OPEN + IPHONE COLOUR FINISH STATE */
-
-let selectedBoxStyleName="4x4 Slider Drawer Box";
-let selectedBoxColourName="Royal Navy";
+/* 3D CGI BOX OPEN CONTROLS */
 
 function replayCgiOpen(){
     const stage=document.getElementById("cgiStage");
@@ -2469,10 +2364,9 @@ function replayCgiOpen(){
     stage.classList.remove("cgi-replay-anim");
 }
 
-function switchCgiBox(imgUrl, styleName, labelText, btn){
+function switchCgiBox(imgUrl, labelText, btn){
     const img=document.getElementById("cgiBoxImage");
     const label=document.getElementById("cgiRibbonLabel");
-    selectedBoxStyleName=styleName;
     img.src=imgUrl;
     label.textContent=labelText;
 
@@ -2485,37 +2379,6 @@ function switchCgiBox(imgUrl, styleName, labelText, btn){
         btn.classList.add("active");
     }
     replayCgiOpen();
-}
-
-function selectBoxFinish(colourName, lidStart, lidEnd, tintBg, glowRgba, filterCss, btn){
-    selectedBoxColourName=colourName;
-    const root=document.documentElement;
-    root.style.setProperty("--box-lid-start", lidStart);
-    root.style.setProperty("--box-lid-end", lidEnd);
-    root.style.setProperty("--box-tint-bg", tintBg);
-    root.style.setProperty("--box-glow", glowRgba);
-    root.style.setProperty("--box-photo-filter", filterCss);
-
-    document.getElementById("finishLabel").innerHTML="Colour - <span>"+colourName+"</span>";
-
-    document.querySelectorAll(".swatch-btn").forEach(swatch=>{
-        swatch.classList.remove("active");
-    });
-    if(btn){
-        btn.classList.add("active");
-    }
-}
-
-function enquireSelectedFinish(){
-    const message=
-    "Hello Boxable Packaging, I want a quote for "+selectedBoxStyleName+
-    " in Colour: "+selectedBoxColourName+". Please share bulk pricing and MOQ.";
-
-    window.open(
-        "https://wa.me/916376716114?text="+encodeURIComponent(message),
-        "_blank",
-        "noopener,noreferrer"
-    );
 }
 
 /* SCROLL REVEAL ANIMATION */
@@ -2603,7 +2466,7 @@ function whatsappProduct(product){
 
     const message=
     "Hello Boxable Packaging, I am interested in "+product+
-    " (Selected finish: "+selectedBoxColourName+"). Please share MOQ, pricing, and customization details.";
+    ". Please share MOQ, pricing, and customization details.";
 
     window.open(
         "https://wa.me/"+whatsappNumber+
@@ -2619,7 +2482,6 @@ function whatsappProduct(product){
 function openEnquiry(product){
 
     document.getElementById("modalProduct").value=product;
-    document.getElementById("modalMessage").value="Preferred Colour: "+selectedBoxColourName;
 
     document.getElementById("enquiryModal").style.display="flex";
 
@@ -2652,7 +2514,6 @@ document.getElementById("contactForm").addEventListener("submit",function(e){
     "Phone: "+phone+"\n"+
     "Email: "+email+"\n"+
     "Product: "+product+"\n"+
-    "Selected Colour: "+selectedBoxColourName+"\n"+
     "Quantity: "+quantity+"\n"+
     "Message: "+message;
 
