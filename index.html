@@ -2477,4 +2477,174 @@ function filterProducts(category,button){
 
     cards.forEach(card=>{
         const show=category==="All" || card.dataset.category===category;
-        card.style.
+        card.style.display=show ? "flex":"none";
+        if(show){
+            card.classList.add("active");
+        }
+    });
+
+    document.querySelectorAll(".filter-btn").forEach(btn=>{
+        btn.classList.remove("active");
+    });
+
+    if(button){
+        button.classList.add("active");
+    }
+}
+
+/* PRODUCT SEARCH */
+
+function searchProducts(){
+
+    const query=document.getElementById("productSearch").value.toLowerCase();
+
+    document.querySelectorAll(".product-card").forEach(card=>{
+
+        const text=card.innerText.toLowerCase();
+        const show=text.includes(query);
+        card.style.display=show?"flex":"none";
+        if(show){
+            card.classList.add("active");
+        }
+
+    });
+
+}
+
+/* WHATSAPP PRODUCT ENQUIRY */
+
+const whatsappNumber="916376716114";
+
+function whatsappProduct(product){
+
+    const message=
+    "Hello Boxable Packaging, I am interested in "+product+
+    ". Please share MOQ, pricing, and customization details.";
+
+    window.open(
+        "https://wa.me/"+whatsappNumber+
+        "?text="+encodeURIComponent(message),
+        "_blank",
+        "noopener,noreferrer"
+    );
+
+}
+
+/* OPEN MODAL */
+
+function openEnquiry(product){
+
+    document.getElementById("modalProduct").value=product;
+
+    document.getElementById("enquiryModal").style.display="flex";
+
+}
+
+function closeEnquiry(){
+
+    document.getElementById("enquiryModal").style.display="none";
+
+}
+
+/* MAIN CONTACT FORM */
+
+document.getElementById("contactForm").addEventListener("submit",function(e){
+
+    e.preventDefault();
+
+    const name=document.getElementById("name").value;
+    const company=document.getElementById("company").value;
+    const phone=document.getElementById("phone").value;
+    const email=document.getElementById("email").value;
+    const product=document.getElementById("product").value;
+    const quantity=document.getElementById("quantity").value;
+    const message=document.getElementById("message").value;
+
+    const text=
+    "NEW WEBSITE ENQUIRY\n"+
+    "Name: "+name+"\n"+
+    "Company: "+company+"\n"+
+    "Phone: "+phone+"\n"+
+    "Email: "+email+"\n"+
+    "Product: "+product+"\n"+
+    "Quantity: "+quantity+"\n"+
+    "Message: "+message;
+
+    window.open(
+        "https://wa.me/"+whatsappNumber+
+        "?text="+encodeURIComponent(text),
+        "_blank",
+        "noopener,noreferrer"
+    );
+
+});
+
+/* PRODUCT MODAL FORM */
+
+document.getElementById("modalForm").addEventListener("submit",function(e){
+
+    e.preventDefault();
+
+    const product=document.getElementById("modalProduct").value;
+    const name=document.getElementById("modalName").value;
+    const phone=document.getElementById("modalPhone").value;
+    const quantity=document.getElementById("modalQuantity").value;
+    const message=document.getElementById("modalMessage").value;
+
+    const text=
+    "Hello Boxable Packaging!\n"+
+    "Product: "+product+"\n"+
+    "Name: "+name+"\n"+
+    "Phone: "+phone+"\n"+
+    "Quantity: "+quantity+"\n"+
+    "Requirements: "+message;
+
+    window.open(
+        "https://wa.me/"+whatsappNumber+
+        "?text="+encodeURIComponent(text),
+        "_blank",
+        "noopener,noreferrer"
+    );
+
+    closeEnquiry();
+
+});
+
+</script>
+
+<!-- Collect.chat Chatbot Integration -->
+<script>
+(function(w, d) {
+  w.CollectId = "6b225c4475e902911bc90d99";
+  // Ensure bot loads even if disabled/paused in dashboard
+  var _form;
+  Object.defineProperty(w, 'form', {
+    configurable: true,
+    enumerable: true,
+    get: function() { return _form; },
+    set: function(val) {
+      if (val && val.config) {
+        val.config.disabled = false;
+      }
+      _form = val;
+    }
+  });
+  var h = d.head || d.getElementsByTagName("head")[0];
+  var s = d.createElement("script");
+  s.setAttribute("type", "text/javascript");
+  s.async = true;
+  s.setAttribute("src", "https://collectcdn.com/launcher.js");
+  h.appendChild(s);
+})(window, document);
+</script>
+<style>
+#collect-chat-launcher-container,
+.collect-chat-launcher {
+  z-index: 99999 !important;
+  bottom: 20px !important;
+  right: 20px !important;
+}
+</style>
+
+</body>
+</html>
