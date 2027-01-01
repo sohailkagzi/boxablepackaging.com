@@ -285,6 +285,79 @@ section{ padding:48px 0; }
 .section-heading small{ color:var(--gold-deep); letter-spacing:2px; font-weight:700; font-size:10.5px; }
 .section-heading h2{ font-size:clamp(22px, 4vw, 36px); margin:6px 0; color:var(--dark); }
 
+/* HOME JEWELLERY REEL CARD */
+.jewellery-reel-card{
+    display:grid;
+    grid-template-columns:minmax(0, 1fr) minmax(0, 1.1fr);
+    gap:22px;
+    align-items:center;
+    background:linear-gradient(150deg, var(--royal), var(--darker));
+    color:#fff;
+    border-radius:12px;
+    padding:18px;
+    margin-bottom:24px;
+    border:1px solid rgba(235,211,162,.52);
+    box-shadow:0 12px 26px rgba(9,21,41,.1);
+}
+.jewellery-reel-frame{
+    position:relative;
+    border-radius:10px;
+    overflow:hidden;
+    background:var(--darker);
+    border:1px solid rgba(199,166,104,.45);
+}
+.jewellery-reel-frame video{
+    width:100%;
+    max-height:330px;
+    object-fit:cover;
+    background:#050d1a;
+}
+.jewellery-reel-badge{
+    position:absolute;
+    top:10px;
+    left:10px;
+    background:rgba(9,21,41,.92);
+    color:var(--gold-light);
+    border:1px solid rgba(199,166,104,.55);
+    padding:4px 10px;
+    border-radius:20px;
+    font-size:10px;
+    font-weight:700;
+    letter-spacing:.8px;
+}
+.jewellery-reel-copy small{
+    color:var(--gold-light);
+    letter-spacing:2px;
+    font-weight:700;
+    font-size:10.5px;
+    text-transform:uppercase;
+}
+.jewellery-reel-copy h3{
+    font-size:clamp(20px, 2.7vw, 28px);
+    color:#fff;
+    margin:5px 0 8px;
+}
+.jewellery-reel-copy p{
+    color:#dce6f5;
+    font-size:13px;
+    margin-bottom:12px;
+}
+.reel-spec-row{
+    display:flex;
+    flex-wrap:wrap;
+    gap:6px;
+    margin-bottom:14px;
+}
+.reel-spec-pill{
+    background:rgba(255,255,255,.1);
+    color:var(--gold-light);
+    border:1px solid rgba(235,211,162,.42);
+    padding:4px 10px;
+    border-radius:4px;
+    font-size:11px;
+    font-weight:700;
+}
+
 /* CATEGORIES */
 .category-grid{ display:grid; grid-template-columns:repeat(5, minmax(0, 1fr)); gap:12px; }
 .category-card{ padding:16px 8px; text-align:center; background:var(--light); border:1px solid rgba(20,47,89,.14); border-radius:8px; cursor:pointer; transition:all .22s ease; }
@@ -531,7 +604,7 @@ footer p, footer a{ color:#c6d2e3; font-size:12.5px; display:block; margin:4px 0
 .close-modal{ position:absolute; right:12px; top:8px; font-size:24px; background:none; color:var(--dark); }
 
 @media(max-width:960px){
-    .crb-video-card{ grid-template-columns:1fr; }
+    .jewellery-reel-card, .crb-video-card{ grid-template-columns:1fr; }
     .crb-spec-grid, .crb-workflow-grid{ grid-template-columns:repeat(2, minmax(0, 1fr)); }
     .crb-finish-grid{ grid-template-columns:repeat(3, minmax(0, 1fr)); }
     .crb-moq-grid{ grid-template-columns:1fr; }
@@ -576,7 +649,7 @@ footer p, footer a{ color:#c6d2e3; font-size:12.5px; display:block; margin:4px 0
     .crb-spec-grid, .crb-workflow-grid{ grid-template-columns:repeat(2, minmax(0, 1fr)); gap:10px; }
     .crb-finish-grid{ grid-template-columns:repeat(2, minmax(0, 1fr)); gap:8px; }
     .crb-slide-meta{ padding:14px; }
-    .crb-video-card{ padding:14px; gap:14px; }
+    .jewellery-reel-card, .crb-video-card{ padding:14px; gap:14px; }
     .home-end-cta{ padding:26px 0; }
     .footer-grid, .crb-form-grid{ grid-template-columns:1fr; gap:12px; }
 }
@@ -702,8 +775,33 @@ footer p, footer a{ color:#c6d2e3; font-size:12.5px; display:block; margin:4px 0
   <section class="products-section" id="products">
     <div class="container">
       <div class="section-heading reveal">
-        <small>PRODUCT CATALOGUE</small>
+        <small>JEWELLERY PACKAGING</small>
         <h2>Rigid &amp; Jewellery Packaging Catalogue</h2>
+      </div>
+
+      <!-- Home Page Jewellery Section Foil Print Video (Autoplay) -->
+      <div class="jewellery-reel-card reveal" id="jewellery-reel-card">
+        <div class="jewellery-reel-frame">
+          <span class="jewellery-reel-badge">FOIL PRINT • 3.25 × 2.5 × 1.5</span>
+          <video id="jewelleryReelVideo" autoplay muted loop playsinline controls preload="auto" poster="https://ik.imagekit.io/6icmhvax8/3.25x2.5%20earing%20box.jpg">
+            <source src="https://ik.imagekit.io/6icmhvax8/VID-20260321-WA0002.mp4" type="video/mp4">
+            Your browser does not support HTML5 video.
+          </video>
+        </div>
+        <div class="jewellery-reel-copy">
+          <small>LIVE JEWELLERY BOX REEL</small>
+          <h3>Foil-Printed Jewellery Box (3.25 × 2.5 × 1.5)</h3>
+          <p>Crisp metallic foil branding on a compact 3.25×2.5×1.5 jewellery box—ideal for earrings, pendants, studs, and 925 silver SKUs.</p>
+          <div class="reel-spec-row">
+            <span class="reel-spec-pill">Size: 3.25 × 2.5 × 1.5</span>
+            <span class="reel-spec-pill">Foil Stamped Logo</span>
+            <span class="reel-spec-pill">Jewellery Ready</span>
+          </div>
+          <div class="hero-buttons">
+            <button type="button" class="btn-primary" onclick="openEnquiry('Foil Print Jewellery Box (3.25×2.5×1.5)')">Enquire Now</button>
+            <button type="button" class="whatsapp-btn" style="padding:11px 16px;" onclick="whatsappProduct('Foil Print Jewellery Box (3.25×2.5×1.5)')">WhatsApp Quote</button>
+          </div>
+        </div>
       </div>
 
       <input type="text" class="search-box reveal" id="productSearch" placeholder="Search size or style (e.g. 4x4, magnetic, ring)..." oninput="searchProducts()">
@@ -720,7 +818,7 @@ footer p, footer a{ color:#c6d2e3; font-size:12.5px; display:block; margin:4px 0
       <div class="product-grid" id="productGrid">
         <div class="product-card reveal" data-category="Custom Boxes"><div class="product-image"><span class="size-badge">4 × 4 INCH</span><img src="https://ik.imagekit.io/6icmhvax8/4x4%20slider%20drower%20box.jpg" alt="4x4 Slider Drawer Box" loading="lazy"></div><div class="product-info"><h3>4×4 Slider Drawer Box</h3><p>Smooth pull-out rigid drawer box with outer sleeve.</p><div class="product-actions"><button type="button" class="enquire-btn" onclick="openEnquiry('4x4 Slider Drawer Box')">Enquire</button><button type="button" class="whatsapp-btn" onclick="whatsappProduct('4x4 Slider Drawer Box')">WA</button></div></div></div>
         <div class="product-card reveal" data-category="Ring Boxes"><div class="product-image"><span class="size-badge">2 × 2 INCH</span><img src="https://ik.imagekit.io/6icmhvax8/2x2%20ring%20box_.jpg" alt="2x2 Ring Box" loading="lazy"></div><div class="product-info"><h3>2×2 Classic Ring Box</h3><p>Compact rigid ring box with velvet/foam insert.</p><div class="product-actions"><button type="button" class="enquire-btn" onclick="openEnquiry('2x2 Classic Ring Box')">Enquire</button><button type="button" class="whatsapp-btn" onclick="whatsappProduct('2x2 Classic Ring Box')">WA</button></div></div></div>
-        <div class="product-card reveal" data-category="Earring Boxes"><div class="product-image"><span class="size-badge">3.25 × 2.5 INCH</span><img src="https://ik.imagekit.io/6icmhvax8/3.25x2.5%20earing%20box.jpg" alt="3.25x2.5 Earring Box" loading="lazy"></div><div class="product-info"><h3>3.25×2.5 Earring Box</h3><p>Tailored rigid box with precision earring pad.</p><div class="product-actions"><button type="button" class="enquire-btn" onclick="openEnquiry('3.25x2.5 Earring Box')">Enquire</button><button type="button" class="whatsapp-btn" onclick="whatsappProduct('3.25x2.5 Earring Box')">WA</button></div></div></div>
+        <div class="product-card reveal" data-category="Earring Boxes"><div class="product-image"><span class="size-badge">3.25 × 2.5 × 1.5 INCH</span><img src="https://ik.imagekit.io/6icmhvax8/3.25x2.5%20earing%20box.jpg" alt="3.25x2.5x1.5 Earring Box" loading="lazy"></div><div class="product-info"><h3>3.25×2.5×1.5 Foil Earring Box</h3><p>Foil-stamped rigid jewellery box with precision pad.</p><div class="product-actions"><button type="button" class="enquire-btn" onclick="openEnquiry('3.25×2.5×1.5 Foil Earring Box')">Enquire</button><button type="button" class="whatsapp-btn" onclick="whatsappProduct('3.25×2.5×1.5 Foil Earring Box')">WA</button></div></div></div>
         <div class="product-card reveal" data-category="Necklace Boxes"><div class="product-image"><span class="size-badge">7 × 8 INCH</span><img src="https://ik.imagekit.io/6icmhvax8/Necklace%20box%207x8.jpg" alt="7x8 Necklace Box" loading="lazy"></div><div class="product-info"><h3>7×8 Necklace Box</h3><p>Spacious luxury necklace rigid box with velvet pad.</p><div class="product-actions"><button type="button" class="enquire-btn" onclick="openEnquiry('7x8 Necklace Box')">Enquire</button><button type="button" class="whatsapp-btn" onclick="whatsappProduct('7x8 Necklace Box')">WA</button></div></div></div>
         <div class="product-card reveal" data-category="Bangle Boxes"><div class="product-image"><span class="size-badge">9 × 2 INCH</span><img src="https://ik.imagekit.io/6icmhvax8/9x2%20small%20chain%20box_.jpg" alt="9x2 Chain Box" loading="lazy"></div><div class="product-info"><h3>9×2 Chain &amp; Bracelet Box</h3><p>Sleek elongated rigid box for chains &amp; bracelets.</p><div class="product-actions"><button type="button" class="enquire-btn" onclick="openEnquiry('9x2 Chain & Bracelet Box')">Enquire</button><button type="button" class="whatsapp-btn" onclick="whatsappProduct('9x2 Chain & Bracelet Box')">WA</button></div></div></div>
         <div class="product-card reveal" data-category="Custom Boxes"><div class="product-image"><span class="size-badge">3 × 3 INCH</span><img src="https://ik.imagekit.io/6icmhvax8/3x3%20megnet%20flap_.jpg" alt="3x3 Magnetic Box" loading="lazy"></div><div class="product-info"><h3>3×3 Magnetic Flap Box</h3><p>Concealed magnetic closure rigid box.</p><div class="product-actions"><button type="button" class="enquire-btn" onclick="openEnquiry('3x3 Magnetic Flap Box')">Enquire</button><button type="button" class="whatsapp-btn" onclick="whatsappProduct('3x3 Magnetic Flap Box')">WA</button></div></div></div>
@@ -766,6 +864,7 @@ footer p, footer a{ color:#c6d2e3; font-size:12.5px; display:block; margin:4px 0
           <input type="tel" id="phone" placeholder="Mobile / WhatsApp Number" required>
           <select id="product" required>
             <option value="">Select Box Style</option>
+            <option>Foil Print Jewellery Box (3.25×2.5×1.5)</option>
             <option>Ring Boxes (2x2)</option>
             <option>Earring Boxes (3.25x2.5)</option>
             <option>Necklace Box (7x8)</option>
@@ -1295,14 +1394,16 @@ function toggleMenu(){ document.getElementById("navLinks").classList.toggle("sho
 function setActiveNav(key){ document.querySelectorAll("#navLinks a").forEach(a => a.classList.toggle("active-tab", a.dataset.nav === key)); }
 function scrollToId(id){ const el = document.getElementById(id); if(el) el.scrollIntoView({ behavior:"smooth" }); }
 
-function playCrbReel(){
-  const reel = document.getElementById("crbReelVideo");
-  if(!reel) return;
+function tryAutoplayVideo(videoEl){
+  if(!videoEl) return;
   if(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  reel.muted = true;
-  const p = reel.play();
+  videoEl.muted = true;
+  const p = videoEl.play();
   if(p && typeof p.catch === "function") p.catch(() => {});
 }
+
+function playCrbReel(){ tryAutoplayVideo(document.getElementById("crbReelVideo")); }
+function playJewelleryReel(){ tryAutoplayVideo(document.getElementById("jewelleryReelVideo")); }
 
 function navigateView(view, targetId){
   const homeView = document.getElementById("homeView");
@@ -1313,6 +1414,8 @@ function navigateView(view, targetId){
     crbView.style.display="block";
     setActiveNav("crb");
     window.scrollTo({top:0,behavior:"smooth"});
+    const jewReel = document.getElementById("jewelleryReelVideo");
+    if(jewReel && !jewReel.paused) jewReel.pause();
     initCrbCarousel();
     replayCrbLid();
     revealCrbWorkflow();
@@ -1324,7 +1427,10 @@ function navigateView(view, targetId){
     stopCrbAutoplay();
     const reel = document.getElementById("crbReelVideo");
     if(reel && !reel.paused) reel.pause();
-    setTimeout(()=>scrollToId(targetId||"home"),40);
+    setTimeout(()=>{
+      scrollToId(targetId||"home");
+      playJewelleryReel();
+    },40);
   }
 }
 
@@ -1448,6 +1554,20 @@ function toggleFaq(btn){
 
 const revealObs = new IntersectionObserver((entries)=>{ entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add("active"); revealObs.unobserve(e.target); } }); }, {threshold:0.08});
 document.querySelectorAll(".reveal").forEach(el=>revealObs.observe(el));
+
+const jewReelEl = document.getElementById("jewelleryReelVideo");
+if(jewReelEl && "IntersectionObserver" in window){
+  const reelObs = new IntersectionObserver((entries)=>{
+    entries.forEach(entry=>{
+      if(entry.isIntersecting && document.getElementById("homeView").style.display !== "none"){
+        tryAutoplayVideo(jewReelEl);
+      } else if(!jewReelEl.paused){
+        jewReelEl.pause();
+      }
+    });
+  }, {threshold:0.25});
+  reelObs.observe(jewReelEl);
+}
 
 function filterProducts(cat,btn){
   document.querySelectorAll(".product-card").forEach(card=>{ const show=cat==="All"||card.dataset.category===cat; card.style.display=show?"flex":"none"; if(show) card.classList.add("active"); });
