@@ -59,7 +59,7 @@ html, body{
 h1, h2, h3, .serif{ font-family:'Playfair Display', Georgia, serif; }
 a{ text-decoration:none; color:inherit; }
 button{ cursor:pointer; border:none; }
-img{ max-width:100%; height:auto; display:block; }
+img, video{ max-width:100%; height:auto; display:block; }
 
 .container{
     width:93%;
@@ -368,6 +368,26 @@ section{ padding:48px 0; }
 }
 .crb-mini-pill.active, .crb-mini-pill:hover{ background:var(--gold); color:var(--darker); }
 
+/* CRB Video Showcase */
+.crb-video-card{
+    display:grid; grid-template-columns:minmax(0, 1.05fr) minmax(0, 0.95fr);
+    gap:24px; align-items:center;
+    background:linear-gradient(155deg, var(--royal), var(--darker));
+    color:#fff; border-radius:12px; padding:20px;
+    border:1px solid rgba(235,211,162,.5);
+    box-shadow:0 14px 30px rgba(9,21,41,.12);
+}
+.crb-video-frame{
+    position:relative; border-radius:10px; overflow:hidden;
+    background:var(--darker); border:1px solid rgba(199,166,104,.45);
+}
+.crb-video-frame video{
+    width:100%; max-height:420px; object-fit:cover; background:#050d1a;
+}
+.crb-video-copy small{ color:var(--gold-light); letter-spacing:2px; font-weight:700; font-size:10.5px; text-transform:uppercase; }
+.crb-video-copy h3{ font-size:clamp(21px, 2.8vw, 30px); color:#fff; margin:6px 0 10px; }
+.crb-video-copy p{ color:#dce6f5; font-size:13.5px; margin-bottom:14px; }
+
 /* Interactive CRB Carousel */
 .crb-carousel-wrap{
     background:#fff; border:1px solid rgba(20,47,89,.16); border-radius:12px; overflow:hidden;
@@ -511,6 +531,7 @@ footer p, footer a{ color:#c6d2e3; font-size:12.5px; display:block; margin:4px 0
 .close-modal{ position:absolute; right:12px; top:8px; font-size:24px; background:none; color:var(--dark); }
 
 @media(max-width:960px){
+    .crb-video-card{ grid-template-columns:1fr; }
     .crb-spec-grid, .crb-workflow-grid{ grid-template-columns:repeat(2, minmax(0, 1fr)); }
     .crb-finish-grid{ grid-template-columns:repeat(3, minmax(0, 1fr)); }
     .crb-moq-grid{ grid-template-columns:1fr; }
@@ -555,6 +576,7 @@ footer p, footer a{ color:#c6d2e3; font-size:12.5px; display:block; margin:4px 0
     .crb-spec-grid, .crb-workflow-grid{ grid-template-columns:repeat(2, minmax(0, 1fr)); gap:10px; }
     .crb-finish-grid{ grid-template-columns:repeat(2, minmax(0, 1fr)); gap:8px; }
     .crb-slide-meta{ padding:14px; }
+    .crb-video-card{ padding:14px; gap:14px; }
     .home-end-cta{ padding:26px 0; }
     .footer-grid, .crb-form-grid{ grid-template-columns:1fr; gap:12px; }
 }
@@ -804,6 +826,38 @@ footer p, footer a{ color:#c6d2e3; font-size:12.5px; display:block; margin:4px 0
         <div class="cgi-controls">
           <button type="button" class="cgi-chip" onclick="replayCrbLid()">↻ Replay Lid Open</button>
           <button type="button" class="cgi-chip" id="crbHeroLightboxBtn">🔍 Inspect Preview</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Video Reel Showcase -->
+  <section id="crb-video">
+    <div class="container">
+      <div class="section-heading">
+        <small>LIVE WALKTHROUGH</small>
+        <h2>Rigid Box Craft &amp; Unboxing Video</h2>
+      </div>
+      <div class="crb-video-card">
+        <div class="crb-video-frame">
+          <video id="crbReelVideo" controls playsinline preload="metadata" poster="https://ik.imagekit.io/6icmhvax8/fully%20coustomize%20slider%20box.jpg">
+            <source src="https://ik.imagekit.io/6icmhvax8/VID_20270102011000.mp4" type="video/mp4">
+            Your browser does not support HTML5 video.
+          </video>
+        </div>
+        <div class="crb-video-copy">
+          <small>JAIPUR WORKSHOP REEL</small>
+          <h3>See Finish, Board Fit &amp; Structure</h3>
+          <p>Inspect edge alignment, wrapping tightness, and unboxing feel before locking your 250+ or 500+ wholesale production run.</p>
+          <div class="crb-spec-chips" style="margin-bottom:14px;">
+            <span class="crb-spec-chip">1.4 / 1.7 mm Kappa</span>
+            <span class="crb-spec-chip">Foil &amp; UV Ready</span>
+            <span class="crb-spec-chip">Custom Inserts</span>
+          </div>
+          <div class="hero-buttons">
+            <button type="button" class="btn-primary" onclick="prefillQuoteStyle('Fully Customized Slider Boxes')">Get Quote For This Style</button>
+            <a href="https://wa.me/916376716114?text=Hello%20Boxable%20Packaging%2C%20I%20watched%20the%20custom%20rigid%20box%20video%20and%20need%20a%20quote." target="_blank" rel="noopener noreferrer" class="btn-outline">Ask On WhatsApp</a>
+          </div>
         </div>
       </div>
     </div>
@@ -1258,6 +1312,8 @@ function navigateView(view, targetId){
     homeView.style.display="block";
     setActiveNav(targetId||"home");
     stopCrbAutoplay();
+    const reel = document.getElementById("crbReelVideo");
+    if(reel && !reel.paused) reel.pause();
     setTimeout(()=>scrollToId(targetId||"home"),40);
   }
 }
