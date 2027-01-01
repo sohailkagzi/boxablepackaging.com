@@ -348,10 +348,68 @@ section{ padding:48px 0; }
 
 /* CUSTOM RIGID BOXES VIEW */
 .crb-banner{ background:radial-gradient(circle at 80% 30%, #1f4885 0%, #11294f 45%, #071122 100%); color:#fff; padding:42px 0; }
+.crb-hero-enter{ animation:crbFadeUp .65s cubic-bezier(.22,1,.36,1) both; }
+@keyframes crbFadeUp{ from{ opacity:0; transform:translateY(16px); } to{ opacity:1; transform:translateY(0); } }
+.crb-style-pills{ display:flex; flex-wrap:wrap; gap:6px; margin-top:12px; }
+.crb-mini-pill{
+    background:rgba(255,255,255,.1); border:1px solid rgba(199,166,104,.45);
+    color:#fff; padding:5px 10px; border-radius:20px; font-size:11px; font-weight:600;
+    transition:all .2s ease;
+}
+.crb-mini-pill.active, .crb-mini-pill:hover{ background:var(--gold); color:var(--darker); }
+
+/* Interactive CRB Carousel */
+.crb-carousel-wrap{
+    background:#fff; border:1px solid #e3eaf4; border-radius:12px; overflow:hidden;
+    box-shadow:0 12px 28px rgba(9,21,41,.07);
+}
+.crb-carousel-viewport{ position:relative; overflow:hidden; width:100%; touch-action:pan-y; }
+.crb-carousel-track{ display:flex; transition:transform .48s cubic-bezier(.22,1,.36,1); }
+.crb-slide{
+    min-width:100%; display:grid; grid-template-columns:minmax(0, 1.1fr) minmax(0, 0.9fr);
+    align-items:stretch; background:#fff;
+}
+.crb-slide-img{ height:340px; background:#091529; cursor:zoom-in; overflow:hidden; }
+.crb-slide-img img{ width:100%; height:100%; object-fit:cover; transition:transform .45s ease; }
+.crb-slide-img:hover img{ transform:scale(1.04); }
+.crb-slide-meta{
+    padding:24px; display:flex; flex-direction:column; justify-content:center; gap:10px;
+    background:linear-gradient(180deg, #ffffff 0%, #f7f9fc 100%);
+}
+.crb-slide-meta small{ color:#9a793d; letter-spacing:1.8px; font-weight:700; font-size:10.5px; text-transform:uppercase; }
+.crb-slide-meta h3{ font-size:clamp(20px, 2.6vw, 28px); color:var(--dark); }
+.crb-slide-meta p{ color:#556275; font-size:13.5px; }
+.crb-spec-chips{ display:flex; flex-wrap:wrap; gap:6px; }
+.crb-spec-chip{ background:#eef3fa; color:var(--royal); font-size:11px; font-weight:700; padding:4px 9px; border-radius:4px; }
+.crb-carousel-bar{
+    display:flex; align-items:center; justify-content:space-between; gap:12px;
+    padding:12px 18px; background:var(--dark); color:#fff; flex-wrap:wrap;
+}
+.crb-carousel-btns{ display:flex; gap:8px; }
+.crb-nav-btn{
+    background:rgba(255,255,255,.12); color:var(--gold-light); border:1px solid rgba(199,166,104,.45);
+    padding:6px 14px; border-radius:4px; font-weight:700; font-size:12px;
+}
+.crb-nav-btn:hover{ background:var(--gold); color:var(--darker); }
+.crb-dots{ display:flex; gap:7px; align-items:center; }
+.crb-dot{ width:9px; height:9px; border-radius:50%; background:rgba(255,255,255,.32); padding:0; }
+.crb-dot.active{ background:var(--gold-light); transform:scale(1.25); }
+
 .crb-style-grid{ display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:16px; }
-.crb-style-card{ background:#fff; border:1px solid #e3eaf4; border-radius:9px; overflow:hidden; display:flex; flex-direction:column; }
-.crb-style-media{ height:170px; position:relative; background:#0d2242; overflow:hidden; }
-.crb-style-media img{ width:100%; height:100%; object-fit:cover; }
+.crb-style-card{
+    background:#fff; border:1px solid #e3eaf4; border-radius:9px; overflow:hidden; display:flex; flex-direction:column;
+    position:relative; transition:transform .28s ease, box-shadow .28s ease, border-color .28s ease;
+}
+.crb-style-card::after{
+    content:""; position:absolute; inset:0; pointer-events:none;
+    background:linear-gradient(120deg, transparent 25%, rgba(230,204,152,.22) 50%, transparent 75%);
+    transform:translateX(-140%); transition:transform .7s ease;
+}
+.crb-style-card:hover{ transform:translateY(-5px); box-shadow:0 14px 28px rgba(9,21,41,.11); border-color:rgba(199,166,104,.65); }
+.crb-style-card:hover::after{ transform:translateX(140%); }
+.crb-style-media{ height:175px; position:relative; background:#0d2242; overflow:hidden; cursor:zoom-in; }
+.crb-style-media img{ width:100%; height:100%; object-fit:cover; transition:transform .4s ease; }
+.crb-style-card:hover .crb-style-media img{ transform:scale(1.05); }
 .crb-tag{
     position:absolute; top:8px; left:8px;
     background:rgba(9,21,41,.9); color:var(--gold-light);
@@ -360,9 +418,70 @@ section{ padding:48px 0; }
 }
 .crb-style-body{ padding:12px; display:flex; flex-direction:column; flex:1; }
 .crb-style-body h3{ font-size:15.5px; color:var(--dark); margin-bottom:4px; }
-.crb-style-body p{ font-size:12px; color:#5e6b7e; margin-bottom:10px; flex:1; }
+.crb-style-body p{ font-size:12px; color:#5e6b7e; margin-bottom:8px; flex:1; }
+.crb-card-specs{ font-size:10.5px; color:var(--royal); font-weight:700; margin-bottom:10px; }
+.crb-card-actions{ display:flex; gap:6px; }
+.crb-preview-btn{ background:#eef3fa; color:var(--royal); padding:8px 10px; border-radius:4px; font-weight:700; font-size:11.5px; }
+
+/* Specs, Finishes, Workflow, MOQ & FAQ */
+.crb-spec-grid{ display:grid; grid-template-columns:repeat(4, minmax(0, 1fr)); gap:14px; }
+.crb-spec-card{ background:#fff; border:1px solid #e3eaf4; border-top:3px solid var(--gold); border-radius:9px; padding:16px; }
+.crb-spec-card h3{ font-size:16px; color:var(--royal); margin-bottom:6px; }
+.crb-spec-card p{ font-size:12.5px; color:#556275; }
+.crb-usecases{ display:flex; flex-wrap:wrap; gap:8px; margin-top:18px; justify-content:center; }
+.crb-usecase-badge{ background:var(--light); border:1px solid #d5dfec; color:var(--dark); font-size:12px; font-weight:600; padding:6px 12px; border-radius:20px; }
+
+.crb-finish-grid{ display:grid; grid-template-columns:repeat(5, minmax(0, 1fr)); gap:10px; margin-bottom:26px; }
+.crb-finish-item{ background:#fff; border:1px solid #e3eaf4; border-radius:8px; padding:14px 10px; text-align:center; }
+.crb-finish-item strong{ display:block; color:var(--dark); font-size:13px; margin-bottom:3px; }
+.crb-finish-item span{ font-size:11px; color:#647287; }
+
+.crb-workflow-grid{ display:grid; grid-template-columns:repeat(4, minmax(0, 1fr)); gap:14px; }
+.crb-step-card{
+    background:var(--dark); color:#fff; border:1px solid rgba(199,166,104,.35); border-radius:9px; padding:16px;
+    opacity:0; transform:translateY(16px); transition:opacity .55s ease, transform .55s ease;
+}
+.crb-step-card.step-visible{ opacity:1; transform:translateY(0); }
+.crb-step-num{ color:var(--gold-light); font-size:11px; font-weight:700; letter-spacing:1.5px; margin-bottom:6px; }
+.crb-step-card h3{ font-size:16px; color:#fff; margin-bottom:5px; }
+.crb-step-card p{ font-size:12px; color:#cdd9ea; }
+
+.crb-moq-grid{ display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:16px; }
+.crb-moq-card{ background:#fff; border:1px solid #dfe7f3; border-radius:10px; padding:18px; display:flex; flex-direction:column; gap:8px; }
+.crb-moq-card.featured{ border:2px solid var(--gold); box-shadow:0 10px 24px rgba(20,47,89,.08); }
+.crb-moq-card h3{ font-size:18px; color:var(--royal); }
+.crb-moq-card ul{ list-style:none; font-size:12.5px; color:#4f5d72; }
+.crb-moq-card ul li{ padding:4px 0; border-bottom:1px dashed #e6ecf5; }
+
+.crb-faq-list{ max-width:860px; margin:0 auto; display:flex; flex-direction:column; gap:10px; }
+.crb-faq-item{ background:#fff; border:1px solid #dfe7f3; border-radius:8px; overflow:hidden; }
+.crb-faq-q{
+    width:100%; text-align:left; background:#fff; color:var(--dark); padding:14px 16px;
+    font-size:13.5px; font-weight:700; display:flex; justify-content:space-between; align-items:center; gap:12px;
+}
+.crb-faq-a{ display:none; padding:0 16px 14px; font-size:12.8px; color:#556275; line-height:1.55; }
+.crb-faq-item.open .crb-faq-a{ display:block; }
+.crb-faq-item.open .crb-faq-q{ color:var(--royal); background:#f6f9fd; }
+
 .crb-form-grid{ display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:10px; }
 .crb-form-full{ grid-column:1 / -1; }
+
+/* Lightbox Modal */
+.crb-lightbox{ position:fixed; inset:0; background:rgba(5,13,26,.88); z-index:4000; display:none; align-items:center; justify-content:center; padding:16px; }
+.crb-lightbox-box{
+    background:#fff; border-radius:12px; max-width:780px; width:100%; overflow:hidden;
+    border-top:4px solid var(--gold); position:relative;
+}
+.crb-lightbox-close{
+    position:absolute; top:10px; right:12px; z-index:5; width:34px; height:34px; border-radius:50%;
+    background:rgba(9,21,41,.86); color:#fff; font-size:20px; line-height:1;
+}
+.crb-lightbox-img-wrap{ background:#071122; max-height:420px; overflow:hidden; display:flex; align-items:center; justify-content:center; cursor:zoom-in; }
+.crb-lightbox-img-wrap img{ width:100%; max-height:420px; object-fit:contain; transition:transform .3s ease; }
+.crb-lightbox-img-wrap.zoomed img{ transform:scale(1.45); cursor:zoom-out; }
+.crb-lightbox-body{ padding:16px 20px; display:flex; justify-content:space-between; align-items:center; gap:14px; flex-wrap:wrap; }
+.crb-lightbox-body h3{ font-size:19px; color:var(--dark); }
+.crb-lightbox-body p{ font-size:12.5px; color:#556275; }
 
 /* FOOTER & FLOATING */
 footer{ background:var(--darker); color:#fff; padding:36px 0 18px; }
@@ -378,6 +497,14 @@ footer p, footer a{ color:#c6d2e3; font-size:12.5px; display:block; margin:4px 0
 .modal{ position:fixed; inset:0; background:rgba(9,21,41,.76); z-index:3000; display:none; align-items:center; justify-content:center; padding:14px; }
 .modal-content{ background:#fff; padding:20px; width:100%; max-width:420px; border-radius:9px; position:relative; border-top:4px solid var(--gold); }
 .close-modal{ position:absolute; right:12px; top:8px; font-size:24px; background:none; color:var(--dark); }
+
+@media(max-width:960px){
+    .crb-spec-grid, .crb-workflow-grid{ grid-template-columns:repeat(2, minmax(0, 1fr)); }
+    .crb-finish-grid{ grid-template-columns:repeat(3, minmax(0, 1fr)); }
+    .crb-moq-grid{ grid-template-columns:1fr; }
+    .crb-slide{ grid-template-columns:1fr; }
+    .crb-slide-img{ height:240px; }
+}
 
 @media(max-width:900px){
     .hero-grid, .about-grid, .contact-grid{ grid-template-columns:1fr; }
@@ -412,9 +539,22 @@ footer p, footer a{ color:#c6d2e3; font-size:12.5px; display:block; margin:4px 0
     .product-info, .crb-style-body{ padding:9px; }
     .product-info h3, .crb-style-body h3{ font-size:13px; }
     .product-info p, .crb-style-body p{ font-size:10.5px; line-height:1.35; margin-bottom:8px; }
-    .enquire-btn, .whatsapp-btn{ padding:6px 6px; font-size:10.5px; }
+    .enquire-btn, .whatsapp-btn, .crb-preview-btn{ padding:6px 6px; font-size:10.5px; }
+    .crb-spec-grid, .crb-workflow-grid{ grid-template-columns:repeat(2, minmax(0, 1fr)); gap:10px; }
+    .crb-finish-grid{ grid-template-columns:repeat(2, minmax(0, 1fr)); gap:8px; }
+    .crb-slide-meta{ padding:14px; }
     .home-end-cta{ padding:26px 0; }
     .footer-grid, .crb-form-grid{ grid-template-columns:1fr; gap:12px; }
+}
+
+@media (prefers-reduced-motion: reduce){
+    html{ scroll-behavior:auto; }
+    .marquee-track{ animation:none; }
+    .cgi-lid-flap{ animation:none; opacity:0; pointer-events:none; }
+    .crb-hero-enter{ animation:none; }
+    .reveal, .crb-step-card, .crb-carousel-track, .crb-style-card, .crb-style-card::after{
+        transition:none; opacity:1; transform:none;
+    }
 }
 </style>
 </head>
@@ -619,106 +759,323 @@ footer p, footer a{ color:#c6d2e3; font-size:12.5px; display:block; margin:4px 0
   </div>
 </div>
 
+<!-- UPGRADED CUSTOM RIGID BOXES LANDING VIEW -->
 <div id="crbView" style="display:none;">
+  <!-- 1. Hero & Interactive Box-Open Showcase -->
   <section class="crb-banner" id="crb-top">
-    <div class="container hero-grid">
+    <div class="container hero-grid crb-hero-enter">
       <div>
-        <div class="hero-badge">✦ Jaipur B2B Manufacturing ✦</div>
-        <h1>CUSTOM RIGID BOXES</h1>
-        <p>Magnetic, drawer, two-piece, book-style, shoulder neck &amp; collapsible rigid boxes engineered to match your brand.</p>
+        <div class="hero-badge">✦ Sanganer, Jaipur B2B Manufacturing ✦</div>
+        <h1>CUSTOM <span>RIGID BOXES</span></h1>
+        <p>Magnetic, drawer, two-piece, perfume rigid &amp; custom sleeve structures engineered with 1.4 mm / 1.7 mm Kappa board for jewellery, fragrance, and corporate gifting brands.</p>
         <div class="hero-buttons">
           <a href="#crb-quote" class="btn-primary" onclick="scrollToId('crb-quote'); return false;">Get Custom Quote</a>
           <button type="button" class="btn-outline" onclick="navigateView('home', 'products')">← Back to Catalogue</button>
         </div>
+        <div class="crb-style-pills" id="crbHeroPills">
+          <button type="button" class="crb-mini-pill active" data-crb-idx="0">Slider Box</button>
+          <button type="button" class="crb-mini-pill" data-crb-idx="1">Perfume Box</button>
+          <button type="button" class="crb-mini-pill" data-crb-idx="2">Unique Slider</button>
+          <button type="button" class="crb-mini-pill" data-crb-idx="3">Magnetic Box</button>
+          <button type="button" class="crb-mini-pill" data-crb-idx="4">Full Custom Slider</button>
+          <button type="button" class="crb-mini-pill" data-crb-idx="5">Rigid Magnetic</button>
+        </div>
       </div>
-      <div class="about-visual"><img src="https://ik.imagekit.io/6icmhvax8/fully%20coustomize%20slider%20box.jpg" alt="Fully Customized Slider Rigid Box"></div>
+
+      <div class="hero-showcase">
+        <div class="cgi-stage" id="crbCgiStage">
+          <div class="cgi-box-3d">
+            <img id="crbCgiImage" class="cgi-box-photo" src="https://ik.imagekit.io/6icmhvax8/slider%20box.jpg" alt="Slider Rigid Box Preview">
+            <div class="cgi-lid-flap"><div class="cgi-lid-brand">BOXABLE</div></div>
+            <div class="cgi-reveal-ribbon" id="crbCgiRibbon">✦ SLIDER DRAWER • 1.4MM–1.7MM KAPPA</div>
+          </div>
+        </div>
+        <div class="cgi-controls">
+          <button type="button" class="cgi-chip" onclick="replayCrbLid()">↻ Replay Lid Open</button>
+          <button type="button" class="cgi-chip" id="crbHeroLightboxBtn">🔍 Inspect Preview</button>
+        </div>
+      </div>
     </div>
   </section>
 
-  <section class="products-section">
+  <!-- 2. Interactive Image Slider / Carousel -->
+  <section id="crb-carousel-section">
+    <div class="container">
+      <div class="section-heading">
+        <small>INTERACTIVE SHOWCASE</small>
+        <h2>Custom Rigid Box Slider</h2>
+      </div>
+      <div class="crb-carousel-wrap" id="crbCarousel">
+        <div class="crb-carousel-viewport" id="crbViewport">
+          <div class="crb-carousel-track" id="crbTrack"></div>
+        </div>
+        <div class="crb-carousel-bar">
+          <div class="crb-carousel-btns">
+            <button type="button" class="crb-nav-btn" onclick="prevCrbSlide()">← Prev</button>
+            <button type="button" class="crb-nav-btn" onclick="nextCrbSlide()">Next →</button>
+          </div>
+          <div class="crb-dots" id="crbDots"></div>
+          <span style="font-size:11px;color:#cdd9ea;" id="crbSlideCounter">1 / 6</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Expanded Structural Gallery -->
+  <section class="products-section" id="crb-gallery">
     <div class="container">
       <div class="section-heading">
         <small>STRUCTURAL GALLERY</small>
         <h2>Custom Rigid Box Styles</h2>
       </div>
-      <div class="crb-style-grid">
+      <div class="crb-style-grid" id="crbGalleryGrid">
         <div class="crb-style-card">
-          <div class="crb-style-media">
+          <div class="crb-style-media" onclick="openCrbLightbox(0)">
             <span class="crb-tag">SLIDER BOX</span>
-            <img src="https://ik.imagekit.io/6icmhvax8/slider%20box.jpg" alt="Custom Slider Rigid Box" loading="lazy">
+            <img src="https://ik.imagekit.io/6icmhvax8/slider%20box.jpg" alt="Slider Drawer Boxes" loading="lazy">
           </div>
           <div class="crb-style-body">
             <h3>Slider Drawer Boxes</h3>
             <p>Smooth pull-out rigid tray with custom-wrapped outer sleeve.</p>
-            <button type="button" class="enquire-btn" onclick="prefillQuoteStyle('Drawer / Slider Boxes')">Get Quote</button>
+            <div class="crb-card-specs">1.4–1.7mm Kappa • MOQ 250+</div>
+            <div class="crb-card-actions">
+              <button type="button" class="enquire-btn" onclick="prefillQuoteStyle('Drawer / Slider Boxes')">Get Quote</button>
+              <button type="button" class="crb-preview-btn" onclick="openCrbLightbox(0)">Zoom</button>
+            </div>
           </div>
         </div>
 
         <div class="crb-style-card">
-          <div class="crb-style-media">
+          <div class="crb-style-media" onclick="openCrbLightbox(1)">
             <span class="crb-tag">PERFUME RIGID</span>
-            <img src="https://ik.imagekit.io/6icmhvax8/custom%20purfume%20box.png" alt="Custom Perfume Rigid Box" loading="lazy">
+            <img src="https://ik.imagekit.io/6icmhvax8/custom%20purfume%20box.png" alt="Custom Perfume Boxes" loading="lazy">
           </div>
           <div class="crb-style-body">
             <h3>Custom Perfume Boxes</h3>
             <p>Heavy-duty Kappa board structures with protective fragrance inserts.</p>
-            <button type="button" class="enquire-btn" onclick="prefillQuoteStyle('Custom Perfume Boxes')">Get Quote</button>
+            <div class="crb-card-specs">1.7mm Kappa • EPE/Velvet</div>
+            <div class="crb-card-actions">
+              <button type="button" class="enquire-btn" onclick="prefillQuoteStyle('Custom Perfume Boxes')">Get Quote</button>
+              <button type="button" class="crb-preview-btn" onclick="openCrbLightbox(1)">Zoom</button>
+            </div>
           </div>
         </div>
 
         <div class="crb-style-card">
-          <div class="crb-style-media">
+          <div class="crb-style-media" onclick="openCrbLightbox(2)">
             <span class="crb-tag">UNIQUE SLIDER</span>
-            <img src="https://ik.imagekit.io/6icmhvax8/unique%20slider%20box.PNG" alt="Unique Slider Rigid Box" loading="lazy">
+            <img src="https://ik.imagekit.io/6icmhvax8/unique%20slider%20box.PNG" alt="Unique Slider Boxes" loading="lazy">
           </div>
           <div class="crb-style-body">
             <h3>Unique Slider Boxes</h3>
             <p>Specialty die-cut sleeves and luxury drawer unboxing formats.</p>
-            <button type="button" class="enquire-btn" onclick="prefillQuoteStyle('Unique Slider Boxes')">Get Quote</button>
+            <div class="crb-card-specs">Custom Dieline • MOQ 250+</div>
+            <div class="crb-card-actions">
+              <button type="button" class="enquire-btn" onclick="prefillQuoteStyle('Unique Slider Boxes')">Get Quote</button>
+              <button type="button" class="crb-preview-btn" onclick="openCrbLightbox(2)">Zoom</button>
+            </div>
           </div>
         </div>
 
         <div class="crb-style-card">
-          <div class="crb-style-media">
+          <div class="crb-style-media" onclick="openCrbLightbox(3)">
             <span class="crb-tag">MAGNETIC</span>
-            <img src="https://ik.imagekit.io/6icmhvax8/custom%20megnetic%20box.PNG" alt="Custom Magnetic Rigid Box" loading="lazy">
+            <img src="https://ik.imagekit.io/6icmhvax8/custom%20megnetic%20box.PNG" alt="Custom Magnetic Boxes" loading="lazy">
           </div>
           <div class="crb-style-body">
             <h3>Custom Magnetic Boxes</h3>
             <p>Concealed magnetic flap closure with crisp folding edges.</p>
-            <button type="button" class="enquire-btn" onclick="prefillQuoteStyle('Magnetic Closure Boxes')">Get Quote</button>
+            <div class="crb-card-specs">1.7mm Kappa • Foil Ready</div>
+            <div class="crb-card-actions">
+              <button type="button" class="enquire-btn" onclick="prefillQuoteStyle('Magnetic Closure Boxes')">Get Quote</button>
+              <button type="button" class="crb-preview-btn" onclick="openCrbLightbox(3)">Zoom</button>
+            </div>
           </div>
         </div>
 
         <div class="crb-style-card">
-          <div class="crb-style-media">
+          <div class="crb-style-media" onclick="openCrbLightbox(4)">
             <span class="crb-tag">FULLY CUSTOM</span>
-            <img src="https://ik.imagekit.io/6icmhvax8/fully%20coustomize%20slider%20box.jpg" alt="Fully Customized Slider Rigid Box" loading="lazy">
+            <img src="https://ik.imagekit.io/6icmhvax8/fully%20coustomize%20slider%20box.jpg" alt="Fully Customized Slider Boxes" loading="lazy">
           </div>
           <div class="crb-style-body">
             <h3>Fully Customized Slider Boxes</h3>
             <p>Bespoke dimensions, foil stamping, and tailored compartments.</p>
-            <button type="button" class="enquire-btn" onclick="prefillQuoteStyle('Fully Customized Slider Boxes')">Get Quote</button>
+            <div class="crb-card-specs">Multi-Insert • MOQ 500+</div>
+            <div class="crb-card-actions">
+              <button type="button" class="enquire-btn" onclick="prefillQuoteStyle('Fully Customized Slider Boxes')">Get Quote</button>
+              <button type="button" class="crb-preview-btn" onclick="openCrbLightbox(4)">Zoom</button>
+            </div>
           </div>
         </div>
 
         <div class="crb-style-card">
-          <div class="crb-style-media">
+          <div class="crb-style-media" onclick="openCrbLightbox(5)">
             <span class="crb-tag">MAGNETIC RIGID</span>
-            <img src="https://ik.imagekit.io/6icmhvax8/customise%20rigid%20box%20megnetic.PNG" alt="Customized Magnetic Rigid Box" loading="lazy">
+            <img src="https://ik.imagekit.io/6icmhvax8/customise%20rigid%20box%20megnetic.PNG" alt="Customized Rigid Magnetic Boxes" loading="lazy">
           </div>
           <div class="crb-style-body">
             <h3>Customized Rigid Magnetic Boxes</h3>
             <p>Executive magnetic rigid boxes for retail, gifting, and export.</p>
-            <button type="button" class="enquire-btn" onclick="prefillQuoteStyle('Customized Rigid Magnetic Boxes')">Get Quote</button>
+            <div class="crb-card-specs">Export Grade • MOQ 250+</div>
+            <div class="crb-card-actions">
+              <button type="button" class="enquire-btn" onclick="prefillQuoteStyle('Customized Rigid Magnetic Boxes')">Get Quote</button>
+              <button type="button" class="crb-preview-btn" onclick="openCrbLightbox(5)">Zoom</button>
+            </div>
           </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Material, Board & Insert Specifications -->
+  <section id="crb-materials">
+    <div class="container">
+      <div class="section-heading">
+        <small>ENGINEERING STANDARDS</small>
+        <h2>Material, Board &amp; Insert Specifications</h2>
+      </div>
+      <div class="crb-spec-grid">
+        <div class="crb-spec-card">
+          <h3>1.4 mm Kappa Board</h3>
+          <p>Balanced rigidity for compact jewellery drawers, ring/earring sleeves, and lightweight retail boxes.</p>
+        </div>
+        <div class="crb-spec-card">
+          <h3>1.7 mm Kappa Board</h3>
+          <p>Heavy-duty structural core for luxury perfume boxes, large magnetic flaps, and export consignments.</p>
+        </div>
+        <div class="crb-spec-card">
+          <h3>Rigid Wrap Papers</h3>
+          <p>Art paper, dyed texture sheets, royal blue/gold brand wraps, and matte/gloss laminated covers.</p>
+        </div>
+        <div class="crb-spec-card">
+          <h3>EPE Foam &amp; Velvet</h3>
+          <p>Die-cut EPE foam cavities, suede/velvet pads, and ribbon pulls tailored to each SKU.</p>
+        </div>
+      </div>
+      <div class="crb-usecases">
+        <span class="crb-usecase-badge">925 Sterling Silver Jewellery</span>
+        <span class="crb-usecase-badge">Luxury Jewellery</span>
+        <span class="crb-usecase-badge">Fragrances &amp; Perfumes</span>
+        <span class="crb-usecase-badge">Corporate Gift Sets</span>
+        <span class="crb-usecase-badge">B2B Packaging Traders</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Finishes, Branding & Production Workflow -->
+  <section class="products-section" id="crb-production">
+    <div class="container">
+      <div class="section-heading">
+        <small>SURFACE CRAFT</small>
+        <h2>Finishes, Branding &amp; Production Workflow</h2>
+      </div>
+      <div class="crb-finish-grid">
+        <div class="crb-finish-item"><strong>UV Printing</strong><span>Spot &amp; raised highlights</span></div>
+        <div class="crb-finish-item"><strong>Embossing</strong><span>Sculpted logo relief</span></div>
+        <div class="crb-finish-item"><strong>Screen Printing</strong><span>Rich opaque ink runs</span></div>
+        <div class="crb-finish-item"><strong>Gold / Silver Foil</strong><span>Metallic hot stamping</span></div>
+        <div class="crb-finish-item"><strong>Lamination</strong><span>Soft-touch, matte, gloss</span></div>
+      </div>
+
+      <div class="crb-workflow-grid" id="crbWorkflow">
+        <div class="crb-step-card">
+          <div class="crb-step-num">STEP 01</div>
+          <h3>Dieline &amp; Sampling</h3>
+          <p>Dimension check, board selection, and approval proof before bulk lock.</p>
+        </div>
+        <div class="crb-step-card">
+          <div class="crb-step-num">STEP 02</div>
+          <h3>Board Cutting &amp; Wrapping</h3>
+          <p>Precision cutting, grooving, and tight outer wrap pasting in Jaipur.</p>
+        </div>
+        <div class="crb-step-card">
+          <div class="crb-step-num">STEP 03</div>
+          <h3>Finishing &amp; Insert Assembly</h3>
+          <p>Foil/UV branding, magnet/sleeve fitting, and EPE or velvet insert seating.</p>
+        </div>
+        <div class="crb-step-card">
+          <div class="crb-step-num">STEP 04</div>
+          <h3>Bulk Dispatch / Export</h3>
+          <p>Cartonized packing for Surat, Mumbai, Delhi, PAN India &amp; overseas cargo.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. MOQ, Lead Time & Sizing Guidance -->
+  <section id="crb-moq">
+    <div class="container">
+      <div class="section-heading">
+        <small>WHOLESALE PLANNING</small>
+        <h2>MOQ, Lead Time &amp; Sizing Guidance</h2>
+      </div>
+      <div class="crb-moq-grid">
+        <div class="crb-moq-card">
+          <h3>250+ Wholesale Run</h3>
+          <ul>
+            <li>Best for D2C launches &amp; seasonal drops</li>
+            <li>Standard 1.4mm / 1.7mm Kappa board</li>
+            <li>Single-style logo foil or wrap option</li>
+            <li>Indicative turnaround: 7–12 working days</li>
+          </ul>
+        </div>
+        <div class="crb-moq-card featured">
+          <h3>500+ Production Run</h3>
+          <ul>
+            <li>Optimal per-unit sheet yield &amp; pricing</li>
+            <li>Multi-finish branding &amp; custom inserts</li>
+            <li>Priority Jaipur workshop slot allocation</li>
+            <li>Indicative turnaround: 10–16 working days</li>
+          </ul>
+        </div>
+        <div class="crb-moq-card">
+          <h3>Traders &amp; Dieline Notes</h3>
+          <ul>
+            <li>White-label outsourcing for packaging traders</li>
+            <li>Sheet-yield planning (41×31" &amp; 25×36" stock)</li>
+            <li>Inner L × W × H clearance guidance included</li>
+            <li>Dedicated GST billing &amp; bulk dispatch</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. FAQ Accordion & Prefilled WhatsApp Quote Form -->
+  <section class="products-section" id="crb-faq">
+    <div class="container">
+      <div class="section-heading">
+        <small>COMMON QUESTIONS</small>
+        <h2>Custom Rigid Box FAQs</h2>
+      </div>
+      <div class="crb-faq-list">
+        <div class="crb-faq-item open">
+          <button type="button" class="crb-faq-q" onclick="toggleFaq(this)">What is the minimum order quantity (MOQ) for custom rigid boxes? <span>+</span></button>
+          <div class="crb-faq-a">Our standard custom runs start at 250+ units for select styles, while 500+ units unlock stronger per-box economics and multi-insert customization.</div>
+        </div>
+        <div class="crb-faq-item">
+          <button type="button" class="crb-faq-q" onclick="toggleFaq(this)">Can you manufacture custom EPE foam, velvet, or perfume inserts? <span>+</span></button>
+          <div class="crb-faq-a">Yes. We fabricate die-cut foam cavities, suede/velvet pads, and rigid dividers matched to your exact jewellery SKU or fragrance bottle dimensions.</div>
+        </div>
+        <div class="crb-faq-item">
+          <button type="button" class="crb-faq-q" onclick="toggleFaq(this)">How do foil stamping dies and branding finishes work? <span>+</span></button>
+          <div class="crb-faq-a">Brass/magnesium dies are prepared once from your vector logo (CDR/AI/PDF) for gold/silver foil stamping or embossing, and can be reused on repeat orders.</div>
+        </div>
+        <div class="crb-faq-item">
+          <button type="button" class="crb-faq-q" onclick="toggleFaq(this)">What is the typical sample and bulk production turnaround? <span>+</span></button>
+          <div class="crb-faq-a">Structural dummy checks are fast; pre-production samples and bulk manufacturing timelines depend on board thickness, foil/UV stages, and order volume.</div>
+        </div>
+        <div class="crb-faq-item">
+          <button type="button" class="crb-faq-q" onclick="toggleFaq(this)">Do you ship PAN India and support export / trader outsourcing? <span>+</span></button>
+          <div class="crb-faq-a">Yes. From Sanganer, Jaipur, we dispatch via courier and cargo partners to Surat, Mumbai, Delhi, PAN India, and assist with export/trader orders.</div>
         </div>
       </div>
     </div>
   </section>
 
   <section id="crb-quote">
-    <div class="container" style="max-width:820px;">
+    <div class="container" style="max-width:860px;">
       <div class="section-heading">
         <small>DIRECT B2B ENQUIRY</small>
         <h2>Custom Rigid Box Quote Form</h2>
@@ -738,12 +1095,37 @@ footer p, footer a{ color:#c6d2e3; font-size:12.5px; display:block; margin:4px 0
             <option>Two-Piece Rigid Boxes</option>
           </select>
           <input type="text" id="crbDimensions" placeholder="Dimensions (L × W × H)" required>
-          <input type="number" id="crbQuantity" placeholder="Quantity" required class="crb-form-full">
+          <input type="number" id="crbQuantity" placeholder="Quantity (e.g. 250, 500)" required>
+          <select id="crbFinish">
+            <option value="Gold Foil Stamping">Finish: Gold Foil Stamping</option>
+            <option value="Silver Foil Stamping">Finish: Silver Foil Stamping</option>
+            <option value="Spot UV + Matte Lamination">Finish: Spot UV + Matte Lamination</option>
+            <option value="Embossing + Velvet Insert">Finish: Embossing + Velvet Insert</option>
+            <option value="Screen Printing / Custom">Finish: Screen Printing / Custom</option>
+          </select>
+          <textarea id="crbNotes" rows="2" placeholder="Board (1.4mm / 1.7mm Kappa), insert type, or trader notes" class="crb-form-full"></textarea>
         </div>
         <button type="submit" class="submit-btn">GET CUSTOM QUOTE ON WHATSAPP</button>
       </form>
     </div>
   </section>
+</div>
+
+<!-- Lightbox Modal for CRB Images -->
+<div class="crb-lightbox" id="crbLightbox" onclick="if(event.target===this) closeCrbLightbox()">
+  <div class="crb-lightbox-box">
+    <button type="button" class="crb-lightbox-close" onclick="closeCrbLightbox()" aria-label="Close">×</button>
+    <div class="crb-lightbox-img-wrap" id="crbLightboxImgWrap" onclick="this.classList.toggle('zoomed')">
+      <img id="crbLightboxImg" src="" alt="Custom Rigid Box Zoom View">
+    </div>
+    <div class="crb-lightbox-body">
+      <div>
+        <h3 id="crbLightboxTitle">Rigid Box Style</h3>
+        <p id="crbLightboxMeta">Click image to toggle zoom</p>
+      </div>
+      <button type="button" class="btn-primary" id="crbLightboxQuoteBtn">Prefill Quote With This Style</button>
+    </div>
+  </div>
 </div>
 
 <footer>
@@ -782,22 +1164,217 @@ footer p, footer a{ color:#c6d2e3; font-size:12.5px; display:block; margin:4px 0
 
 <script>
 const whatsappNumber = "916376716114";
+const crbSlidesData = [
+  {
+    title: "Slider Drawer Boxes",
+    quoteStyle: "Drawer / Slider Boxes",
+    tag: "SLIDER BOX",
+    board: "1.4 mm / 1.7 mm Kappa",
+    useCase: "925 Silver & Gift Sets",
+    moq: "MOQ 250+",
+    desc: "Smooth pull-out rigid tray with custom-wrapped outer sleeve and ribbon/thumb notch.",
+    img: "https://ik.imagekit.io/6icmhvax8/slider%20box.jpg"
+  },
+  {
+    title: "Custom Perfume Boxes",
+    quoteStyle: "Custom Perfume Boxes",
+    tag: "PERFUME RIGID",
+    board: "1.7 mm Kappa Board",
+    useCase: "Fragrances & Attars",
+    moq: "MOQ 250+",
+    desc: "Heavy-duty rigid fragrance cartons engineered with protective EPE foam or velvet cradles.",
+    img: "https://ik.imagekit.io/6icmhvax8/custom%20purfume%20box.png"
+  },
+  {
+    title: "Unique Slider Boxes",
+    quoteStyle: "Unique Slider Boxes",
+    tag: "UNIQUE SLIDER",
+    board: "1.4 mm / 1.7 mm Kappa",
+    useCase: "D2C Jewellery Brands",
+    moq: "MOQ 250+",
+    desc: "Distinctive die-cut sleeves and luxury drawer unboxing mechanics for stand-out shelf presence.",
+    img: "https://ik.imagekit.io/6icmhvax8/unique%20slider%20box.PNG"
+  },
+  {
+    title: "Custom Magnetic Boxes",
+    quoteStyle: "Magnetic Closure Boxes",
+    tag: "MAGNETIC",
+    board: "1.7 mm Kappa Board",
+    useCase: "Luxury Jewellery & Hampers",
+    moq: "MOQ 250+",
+    desc: "Concealed magnetic flap closure with sharp folding edges and foil/UV branding compatibility.",
+    img: "https://ik.imagekit.io/6icmhvax8/custom%20megnetic%20box.PNG"
+  },
+  {
+    title: "Fully Customized Slider Boxes",
+    quoteStyle: "Fully Customized Slider Boxes",
+    tag: "FULLY CUSTOM",
+    board: "1.7 mm Kappa Board",
+    useCase: "Bridal & Multi-SKU Sets",
+    moq: "MOQ 500+",
+    desc: "Bespoke dimensions, multi-compartment inserts, and full-wrap custom paper finishes.",
+    img: "https://ik.imagekit.io/6icmhvax8/fully%20coustomize%20slider%20box.jpg"
+  },
+  {
+    title: "Customized Rigid Magnetic Boxes",
+    quoteStyle: "Customized Rigid Magnetic Boxes",
+    tag: "MAGNETIC RIGID",
+    board: "1.7 mm Export Grade",
+    useCase: "Retail & Export Buyers",
+    moq: "MOQ 250+",
+    desc: "Executive rigid magnetic structures built for repeat B2B orders, traders, and overseas dispatch.",
+    img: "https://ik.imagekit.io/6icmhvax8/customise%20rigid%20box%20megnetic.PNG"
+  }
+];
+
+let crbSlideIdx = 0;
+let crbTimer = null;
+let crbTouchStartX = 0;
+let crbLightboxIdx = 0;
+
 function toggleMenu(){ document.getElementById("navLinks").classList.toggle("show"); }
 function setActiveNav(key){ document.querySelectorAll("#navLinks a").forEach(a => a.classList.toggle("active-tab", a.dataset.nav === key)); }
 function scrollToId(id){ const el = document.getElementById(id); if(el) el.scrollIntoView({ behavior:"smooth" }); }
+
 function navigateView(view, targetId){
   const homeView = document.getElementById("homeView");
   const crbView = document.getElementById("crbView");
   document.getElementById("navLinks").classList.remove("show");
-  if(view === "crb"){ homeView.style.display="none"; crbView.style.display="block"; setActiveNav("crb"); window.scrollTo({top:0,behavior:"smooth"}); }
-  else { crbView.style.display="none"; homeView.style.display="block"; setActiveNav(targetId||"home"); setTimeout(()=>scrollToId(targetId||"home"),40); }
+  if(view === "crb"){
+    homeView.style.display="none";
+    crbView.style.display="block";
+    setActiveNav("crb");
+    window.scrollTo({top:0,behavior:"smooth"});
+    initCrbCarousel();
+    replayCrbLid();
+    revealCrbWorkflow();
+  } else {
+    crbView.style.display="none";
+    homeView.style.display="block";
+    setActiveNav(targetId||"home");
+    stopCrbAutoplay();
+    setTimeout(()=>scrollToId(targetId||"home"),40);
+  }
 }
+
 function replayCgiOpen(){ const s=document.getElementById("cgiStage"); s.classList.add("cgi-replay-anim"); void s.offsetWidth; s.classList.remove("cgi-replay-anim"); }
 function switchCgiBox(url,label,btn){
   document.getElementById("cgiBoxImage").src=url; document.getElementById("cgiRibbonLabel").textContent=label;
   document.querySelectorAll(".cgi-chip").forEach(c=>{ if(c.textContent.trim()!=="↻ Replay") c.classList.remove("active"); });
   if(btn) btn.classList.add("active"); replayCgiOpen();
 }
+
+function replayCrbLid(){
+  const s = document.getElementById("crbCgiStage");
+  if(!s) return;
+  s.classList.add("cgi-replay-anim"); void s.offsetWidth; s.classList.remove("cgi-replay-anim");
+}
+
+function syncCrbHeroShowcase(idx){
+  const item = crbSlidesData[idx] || crbSlidesData[0];
+  const img = document.getElementById("crbCgiImage");
+  const ribbon = document.getElementById("crbCgiRibbon");
+  if(img) img.src = item.img;
+  if(ribbon) ribbon.textContent = "✦ " + item.tag + " • " + item.board.toUpperCase();
+  document.querySelectorAll("#crbHeroPills .crb-mini-pill").forEach((btn, i) => btn.classList.toggle("active", i === idx));
+}
+
+function initCrbCarousel(){
+  const track = document.getElementById("crbTrack");
+  const dots = document.getElementById("crbDots");
+  if(!track || track.dataset.ready) { startCrbAutoplay(); return; }
+  track.innerHTML = crbSlidesData.map((d, i) => `
+    <div class="crb-slide">
+      <div class="crb-slide-img" onclick="openCrbLightbox(${i})"><img src="${d.img}" alt="${d.title}" loading="lazy"></div>
+      <div class="crb-slide-meta">
+        <small>${d.tag}</small>
+        <h3>${d.title}</h3>
+        <p>${d.desc}</p>
+        <div class="crb-spec-chips">
+          <span class="crb-spec-chip">${d.board}</span>
+          <span class="crb-spec-chip">${d.useCase}</span>
+          <span class="crb-spec-chip">${d.moq}</span>
+        </div>
+        <div class="hero-buttons" style="margin-top:6px;">
+          <button type="button" class="enquire-btn" style="flex:0 0 auto;padding:9px 16px;" onclick="prefillQuoteStyle('${d.quoteStyle.replace(/'/g,"\\'")}')">Prefill Quote</button>
+          <button type="button" class="crb-preview-btn" onclick="openCrbLightbox(${i})">Open Lightbox</button>
+        </div>
+      </div>
+    </div>
+  `).join("");
+  dots.innerHTML = crbSlidesData.map((_, i) => `<button type="button" class="crb-dot ${i===0?'active':''}" onclick="goToCrbSlide(${i})" aria-label="Slide ${i+1}"></button>`).join("");
+  track.dataset.ready = "1";
+
+  document.querySelectorAll("#crbHeroPills .crb-mini-pill").forEach(btn => {
+    btn.addEventListener("click", () => goToCrbSlide(Number(btn.dataset.crbIdx || 0)));
+  });
+
+  const wrap = document.getElementById("crbCarousel");
+  wrap.addEventListener("mouseenter", stopCrbAutoplay);
+  wrap.addEventListener("mouseleave", startCrbAutoplay);
+
+  const vp = document.getElementById("crbViewport");
+  vp.addEventListener("touchstart", e => { crbTouchStartX = e.changedTouches[0].clientX; }, {passive:true});
+  vp.addEventListener("touchend", e => {
+    const dx = e.changedTouches[0].clientX - crbTouchStartX;
+    if(Math.abs(dx) > 40) dx < 0 ? nextCrbSlide() : prevCrbSlide();
+  }, {passive:true});
+
+  document.getElementById("crbHeroLightboxBtn").onclick = () => openCrbLightbox(crbSlideIdx);
+  goToCrbSlide(0);
+  startCrbAutoplay();
+}
+
+function goToCrbSlide(idx){
+  const total = crbSlidesData.length;
+  crbSlideIdx = ((idx % total) + total) % total;
+  const track = document.getElementById("crbTrack");
+  if(track) track.style.transform = `translateX(-${crbSlideIdx * 100}%)`;
+  document.querySelectorAll("#crbDots .crb-dot").forEach((d, i) => d.classList.toggle("active", i === crbSlideIdx));
+  const counter = document.getElementById("crbSlideCounter");
+  if(counter) counter.textContent = `${crbSlideIdx + 1} / ${total}`;
+  syncCrbHeroShowcase(crbSlideIdx);
+}
+function nextCrbSlide(){ goToCrbSlide(crbSlideIdx + 1); replayCrbLid(); }
+function prevCrbSlide(){ goToCrbSlide(crbSlideIdx - 1); replayCrbLid(); }
+function startCrbAutoplay(){
+  stopCrbAutoplay();
+  if(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  crbTimer = setInterval(() => goToCrbSlide(crbSlideIdx + 1), 4600);
+}
+function stopCrbAutoplay(){ if(crbTimer){ clearInterval(crbTimer); crbTimer = null; } }
+
+function openCrbLightbox(idx){
+  crbLightboxIdx = idx;
+  const d = crbSlidesData[idx] || crbSlidesData[0];
+  document.getElementById("crbLightboxImgWrap").classList.remove("zoomed");
+  document.getElementById("crbLightboxImg").src = d.img;
+  document.getElementById("crbLightboxTitle").textContent = d.title;
+  document.getElementById("crbLightboxMeta").textContent = `${d.board} • ${d.useCase} • ${d.moq} (Click photo to zoom)`;
+  document.getElementById("crbLightboxQuoteBtn").onclick = () => {
+    closeCrbLightbox();
+    prefillQuoteStyle(d.quoteStyle);
+  };
+  document.getElementById("crbLightbox").style.display = "flex";
+}
+function closeCrbLightbox(){
+  document.getElementById("crbLightboxImgWrap").classList.remove("zoomed");
+  document.getElementById("crbLightbox").style.display = "none";
+}
+
+function revealCrbWorkflow(){
+  const cards = document.querySelectorAll("#crbWorkflow .crb-step-card");
+  cards.forEach((c, i) => setTimeout(() => c.classList.add("step-visible"), i * 110));
+}
+
+function toggleFaq(btn){
+  const item = btn.closest(".crb-faq-item");
+  if(!item) return;
+  item.classList.toggle("open");
+  const sign = btn.querySelector("span");
+  if(sign) sign.textContent = item.classList.contains("open") ? "−" : "+";
+}
+
 const revealObs = new IntersectionObserver((entries)=>{ entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add("active"); revealObs.unobserve(e.target); } }); }, {threshold:0.08});
 document.querySelectorAll(".reveal").forEach(el=>revealObs.observe(el));
 
@@ -832,7 +1409,13 @@ function prefillQuoteStyle(style){
   scrollToId("crb-quote");
 }
 document.getElementById("contactForm").addEventListener("submit",function(e){ e.preventDefault(); const txt="ENQUIRY\nName: "+name.value+"\nPhone: "+phone.value+"\nStyle: "+product.value+"\nQty: "+quantity.value+"\nMsg: "+message.value; window.open("https://wa.me/"+whatsappNumber+"?text="+encodeURIComponent(txt),"_blank","noopener,noreferrer"); });
-document.getElementById("customRigidQuoteForm").addEventListener("submit",function(e){ e.preventDefault(); const txt="CUSTOM RIGID QUOTE\nName: "+crbName.value+"\nWA: "+crbWhatsapp.value+"\nStyle: "+crbStyle.value+"\nDim: "+crbDimensions.value+"\nQty: "+crbQuantity.value; window.open("https://wa.me/"+whatsappNumber+"?text="+encodeURIComponent(txt),"_blank","noopener,noreferrer"); });
+document.getElementById("customRigidQuoteForm").addEventListener("submit",function(e){
+  e.preventDefault();
+  const finish = document.getElementById("crbFinish") ? document.getElementById("crbFinish").value : "";
+  const notes = document.getElementById("crbNotes") ? document.getElementById("crbNotes").value : "";
+  const txt="CUSTOM RIGID QUOTE\nName: "+crbName.value+"\nWA: "+crbWhatsapp.value+"\nStyle: "+crbStyle.value+"\nDim: "+crbDimensions.value+"\nQty: "+crbQuantity.value+(finish?"\nFinish: "+finish:"")+(notes?"\nNotes: "+notes:"");
+  window.open("https://wa.me/"+whatsappNumber+"?text="+encodeURIComponent(txt),"_blank","noopener,noreferrer");
+});
 document.getElementById("modalForm").addEventListener("submit",function(e){ e.preventDefault(); const txt="PRODUCT ENQUIRY\nProduct: "+modalProduct.value+"\nName: "+modalName.value+"\nPhone: "+modalPhone.value; window.open("https://wa.me/"+whatsappNumber+"?text="+encodeURIComponent(txt),"_blank","noopener,noreferrer"); closeEnquiry(); });
 setActiveNav("home");
 </script>
