@@ -11,17 +11,24 @@
   gtag('js', new Date());
 </script>
 
-<title>Custom Rigid Boxes | BOXABLE PACKAGING — Jaipur B2B Manufacturer</title>
-<meta name="description" content="Custom Rigid Boxes manufactured by BOXABLE PACKAGING in Jaipur, India. Magnetic, drawer, two-piece, book-style, shoulder neck &amp; collapsible rigid boxes with offset/digital printing and foil finishing.">
+<title>Boxable Packaging | Custom Rigid Box Manufacturer in Jaipur &amp; Jewellery Packaging</title>
+
+<meta name="description" content="Boxable Packaging is a custom rigid box and luxury jewellery packaging manufacturer in Sanganer, Jaipur. Bulk magnetic boxes, slider drawer boxes, ring, earring &amp; necklace boxes for B2B brands.">
+<meta name="keywords" content="rigid box manufacturer in Jaipur, custom rigid boxes Jaipur, luxury jewellery packaging, 925 silver jewellery boxes, magnetic flap boxes, slider drawer boxes, Kappa board boxes, ring box, earring box, necklace box, bridal haram box, bulk packaging India">
 <meta name="robots" content="index, follow">
-<link rel="canonical" href="https://boxablepackaging.com/custom-rigid-boxes/">
+<meta name="geo.region" content="IN-RJ">
+<meta name="geo.placename" content="Jaipur, Rajasthan">
 
 <meta property="og:type" content="website">
-<meta property="og:title" content="Custom Rigid Boxes | BOXABLE PACKAGING">
-<meta property="og:description" content="Premium custom rigid boxes designed and manufactured in Jaipur for B2B brands.">
-<meta property="og:url" content="https://boxablepackaging.com/custom-rigid-boxes/">
+<meta property="og:title" content="Boxable Packaging | Bespoke Rigid Boxes &amp; Luxury Packaging Manufacturer">
+<meta property="og:description" content="Heavy-duty Kappa board rigid boxes, magnetic boxes, drawer boxes &amp; tailored jewellery inserts manufactured in Jaipur for B2B brands.">
+<meta property="og:image" content="https://ik.imagekit.io/6icmhvax8/4x4%20slider%20drower%20box.jpg">
+<meta property="og:url" content="https://boxablepackaging.com">
 
 <link rel="icon" type="image/png" sizes="32x32" href="https://ik.imagekit.io/6icmhvax8/IMG_20261210_075403.png?updatedAt=1796869569845">
+<link rel="icon" type="image/png" sizes="192x192" href="https://ik.imagekit.io/6icmhvax8/IMG_20261210_075403.png?updatedAt=1796869569845">
+<link rel="shortcut icon" type="image/png" href="https://ik.imagekit.io/6icmhvax8/IMG_20261210_075403.png?updatedAt=1796869569845">
+<link rel="apple-touch-icon" href="https://ik.imagekit.io/6icmhvax8/IMG_20261210_075403.png?updatedAt=1796869569845">
 <meta name="theme-color" content="#142f59">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -31,22 +38,21 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Service",
-  "name": "Custom Rigid Boxes Manufacturing",
-  "serviceType": "Custom Rigid Box Manufacturing",
-  "url": "https://boxablepackaging.com/custom-rigid-boxes/",
-  "provider": {
-    "@type": "Manufacturer",
-    "name": "BOXABLE PACKAGING",
-    "url": "https://boxablepackaging.com",
-    "telephone": "+91-6376716114",
-    "address": {
-      "@type": "PostalAddress",
-      "addressLocality": "Sanganer, Jaipur",
-      "addressRegion": "Rajasthan",
-      "addressCountry": "IN"
-    }
+  "@type": "Manufacturer",
+  "name": "Boxable Packaging",
+  "description": "Custom rigid box, magnetic box, sliding drawer box, and luxury jewellery packaging manufacturer in Jaipur, Rajasthan, India.",
+  "url": "https://boxablepackaging.com",
+  "logo": "https://ik.imagekit.io/6icmhvax8/IMG_20261210_075403.png?updatedAt=1796869569845",
+  "telephone": "+91-6376716114",
+  "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Sanganer, Jaipur",
+    "addressRegion": "Rajasthan",
+    "addressCountry": "IN"
   },
+  "sameAs": [
+    "https://www.instagram.com/boxable_packaging?cnvx=d2phdjl4NWdzMzZo"
+  ],
   "areaServed": ["IN", "US", "GB", "AE"]
 }
 </script>
@@ -143,7 +149,7 @@ button{
 
 /* HEADER */
 header{
-    background:rgba(255,255,255,.94);
+    background:rgba(255,255,255,.96);
     backdrop-filter:blur(12px);
     -webkit-backdrop-filter:blur(12px);
     position:sticky;
@@ -193,6 +199,7 @@ header{
     position:relative;
     padding:4px 0;
     transition:color .25s ease;
+    white-space:nowrap;
 }
 
 .nav-links a::after{
@@ -207,12 +214,12 @@ header{
 }
 
 .nav-links a:hover,
-.nav-links a.active-page{
+.nav-links a.active-tab{
     color:var(--royal);
 }
 
 .nav-links a:hover::after,
-.nav-links a.active-page::after{
+.nav-links a.active-tab::after{
     width:100%;
 }
 
@@ -300,14 +307,19 @@ header{
 .hero h1{
     font-size:52px;
     line-height:1.14;
-    margin:20px 0 12px;
+    margin:20px 0;
     font-weight:700;
+}
+
+.hero h1 span{
+    color:var(--gold-light);
+    font-style:italic;
 }
 
 .hero p{
     color:#d8e3f3;
     font-size:16.5px;
-    margin-bottom:28px;
+    margin-bottom:32px;
     max-width:590px;
 }
 
@@ -357,19 +369,312 @@ header{
     transform:translateY(-3px);
 }
 
+/* 3D CGI BOX OPEN SHOWCASE */
+.hero-showcase{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    gap:18px;
+}
+
+.cgi-stage{
+    width:360px;
+    height:360px;
+    perspective:1200px;
+    position:relative;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+}
+
+.cgi-box-3d{
+    width:320px;
+    height:320px;
+    position:relative;
+    transform-style:preserve-3d;
+    border-radius:16px;
+    background:linear-gradient(145deg, #102445, #060e1c);
+    border:1px solid rgba(199,166,104,.65);
+    box-shadow:0 30px 65px rgba(0,0,0,.58), 0 0 40px rgba(199,166,104,.16);
+    overflow:hidden;
+}
+
+.cgi-inner-glow{
+    position:absolute;
+    inset:0;
+    background:radial-gradient(circle at 50% 45%, rgba(230,204,152,.35), rgba(199,166,104,.08) 45%, transparent 75%);
+    opacity:0;
+    z-index:2;
+    pointer-events:none;
+    animation:cgiGlowReveal 4.2s cubic-bezier(.16,1,.3,1) forwards;
+}
+
+.cgi-box-photo{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    border-radius:15px;
+    transform:scale(1.08);
+    filter:brightness(.82) contrast(1.05);
+    animation:cgiInnerZoom 4.2s cubic-bezier(.16,1,.3,1) forwards;
+}
+
+.cgi-lid-flap{
+    position:absolute;
+    top:0;
+    left:0;
+    width:100%;
+    height:52%;
+    background:linear-gradient(160deg, #1b3d70 0%, #0d1f3d 75%, #071122 100%);
+    border-bottom:2px solid var(--gold);
+    transform-origin:top center;
+    transform:rotateX(0deg);
+    z-index:4;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    box-shadow:0 14px 30px rgba(0,0,0,.55);
+    animation:cgiLidSwingOpen 4.2s cubic-bezier(.22,1,.36,1) forwards;
+}
+
+.cgi-lid-gold-line{
+    width:58px;
+    height:2px;
+    background:linear-gradient(90deg, transparent, var(--gold-light), transparent);
+    margin-bottom:8px;
+}
+
+.cgi-lid-brand{
+    font-family:'Playfair Display', serif;
+    color:var(--gold-light);
+    font-size:15px;
+    letter-spacing:2.5px;
+    font-weight:700;
+}
+
+.cgi-lid-sub{
+    color:#cbd8ec;
+    font-size:10px;
+    letter-spacing:2px;
+    margin-top:4px;
+    text-transform:uppercase;
+}
+
+.cgi-reveal-ribbon{
+    position:absolute;
+    bottom:14px;
+    left:50%;
+    transform:translateX(-50%) translateY(14px);
+    background:rgba(5,13,26,.92);
+    border:1px solid var(--gold);
+    color:var(--gold-light);
+    padding:7px 16px;
+    border-radius:30px;
+    font-size:11.5px;
+    font-weight:700;
+    letter-spacing:1px;
+    white-space:nowrap;
+    z-index:5;
+    opacity:0;
+    box-shadow:0 10px 24px rgba(0,0,0,.45);
+    animation:cgiTagPop 4.2s cubic-bezier(.16,1,.3,1) forwards;
+}
+
+.cgi-replay-anim .cgi-inner-glow,
+.cgi-replay-anim .cgi-box-photo,
+.cgi-replay-anim .cgi-lid-flap,
+.cgi-replay-anim .cgi-reveal-ribbon{
+    animation:none;
+}
+
+@keyframes cgiLidSwingOpen{
+    0%, 14%{ transform:rotateX(0deg); opacity:1; }
+    48%, 82%{ transform:rotateX(118deg); opacity:.96; }
+    100%{ transform:rotateX(132deg); opacity:0; pointer-events:none; }
+}
+
+@keyframes cgiInnerZoom{
+    0%, 16%{ transform:scale(1.08); filter:brightness(.78) contrast(1.04); }
+    55%, 100%{ transform:scale(1); filter:brightness(1.03) contrast(1.06); }
+}
+
+@keyframes cgiGlowReveal{
+    0%, 18%{ opacity:0; }
+    45%{ opacity:1; }
+    100%{ opacity:.35; }
+}
+
+@keyframes cgiTagPop{
+    0%, 34%{ opacity:0; transform:translateX(-50%) translateY(14px); }
+    56%, 100%{ opacity:1; transform:translateX(-50%) translateY(0); }
+}
+
+.cgi-controls{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:8px;
+}
+
+.cgi-chip{
+    background:rgba(255,255,255,.08);
+    border:1px solid rgba(199,166,104,.38);
+    color:#e6eef9;
+    padding:6px 13px;
+    border-radius:20px;
+    font-size:11.5px;
+    font-weight:600;
+    transition:all .25s ease;
+}
+
+.cgi-chip:hover,
+.cgi-chip.active{
+    background:var(--gold);
+    color:var(--darker);
+    border-color:var(--gold-light);
+}
+
+/* VARIETY MARQUEE */
+.variety-slider-section{
+    background:var(--cream);
+    padding:52px 0 58px;
+    border-bottom:1px solid #eae4d7;
+    overflow:hidden;
+}
+
+.variety-header{
+    text-align:center;
+    margin-bottom:32px;
+    padding:0 5%;
+}
+
+.variety-header small{
+    color:#9a793d;
+    letter-spacing:3px;
+    font-weight:700;
+    font-size:11.5px;
+    text-transform:uppercase;
+}
+
+.variety-header h2{
+    font-size:32px;
+    color:var(--dark);
+    margin-top:6px;
+}
+
+.marquee-wrapper{
+    position:relative;
+    width:100%;
+    overflow:hidden;
+    padding:8px 0;
+}
+
+.marquee-track{
+    display:flex;
+    gap:22px;
+    width:max-content;
+    animation:slideVariety 34s linear infinite;
+}
+
+.marquee-wrapper:hover .marquee-track{
+    animation-play-state:paused;
+}
+
+@keyframes slideVariety{
+    0%{ transform:translateX(0); }
+    100%{ transform:translateX(-50%); }
+}
+
+.variety-slide-card{
+    width:240px;
+    background:#ffffff;
+    border-radius:10px;
+    overflow:hidden;
+    border:1px solid #e6e0d4;
+    box-shadow:0 8px 22px rgba(9,21,41,.06);
+    cursor:pointer;
+    transition:all .35s ease;
+    flex-shrink:0;
+}
+
+.variety-slide-card:hover{
+    transform:translateY(-6px);
+    border-color:var(--gold);
+}
+
+.variety-slide-img{
+    height:175px;
+    width:100%;
+    overflow:hidden;
+    position:relative;
+}
+
+.variety-slide-img img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+}
+
+.variety-slide-tag{
+    position:absolute;
+    bottom:10px;
+    left:10px;
+    background:rgba(9,21,41,.86);
+    color:var(--gold-light);
+    font-size:10.5px;
+    font-weight:600;
+    padding:4px 9px;
+    border-radius:4px;
+}
+
+.variety-slide-body{
+    padding:14px 16px;
+}
+
+.variety-slide-body h4{
+    font-size:15px;
+    color:var(--dark);
+    font-weight:700;
+    margin-bottom:3px;
+}
+
+.variety-slide-body span{
+    font-size:12px;
+    color:#7a6338;
+    font-weight:600;
+}
+
+/* TRUST */
+.trust{
+    padding:36px 0;
+    background:#ffffff;
+    border-bottom:1px solid var(--border);
+}
+
+.trust-grid{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:20px;
+    text-align:center;
+}
+
+.trust-item h3{
+    color:var(--royal);
+    font-size:27px;
+    margin-bottom:4px;
+}
+
+.trust-item p{
+    font-size:13px;
+    color:#586579;
+    font-weight:500;
+}
+
 /* SECTIONS */
 section{
     padding:82px 0;
-}
-
-.products-section{
-    background:#f8fafd;
-}
-
-.manufacturing{
-    background:var(--cream);
-    border-top:1px solid #ece6d9;
-    border-bottom:1px solid #ece6d9;
 }
 
 .section-heading{
@@ -397,59 +702,305 @@ section{
     margin:auto;
 }
 
-/* MEDIA & SLOT IMAGES */
-.crb-slot-img{
+/* CATEGORIES */
+.category-grid{
+    display:grid;
+    grid-template-columns:repeat(5,1fr);
+    gap:20px;
+}
+
+.category-card{
+    padding:32px 16px;
+    text-align:center;
+    background:var(--light);
+    border:1px solid #dfe7f3;
+    transition:all .35s cubic-bezier(.16,1,.3,1);
+    cursor:pointer;
+    border-radius:8px;
+}
+
+.category-card:hover{
+    background:var(--royal);
+    color:white;
+    transform:translateY(-6px);
+}
+
+.category-icon{
+    font-size:36px;
+    margin-bottom:12px;
+}
+
+.category-card h3{
+    font-family:'Plus Jakarta Sans', sans-serif;
+    font-size:15.5px;
+    font-weight:700;
+}
+
+/* PRODUCTS */
+.products-section{
+    background:#f8fafd;
+}
+
+.search-box{
+    width:100%;
+    max-width:450px;
+    display:block;
+    margin:0 auto 26px;
+    padding:14px 18px;
+    border:1px solid #cbd7e8;
+    border-radius:30px;
+    outline:none;
+    font-size:14px;
+}
+
+.product-controls{
+    display:flex;
+    justify-content:center;
+    gap:10px;
+    flex-wrap:wrap;
+    margin-bottom:36px;
+}
+
+.filter-btn{
+    padding:10px 22px;
+    background:white;
+    border:1px solid #d5dfec;
+    border-radius:30px;
+    font-weight:600;
+    font-size:13.5px;
+    color:var(--dark);
+}
+
+.filter-btn.active,
+.filter-btn:hover{
+    background:var(--royal);
+    color:white;
+    border-color:var(--royal);
+}
+
+.product-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:28px;
+}
+
+.product-card{
+    background:white;
+    border:1px solid #e3eaf4;
+    border-radius:10px;
+    overflow:hidden;
+    display:flex;
+    flex-direction:column;
+}
+
+.product-image{
+    height:270px;
+    background:#edf2f9;
+    position:relative;
+    overflow:hidden;
+}
+
+.product-image img{
     width:100%;
     height:100%;
     object-fit:cover;
     display:block;
 }
 
-.crb-media-frame{
-    height:210px;
-    position:relative;
-    overflow:hidden;
-    background:#0d2242;
-}
-
-.crb-media-frame .tag{
+.size-badge{
     position:absolute;
-    top:10px;
-    left:10px;
-    z-index:2;
-    background:rgba(5,13,26,.88);
+    top:14px;
+    left:14px;
+    background:rgba(9,21,41,.88);
     color:var(--gold-light);
-    font-size:10.5px;
+    font-size:11px;
     font-weight:700;
-    padding:4px 9px;
+    padding:5px 11px;
     border-radius:4px;
-    border:1px solid rgba(199,166,104,.4);
-    letter-spacing:.5px;
 }
 
-.crb-finish-card .crb-media-frame{
-    height:135px;
+.product-info{
+    padding:22px;
+    display:flex;
+    flex-direction:column;
+    flex:1;
 }
 
-.crb-hero-sub{
-    color:var(--gold-light);
-    font-size:20px;
+.product-info h3{
+    font-size:19px;
+    color:var(--dark);
+    margin-bottom:8px;
+}
+
+.product-info p{
+    color:#5e6b7e;
+    font-size:13.5px;
+    margin-bottom:18px;
+    flex:1;
+}
+
+.product-actions{
+    display:flex;
+    gap:10px;
+}
+
+.enquire-btn{
+    flex:1;
+    background:var(--royal);
+    color:white;
+    padding:12px;
+    border-radius:5px;
     font-weight:600;
-    margin-bottom:14px;
-    letter-spacing:.3px;
+    font-size:13.5px;
 }
 
-.crb-hero-card{
-    background:rgba(9,21,41,.72);
-    border:1px solid rgba(199,166,104,.55);
-    border-radius:14px;
-    padding:20px;
-    box-shadow:0 24px 55px rgba(0,0,0,.45);
+.whatsapp-btn{
+    background:#22c55e;
+    color:white;
+    padding:12px 16px;
+    border-radius:5px;
+    font-weight:600;
+    font-size:13.5px;
 }
 
-.crb-hero-card .crb-media-frame{
-    height:290px;
+/* ABOUT */
+.about-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:60px;
+    align-items:center;
+}
+
+.about-visual{
+    min-height:380px;
+    background:linear-gradient(135deg, var(--darker), var(--royal-mid));
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    border-radius:12px;
+    padding:28px;
+}
+
+.about-visual img{
+    width:100%;
+    max-width:440px;
+    height:325px;
+    object-fit:cover;
+    border-radius:8px;
+    border:2px solid var(--gold);
+}
+
+.about-points{
+    list-style:none;
+}
+
+.about-points li{
+    margin:12px 0;
+    color:var(--dark);
+    font-weight:600;
+    font-size:14.5px;
+}
+
+.about-points li span{
+    color:var(--gold);
+    background:var(--royal);
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    width:22px;
+    height:22px;
+    border-radius:50%;
+    font-size:12px;
+    margin-right:10px;
+}
+
+/* MANUFACTURING & CONTACT */
+.manufacturing{
+    background:var(--cream);
+    border-top:1px solid #ece6d9;
+    border-bottom:1px solid #ece6d9;
+}
+
+.manufacturing-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:28px;
+}
+
+.manufacturing-card{
+    background:white;
+    padding:36px 28px;
+    text-align:center;
     border-radius:10px;
+    border:1px solid #e7e1d5;
+}
+
+.cta{
+    background:radial-gradient(circle at center, #1d427a 0%, #091529 100%);
+    color:white;
+    text-align:center;
+}
+
+.contact-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:50px;
+}
+
+.social-buttons{
+    display:flex;
+    flex-wrap:wrap;
+    gap:12px;
+    margin-top:22px;
+}
+
+.btn-instagram{
+    background:linear-gradient(135deg, #f58529, #dd2a7b, #8134af);
+    color:white;
+    padding:15px 24px;
+    font-weight:700;
+    font-size:14px;
+    border-radius:4px;
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+}
+
+.contact-form{
+    background:var(--light);
+    padding:34px;
+    border-radius:10px;
+    border:1px solid #dfe7f3;
+}
+
+.contact-form input,
+.contact-form select,
+.contact-form textarea{
+    width:100%;
+    padding:14px;
+    margin-bottom:15px;
+    border:1px solid #d2dceb;
+    background:white;
+    border-radius:6px;
+    outline:none;
+    font-size:14px;
+}
+
+.submit-btn{
+    background:var(--royal);
+    color:white;
+    width:100%;
+    padding:15px;
+    font-size:15px;
+    font-weight:700;
+    border-radius:6px;
+}
+
+/* CUSTOM RIGID BOXES VIEW */
+.crb-banner{
+    background:radial-gradient(circle at 80% 30%, #1f4885 0%, #11294f 45%, #071122 100%);
+    color:white;
+    padding:64px 0;
 }
 
 .crb-style-grid{
@@ -465,13 +1016,18 @@ section{
     overflow:hidden;
     display:flex;
     flex-direction:column;
-    transition:all .3s ease;
 }
 
-.crb-style-card:hover{
-    transform:translateY(-6px);
-    border-color:rgba(199,166,104,.65);
-    box-shadow:0 16px 34px rgba(9,21,41,.1);
+.crb-style-media{
+    height:200px;
+    overflow:hidden;
+}
+
+.crb-style-media img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    display:block;
 }
 
 .crb-style-body{
@@ -494,188 +1050,6 @@ section{
     flex:1;
 }
 
-.enquire-btn{
-    width:100%;
-    background:var(--royal);
-    color:white;
-    padding:12px;
-    border-radius:5px;
-    font-weight:600;
-    font-size:13.5px;
-    transition:all .25s ease;
-}
-
-.enquire-btn:hover{
-    background:var(--dark);
-    color:var(--gold-light);
-}
-
-.crb-two-col{
-    display:grid;
-    grid-template-columns:1.1fr 0.9fr;
-    gap:44px;
-    align-items:center;
-}
-
-.crb-list{
-    list-style:none;
-    margin-top:14px;
-}
-
-.crb-list li{
-    margin:10px 0;
-    font-size:14.5px;
-    font-weight:600;
-    color:var(--dark);
-}
-
-.crb-list li span{
-    color:var(--gold);
-    background:var(--royal);
-    width:22px;
-    height:22px;
-    border-radius:50%;
-    display:inline-flex;
-    align-items:center;
-    justify-content:center;
-    font-size:12px;
-    margin-right:10px;
-}
-
-.manufacturing-grid{
-    display:grid;
-    grid-template-columns:repeat(3,1fr);
-    gap:28px;
-}
-
-.manufacturing-card{
-    background:white;
-    padding:32px 26px;
-    text-align:center;
-    border-radius:10px;
-    border:1px solid #e7e1d5;
-    transition:all .35s ease;
-}
-
-.manufacturing-card:hover{
-    transform:translateY(-6px);
-    border-color:var(--gold);
-    box-shadow:0 14px 32px rgba(9,21,41,.08);
-}
-
-.manufacturing-card h3{
-    margin-bottom:10px;
-    color:var(--royal);
-    font-size:22px;
-}
-
-.manufacturing-card p{
-    color:#5e6b7e;
-    font-size:14px;
-}
-
-.crb-finish-grid{
-    display:grid;
-    grid-template-columns:repeat(4,1fr);
-    gap:18px;
-    margin-top:24px;
-}
-
-.crb-finish-card{
-    background:#ffffff;
-    border:1px solid #e3eaf4;
-    border-radius:10px;
-    overflow:hidden;
-}
-
-.crb-finish-card .body{
-    padding:14px;
-}
-
-.crb-finish-card h4{
-    font-size:15px;
-    color:var(--royal);
-    margin-bottom:4px;
-}
-
-.crb-finish-card p{
-    font-size:12.5px;
-    color:#5e6b7e;
-}
-
-.crb-industries-grid{
-    display:grid;
-    grid-template-columns:repeat(4,1fr);
-    gap:18px;
-}
-
-.crb-industry-card{
-    background:var(--light);
-    border:1px solid #dfe7f3;
-    border-radius:8px;
-    padding:22px 18px;
-}
-
-.crb-industry-card h3{
-    font-family:'Plus Jakarta Sans', sans-serif;
-    font-size:16px;
-    color:var(--royal);
-    margin-bottom:6px;
-}
-
-.crb-industry-card p{
-    font-size:13px;
-    color:#5e6b7e;
-}
-
-.crb-process-grid{
-    display:grid;
-    grid-template-columns:repeat(3,1fr);
-    gap:22px;
-}
-
-.crb-step{
-    background:#ffffff;
-    border:1px solid #e7e1d5;
-    border-radius:10px;
-    padding:24px;
-}
-
-.crb-step .num{
-    display:inline-block;
-    background:var(--royal);
-    color:var(--gold-light);
-    font-weight:700;
-    font-size:12px;
-    padding:4px 10px;
-    border-radius:20px;
-    margin-bottom:10px;
-}
-
-.crb-why-grid{
-    display:grid;
-    grid-template-columns:repeat(4,1fr);
-    gap:16px;
-}
-
-.crb-why-item{
-    background:#ffffff;
-    border:1px solid #dfe7f3;
-    border-radius:8px;
-    padding:20px;
-    font-weight:600;
-    color:var(--dark);
-    font-size:14px;
-}
-
-/* QUOTE FORM */
-.contact-form{
-    background:var(--light);
-    padding:34px;
-    border-radius:10px;
-    border:1px solid #dfe7f3;
-}
-
 .crb-form-grid{
     display:grid;
     grid-template-columns:1fr 1fr;
@@ -686,61 +1060,7 @@ section{
     grid-column:1 / -1;
 }
 
-.contact-form input,
-.contact-form select,
-.contact-form textarea{
-    width:100%;
-    padding:14px;
-    margin-bottom:15px;
-    border:1px solid #d2dceb;
-    background:white;
-    border-radius:6px;
-    outline:none;
-    font-size:14px;
-    transition:border-color .25s ease;
-}
-
-.contact-form input:focus,
-.contact-form select:focus,
-.contact-form textarea:focus{
-    border-color:var(--royal);
-}
-
-.submit-btn{
-    background:var(--royal);
-    color:white;
-    width:100%;
-    padding:15px;
-    font-size:15px;
-    font-weight:700;
-    border-radius:6px;
-    transition:all .25s ease;
-}
-
-.submit-btn:hover{
-    background:var(--dark);
-    color:var(--gold-light);
-}
-
-/* CTA */
-.cta{
-    background:radial-gradient(circle at center, #1d427a 0%, #091529 100%);
-    color:white;
-    text-align:center;
-}
-
-.cta h2{
-    font-size:40px;
-    margin-bottom:15px;
-}
-
-.cta p{
-    color:#dce6f5;
-    margin-bottom:28px;
-    font-size:16px;
-}
-
-/* FOOTER */
+/* FOOTER & FLOATING */
 footer{
     background:var(--darker);
     color:white;
@@ -768,11 +1088,6 @@ footer a{
 footer a{
     display:block;
     margin:10px 0;
-    transition:color .2s ease;
-}
-
-footer a:hover{
-    color:var(--gold-light);
 }
 
 .copyright{
@@ -784,7 +1099,6 @@ footer a:hover{
     color:#9fb0c7;
 }
 
-/* FLOATING ACTIONS */
 .floating-actions{
     position:fixed;
     bottom:22px;
@@ -803,7 +1117,6 @@ footer a:hover{
     border-radius:40px;
     font-weight:700;
     font-size:13px;
-    box-shadow:0 8px 20px rgba(221,42,123,.32);
 }
 
 .floating-whatsapp{
@@ -813,20 +1126,43 @@ footer a:hover{
     border-radius:40px;
     font-weight:700;
     font-size:14px;
-    box-shadow:0 8px 24px rgba(34,197,94,.38);
 }
 
-.crb-internal-links{
-    display:flex;
-    flex-wrap:wrap;
-    gap:12px;
-    margin-top:18px;
+/* MODAL */
+.modal{
+    position:fixed;
+    inset:0;
+    background:rgba(9,21,41,.76);
+    z-index:3000;
+    display:none;
+    align-items:center;
+    justify-content:center;
+    padding:20px;
+}
+
+.modal-content{
+    background:white;
+    padding:32px;
+    width:100%;
+    max-width:450px;
+    border-radius:10px;
+    position:relative;
+    border-top:4px solid var(--gold);
+}
+
+.close-modal{
+    position:absolute;
+    right:16px;
+    top:12px;
+    font-size:26px;
+    background:none;
+    color:var(--dark);
 }
 
 @media(max-width:960px){
-    .hero-grid, .crb-two-col{ grid-template-columns:1fr; }
-    .crb-style-grid, .crb-process-grid, .manufacturing-grid{ grid-template-columns:repeat(2,1fr); }
-    .crb-finish-grid, .crb-industries-grid, .crb-why-grid{ grid-template-columns:repeat(2,1fr); }
+    .hero-grid, .about-grid, .contact-grid{ grid-template-columns:1fr; }
+    .category-grid{ grid-template-columns:repeat(3,1fr); }
+    .product-grid, .crb-style-grid{ grid-template-columns:repeat(2,1fr); }
 }
 
 @media(max-width:680px){
@@ -844,8 +1180,8 @@ footer a:hover{
     }
     .nav-links.show{ display:flex; }
     .menu-toggle{ display:block; }
-    .hero h1{ font-size:36px; }
-    .crb-style-grid, .crb-finish-grid, .crb-industries-grid, .crb-process-grid, .crb-why-grid, .manufacturing-grid, .crb-form-grid, .footer-grid{
+    .hero h1{ font-size:37px; }
+    .trust-grid, .category-grid, .product-grid, .crb-style-grid, .manufacturing-grid, .footer-grid, .crb-form-grid{
         grid-template-columns:1fr;
     }
 }
@@ -862,457 +1198,359 @@ footer a:hover{
 
 <header>
   <div class="container navbar">
-    <a href="/" class="logo-wrap" aria-label="Boxable Packaging Home">
-      <img src="https://ik.imagekit.io/6icmhvax8/boxable%20logo.png" alt="Boxable Packaging Logo - Custom Rigid Box Manufacturer in Jaipur" class="logo-img">
+    <a href="#home" class="logo-wrap" onclick="navigateView('home', 'home'); return false;" aria-label="Boxable Packaging Home">
+      <img src="https://ik.imagekit.io/6icmhvax8/boxable%20logo.png" alt="Boxable Packaging Logo" class="logo-img">
     </a>
 
     <ul class="nav-links" id="navLinks">
-      <li><a href="/#home">Home</a></li>
-      <li><a href="/#variety">Box Varieties</a></li>
-      <li><a href="/#categories">Categories</a></li>
-      <li><a href="/#products">Catalogue</a></li>
-      <li><a href="/custom-rigid-boxes/" class="active-page">Custom Rigid Boxes</a></li>
-      <li><a href="/#about">About Us</a></li>
-      <li><a href="/#contact">Contact</a></li>
+      <li><a href="#home" data-nav="home" onclick="navigateView('home', 'home'); return false;">Home</a></li>
+      <li><a href="#variety" data-nav="variety" onclick="navigateView('home', 'variety'); return false;">Box Varieties</a></li>
+      <li><a href="#categories" data-nav="categories" onclick="navigateView('home', 'categories'); return false;">Categories</a></li>
+      <li><a href="#products" data-nav="products" onclick="navigateView('home', 'products'); return false;">Catalogue</a></li>
+      <li><a href="#custom-rigid-boxes" data-nav="crb" onclick="navigateView('crb', 'crb-top'); return false;">Custom Rigid Boxes</a></li>
+      <li><a href="#about" data-nav="about" onclick="navigateView('home', 'about'); return false;">About Us</a></li>
+      <li><a href="#contact" data-nav="contact" onclick="navigateView('home', 'contact'); return false;">Contact</a></li>
     </ul>
 
     <div class="header-actions">
-      <a class="nav-btn" href="#custom-quote-form">Get A Quote</a>
-      <button type="button" class="menu-toggle" onclick="toggleMenu()">☰</button>
+      <a class="nav-btn" href="#contact" onclick="navigateView('home', 'contact'); return false;">Get A Quote</a>
+      <button type="button" class="menu-toggle" onclick="toggleMenu()" aria-label="Toggle menu">☰</button>
     </div>
   </div>
 </header>
 
-<section class="hero" id="crb-hero">
-  <div class="container hero-grid">
-    <div class="hero-content">
-      <div class="hero-badge">✦ Jaipur B2B Manufacturing ✦</div>
-      <h1>CUSTOM RIGID BOXES</h1>
-      <p class="crb-hero-sub">Premium Custom Packaging, Designed and Manufactured to Match Your Brand.</p>
-      <p>From concept to creation, BOXABLE PACKAGING manufactures premium custom rigid boxes in multiple sizes, styles, materials and finishes. Get packaging designed specifically for your products and brand identity.</p>
-      <div class="hero-buttons">
-        <a href="#custom-quote-form" class="btn-primary">Get Custom Quote</a>
-        <a href="https://wa.me/916376716114?text=Hello%20Boxable%20Packaging%2C%20I%20need%20a%20Custom%20Rigid%20Boxes%20quote." target="_blank" rel="noopener noreferrer" class="btn-outline">WhatsApp Us</a>
+<!-- HOME VIEW -->
+<div id="homeView">
+  <section class="hero" id="home">
+    <div class="container hero-grid">
+      <div class="hero-content">
+        <div class="hero-badge">✦ Jaipur Rigid Box Manufacturer ✦</div>
+        <h1>Custom <span>Rigid Boxes</span> &amp; Luxury Jewellery Packaging</h1>
+        <p>Manufactured in Jaipur with heavy-duty Kappa board, concealed magnetic closure flaps, smooth sliding drawer boxes, and custom velvet inserts for 925 silver jewellery, fine jewellery, perfumes, and luxury gifting brands.</p>
+        <div class="hero-buttons">
+          <a href="#products" class="btn-primary" onclick="navigateView('home', 'products'); return false;">Explore Catalogue</a>
+          <a href="#custom-rigid-boxes" class="btn-outline" onclick="navigateView('crb', 'crb-top'); return false;">Custom Rigid Boxes Page</a>
+        </div>
       </div>
-      <div class="crb-internal-links">
-        <a href="/" class="btn-outline" style="padding:10px 18px;font-size:13px;">← Jewellery Rigid Boxes Page</a>
+
+      <div class="hero-showcase">
+        <div class="cgi-stage" id="cgiStage">
+          <div class="cgi-box-3d">
+            <div class="cgi-inner-glow"></div>
+            <img id="cgiBoxImage" class="cgi-box-photo" src="https://ik.imagekit.io/6icmhvax8/4x4%20slider%20drower%20box.jpg" alt="Custom Rigid Slider Drawer Box in Jaipur">
+            <div class="cgi-lid-flap">
+              <div class="cgi-lid-gold-line"></div>
+              <div class="cgi-lid-brand">BOXABLE</div>
+              <div class="cgi-lid-sub">Jaipur Rigid Craft</div>
+            </div>
+            <div class="cgi-reveal-ribbon" id="cgiRibbonLabel">✦ 4×4 SLIDER DRAWER • VELVET READY</div>
+          </div>
+        </div>
+
+        <div class="cgi-controls">
+          <button type="button" class="cgi-chip active" onclick="switchCgiBox('https://ik.imagekit.io/6icmhvax8/4x4%20slider%20drower%20box.jpg', '✦ 4×4 SLIDER DRAWER • VELVET READY', this)">Drawer</button>
+          <button type="button" class="cgi-chip" onclick="switchCgiBox('https://ik.imagekit.io/6icmhvax8/3x3%20megnet%20flap_.jpg', '✦ 3×3 MAGNETIC FLAP • CONCEALED LOCK', this)">Magnetic</button>
+          <button type="button" class="cgi-chip" onclick="switchCgiBox('https://ik.imagekit.io/6icmhvax8/Necklace%20box%207x8.jpg', '✦ 7×8 NECKLACE • LUXURY PAD', this)">Necklace</button>
+          <button type="button" class="cgi-chip" onclick="replayCgiOpen()">↻ Replay Open</button>
+        </div>
       </div>
     </div>
+  </section>
 
-    <div class="crb-hero-card">
-      <div class="crb-media-frame" data-photo-slot="hero-showcase">
-        <span class="tag">HERO SHOWCASE</span>
-        <img class="crb-slot-img" src="https://ik.imagekit.io/6icmhvax8/4x4%20slider%20drower%20box.jpg" alt="BOXABLE PACKAGING custom rigid boxes hero showcase" loading="lazy">
-      </div>
+  <div class="variety-slider-section" id="variety">
+    <div class="variety-header reveal">
+      <small>SIGNATURE STRUCTURES &amp; STYLES</small>
+      <h2>Explore Rigid Box &amp; Jewellery Varieties</h2>
     </div>
-  </div>
-</section>
-
-<section class="products-section" id="box-styles">
-  <div class="container">
-    <div class="section-heading reveal">
-      <small>STRUCTURAL GALLERY</small>
-      <h2>Custom Rigid Box Styles</h2>
-      <p>Engineered rigid box structures manufactured in Jaipur for retail, gifting, and export.</p>
-    </div>
-    <div class="crb-style-grid">
-      <div class="crb-style-card reveal" data-style="Magnetic Closure Boxes">
-        <div class="crb-media-frame" data-photo-slot="magnetic-closure-boxes">
-          <span class="tag">MAGNETIC</span>
-          <img class="crb-slot-img" src="https://ik.imagekit.io/6icmhvax8/3x3%20megnet%20flap_.jpg" alt="Magnetic closure rigid box by BOXABLE PACKAGING" loading="lazy">
+    <div class="marquee-wrapper">
+      <div class="marquee-track">
+        <div class="variety-slide-card" onclick="selectCategory('Custom Boxes')">
+          <div class="variety-slide-img"><img src="https://ik.imagekit.io/6icmhvax8/4x4%20slider%20drower%20box.jpg" alt="4x4 Slider Drawer Box"><span class="variety-slide-tag">SLIDER DRAWER</span></div>
+          <div class="variety-slide-body"><h4>Pull-Out Drawer Boxes</h4><span>4×4 &amp; Custom Sizes</span></div>
         </div>
-        <div class="crb-style-body">
-          <h3>Magnetic Closure Boxes</h3>
-          <p>Concealed neodymium magnets with crisp folding edges and rigid Kappa board structure.</p>
-          <button type="button" class="enquire-btn" onclick="prefillQuoteStyle('Magnetic Closure Boxes')">Get Quote</button>
+        <div class="variety-slide-card" onclick="selectCategory('Custom Boxes')">
+          <div class="variety-slide-img"><img src="https://ik.imagekit.io/6icmhvax8/3x3%20megnet%20flap_.jpg" alt="Magnetic Flap Box"><span class="variety-slide-tag">MAGNETIC FLAP</span></div>
+          <div class="variety-slide-body"><h4>Magnetic Closure Boxes</h4><span>3×3, 3.25×2.5 &amp; 9×2</span></div>
         </div>
-      </div>
-
-      <div class="crb-style-card reveal" data-style="Drawer / Slider Boxes">
-        <div class="crb-media-frame" data-photo-slot="drawer---slider-boxes">
-          <span class="tag">DRAWER / SLIDER</span>
-          <img class="crb-slot-img" src="https://ik.imagekit.io/6icmhvax8/4x4%20slider%20drower%20box.jpg" alt="Drawer and slider rigid box by BOXABLE PACKAGING" loading="lazy">
+        <div class="variety-slide-card" onclick="selectCategory('Custom Boxes')">
+          <div class="variety-slide-img"><img src="https://ik.imagekit.io/6icmhvax8/3x3%20top%20bottom_.jpg" alt="Top and Bottom Box"><span class="variety-slide-tag">LID &amp; BASE</span></div>
+          <div class="variety-slide-body"><h4>Top &amp; Bottom Boxes</h4><span>2×2, 3×3 &amp; Custom</span></div>
         </div>
-        <div class="crb-style-body">
-          <h3>Drawer / Slider Boxes</h3>
-          <p>Smooth pull-out inner tray with outer sleeve for luxury unboxing and gift sets.</p>
-          <button type="button" class="enquire-btn" onclick="prefillQuoteStyle('Drawer / Slider Boxes')">Get Quote</button>
+        <div class="variety-slide-card" onclick="selectCategory('Necklace Boxes')">
+          <div class="variety-slide-img"><img src="https://ik.imagekit.io/6icmhvax8/Necklace%20box%207x8.jpg" alt="7x8 Necklace Box"><span class="variety-slide-tag">NECKLACE SERIES</span></div>
+          <div class="variety-slide-body"><h4>Luxury Necklace Boxes</h4><span>7×8 &amp; 8×12 Bridal</span></div>
         </div>
-      </div>
-
-      <div class="crb-style-card reveal" data-style="Two-Piece Rigid Boxes">
-        <div class="crb-media-frame" data-photo-slot="two-piece-rigid-boxes">
-          <span class="tag">TOP &amp; BOTTOM</span>
-          <img class="crb-slot-img" src="https://ik.imagekit.io/6icmhvax8/3x3%20top%20bottom_.jpg" alt="Two-piece lid and base rigid box by BOXABLE PACKAGING" loading="lazy">
+        <div class="variety-slide-card" onclick="selectCategory('Ring Boxes')">
+          <div class="variety-slide-img"><img src="https://ik.imagekit.io/6icmhvax8/2x2%20ring%20box_.jpg" alt="2x2 Ring Box"><span class="variety-slide-tag">RING EDITION</span></div>
+          <div class="variety-slide-body"><h4>Velvet Insert Ring Boxes</h4><span>2×2 Compact Rigid</span></div>
         </div>
-        <div class="crb-style-body">
-          <h3>Two-Piece Rigid Boxes</h3>
-          <p>Classic lid-and-base rigid boxes engineered for tight fit and clean corners.</p>
-          <button type="button" class="enquire-btn" onclick="prefillQuoteStyle('Two-Piece Rigid Boxes')">Get Quote</button>
+        <!-- Duplicate for seamless loop -->
+        <div class="variety-slide-card" onclick="selectCategory('Custom Boxes')">
+          <div class="variety-slide-img"><img src="https://ik.imagekit.io/6icmhvax8/4x4%20slider%20drower%20box.jpg" alt="4x4 Slider Drawer Box"><span class="variety-slide-tag">SLIDER DRAWER</span></div>
+          <div class="variety-slide-body"><h4>Pull-Out Drawer Boxes</h4><span>4×4 &amp; Custom Sizes</span></div>
         </div>
-      </div>
-
-      <div class="crb-style-card reveal" data-style="Book Style Boxes">
-        <div class="crb-media-frame" data-photo-slot="book-style-boxes">
-          <span class="tag">BOOK STYLE</span>
-          <img class="crb-slot-img" src="https://ik.imagekit.io/6icmhvax8/3.25x2.5%20megnet%20flap_.jpg" alt="Book style hinged rigid box by BOXABLE PACKAGING" loading="lazy">
+        <div class="variety-slide-card" onclick="selectCategory('Custom Boxes')">
+          <div class="variety-slide-img"><img src="https://ik.imagekit.io/6icmhvax8/3x3%20megnet%20flap_.jpg" alt="Magnetic Flap Box"><span class="variety-slide-tag">MAGNETIC FLAP</span></div>
+          <div class="variety-slide-body"><h4>Magnetic Closure Boxes</h4><span>3×3, 3.25×2.5 &amp; 9×2</span></div>
         </div>
-        <div class="crb-style-body">
-          <h3>Book Style Boxes</h3>
-          <p>Hinged hardcover presentation boxes ideal for premium kits, perfumes, and keepsakes.</p>
-          <button type="button" class="enquire-btn" onclick="prefillQuoteStyle('Book Style Boxes')">Get Quote</button>
+        <div class="variety-slide-card" onclick="selectCategory('Custom Boxes')">
+          <div class="variety-slide-img"><img src="https://ik.imagekit.io/6icmhvax8/3x3%20top%20bottom_.jpg" alt="Top and Bottom Box"><span class="variety-slide-tag">LID &amp; BASE</span></div>
+          <div class="variety-slide-body"><h4>Top &amp; Bottom Boxes</h4><span>2×2, 3×3 &amp; Custom</span></div>
         </div>
-      </div>
-
-      <div class="crb-style-card reveal" data-style="Shoulder Neck Boxes">
-        <div class="crb-media-frame" data-photo-slot="shoulder-neck-boxes">
-          <span class="tag">SHOULDER NECK</span>
-          <img class="crb-slot-img" src="https://ik.imagekit.io/6icmhvax8/Necklace%20box%207x8.jpg" alt="Shoulder neck rigid box by BOXABLE PACKAGING" loading="lazy">
+        <div class="variety-slide-card" onclick="selectCategory('Necklace Boxes')">
+          <div class="variety-slide-img"><img src="https://ik.imagekit.io/6icmhvax8/Necklace%20box%207x8.jpg" alt="7x8 Necklace Box"><span class="variety-slide-tag">NECKLACE SERIES</span></div>
+          <div class="variety-slide-body"><h4>Luxury Necklace Boxes</h4><span>7×8 &amp; 8×12 Bridal</span></div>
         </div>
-        <div class="crb-style-body">
-          <h3>Shoulder Neck Boxes</h3>
-          <p>Elevated inner neck construction creating a signature reveal gap when lifted.</p>
-          <button type="button" class="enquire-btn" onclick="prefillQuoteStyle('Shoulder Neck Boxes')">Get Quote</button>
-        </div>
-      </div>
-
-      <div class="crb-style-card reveal" data-style="Collapsible Rigid Boxes">
-        <div class="crb-media-frame" data-photo-slot="collapsible-rigid-boxes">
-          <span class="tag">COLLAPSIBLE</span>
-          <img class="crb-slot-img" src="https://ik.imagekit.io/6icmhvax8/2x2%20top%20bottom_.jpg" alt="Collapsible rigid box by BOXABLE PACKAGING" loading="lazy">
-        </div>
-        <div class="crb-style-body">
-          <h3>Collapsible Rigid Boxes</h3>
-          <p>Fold-flat shipping-friendly rigid boxes that assemble quickly into rigid structures.</p>
-          <button type="button" class="enquire-btn" onclick="prefillQuoteStyle('Collapsible Rigid Boxes')">Get Quote</button>
-        </div>
-      </div>
-
-      <div class="crb-style-card reveal" data-style="Custom Shape Boxes">
-        <div class="crb-media-frame" data-photo-slot="custom-shape-boxes">
-          <span class="tag">CUSTOM SHAPE</span>
-          <img class="crb-slot-img" src="https://ik.imagekit.io/6icmhvax8/5x6%20pendant%20set%20box.jpg" alt="Custom shape rigid box by BOXABLE PACKAGING" loading="lazy">
-        </div>
-        <div class="crb-style-body">
-          <h3>Custom Shape Boxes</h3>
-          <p>Die-cut hexagonal, octagonal, cylindrical, and bespoke silhouettes for standout shelves.</p>
-          <button type="button" class="enquire-btn" onclick="prefillQuoteStyle('Custom Shape Boxes')">Get Quote</button>
-        </div>
-      </div>
-
-      <div class="crb-style-card reveal" data-style="Premium Gift Boxes">
-        <div class="crb-media-frame" data-photo-slot="premium-gift-boxes">
-          <span class="tag">GIFT BOXES</span>
-          <img class="crb-slot-img" src="https://ik.imagekit.io/6icmhvax8/Haram%20box%208x12_.jpg" alt="Premium rigid gift box by BOXABLE PACKAGING" loading="lazy">
-        </div>
-        <div class="crb-style-body">
-          <h3>Premium Gift Boxes</h3>
-          <p>Curated rigid gift boxes tailored for festive hampers, boutiques, and luxury launches.</p>
-          <button type="button" class="enquire-btn" onclick="prefillQuoteStyle('Premium Gift Boxes')">Get Quote</button>
-        </div>
-      </div>
-
-      <div class="crb-style-card reveal" data-style="Corporate Gift Boxes">
-        <div class="crb-media-frame" data-photo-slot="corporate-gift-boxes">
-          <span class="tag">CORPORATE</span>
-          <img class="crb-slot-img" src="https://ik.imagekit.io/6icmhvax8/9x2%20megnet%20flap_.jpg" alt="Corporate gift rigid box by BOXABLE PACKAGING" loading="lazy">
-        </div>
-        <div class="crb-style-body">
-          <h3>Corporate Gift Boxes</h3>
-          <p>Executive rigid boxes designed for onboarding kits, client gifting, and awards.</p>
-          <button type="button" class="enquire-btn" onclick="prefillQuoteStyle('Corporate Gift Boxes')">Get Quote</button>
-        </div>
-      </div>
-
-      <div class="crb-style-card reveal" data-style="Product Packaging Boxes">
-        <div class="crb-media-frame" data-photo-slot="product-packaging-boxes">
-          <span class="tag">PRODUCT BOX</span>
-          <img class="crb-slot-img" src="https://ik.imagekit.io/6icmhvax8/3x3%20top%20bottom_(1).jpg" alt="Custom product packaging rigid box by BOXABLE PACKAGING" loading="lazy">
-        </div>
-        <div class="crb-style-body">
-          <h3>Product Packaging Boxes</h3>
-          <p>Durable structural rigid packaging built for retail protection and brand recall.</p>
-          <button type="button" class="enquire-btn" onclick="prefillQuoteStyle('Product Packaging Boxes')">Get Quote</button>
+        <div class="variety-slide-card" onclick="selectCategory('Ring Boxes')">
+          <div class="variety-slide-img"><img src="https://ik.imagekit.io/6icmhvax8/2x2%20ring%20box_.jpg" alt="2x2 Ring Box"><span class="variety-slide-tag">RING EDITION</span></div>
+          <div class="variety-slide-body"><h4>Velvet Insert Ring Boxes</h4><span>2×2 Compact Rigid</span></div>
         </div>
       </div>
     </div>
   </div>
-</section>
 
-<section id="dimensions">
-  <div class="container crb-two-col">
-    <div class="reveal">
-      <small style="color:#9a793d;letter-spacing:3px;font-weight:700;font-size:12px;">PRECISION ENGINEERING</small>
-      <h2 style="font-size:36px;color:var(--dark);margin:10px 0 14px;">Made to Your Required Dimensions</h2>
-      <p style="color:#556275;margin-bottom:14px;">We manufacture custom rigid boxes in different lengths, widths and heights according to product requirements so every unit sits securely without movement during transit or display.</p>
-      <ul class="crb-list">
-        <li><span>✓</span> Fully customizable dimensions</li>
-        <li><span>✓</span> Custom internal compartments</li>
-        <li><span>✓</span> Foam inserts and velvet lining</li>
-        <li><span>✓</span> Product-specific fitting</li>
-        <li><span>✓</span> Custom structural designs</li>
-      </ul>
-    </div>
-    <div class="crb-media-frame reveal" data-photo-slot="dimensions-fit" style="height:310px;border-radius:10px;">
-      <span class="tag">DIMENSIONS &amp; INSERT</span>
-      <img class="crb-slot-img" src="https://ik.imagekit.io/6icmhvax8/2x2%20ring%20box_.jpg" alt="Custom rigid box dimensions and velvet insert fit" loading="lazy">
+  <div class="trust">
+    <div class="container trust-grid">
+      <div class="trust-item reveal"><h3>100%</h3><p>Bespoke Sizes &amp; Foil Branding</p></div>
+      <div class="trust-item reveal reveal-delay-1"><h3>Kappa Board</h3><p>Heavy-Duty Rigid Structure</p></div>
+      <div class="trust-item reveal reveal-delay-2"><h3>PAN India</h3><p>Safe Bulk Dispatch</p></div>
+      <div class="trust-item reveal reveal-delay-3"><h3>Direct B2B</h3><p>Jaipur Manufacturing Unit</p></div>
     </div>
   </div>
-</section>
 
-<section class="manufacturing" id="printing-finishing">
-  <div class="container">
-    <div class="section-heading reveal">
-      <small>SURFACE CRAFT</small>
-      <h2>Premium Printing &amp; Finishing</h2>
-      <p>Precision print production and tactile finishes tailored for B2B brand standards.</p>
-    </div>
-
-    <div class="manufacturing-grid">
-      <div class="manufacturing-card reveal">
-        <h3>Digital Printing</h3>
-        <p>Crisp short-run and variable-design printing ideal for prototypes, limited editions, and multi-SKU launches.</p>
+  <section id="categories">
+    <div class="container">
+      <div class="section-heading reveal">
+        <small>CURATED COLLECTION</small>
+        <h2>Filter By Jewellery &amp; Rigid Box Style</h2>
+        <p>Select a category below to filter the catalogue and jump straight to matching boxes.</p>
       </div>
-      <div class="manufacturing-card reveal reveal-delay-1">
-        <h3>Offset Printing</h3>
-        <p>High-consistency bulk colour reproduction for high-volume rigid box wraps and branded sleeves.</p>
-      </div>
-      <div class="manufacturing-card reveal reveal-delay-2">
-        <h3>Finish Pairing</h3>
-        <p>Combine offset or digital wraps with metallic foils, spot UV, embossing, debossing, or laminations.</p>
+      <div class="category-grid reveal">
+        <div class="category-card" onclick="selectCategory('Ring Boxes')"><div class="category-icon">💍</div><h3>Ring Boxes</h3></div>
+        <div class="category-card" onclick="selectCategory('Earring Boxes')"><div class="category-icon">✨</div><h3>Earring &amp; Pendant</h3></div>
+        <div class="category-card" onclick="selectCategory('Necklace Boxes')"><div class="category-icon">📿</div><h3>Necklace &amp; Haram</h3></div>
+        <div class="category-card" onclick="selectCategory('Bangle Boxes')"><div class="category-icon">💎</div><h3>Bangle &amp; Chain</h3></div>
+        <div class="category-card" onclick="selectCategory('Custom Boxes')"><div class="category-icon">🎁</div><h3>Magnetic &amp; Drawer</h3></div>
       </div>
     </div>
+  </section>
 
-    <div class="crb-finish-grid">
-      <div class="crb-finish-card reveal">
-        <div class="crb-media-frame" data-photo-slot="finish-gold-foil-stamping">
-          <span class="tag">GOLD FOIL</span>
-          <img class="crb-slot-img" src="https://ik.imagekit.io/6icmhvax8/Necklace%20box%207x8.jpg" alt="Gold foil stamping finish on rigid box" loading="lazy">
-        </div>
-        <div class="body">
-          <h4>Gold Foil Stamping</h4>
-          <p>Metallic gold branding on lids, flaps, and sleeves.</p>
-        </div>
+  <section class="products-section" id="products">
+    <div class="container">
+      <div class="section-heading reveal">
+        <small>PRODUCT CATALOGUE</small>
+        <h2>Custom Rigid &amp; Jewellery Packaging Catalogue</h2>
+        <p>Standard &amp; customizable sizes available for bulk B2B orders (250+ / 500+ pcs).</p>
       </div>
 
-      <div class="crb-finish-card reveal">
-        <div class="crb-media-frame" data-photo-slot="finish-silver-foil-stamping">
-          <span class="tag">SILVER FOIL</span>
-          <img class="crb-slot-img" src="https://ik.imagekit.io/6icmhvax8/9x2%20small%20chain%20box_.jpg" alt="Silver foil stamping finish on rigid box" loading="lazy">
-        </div>
-        <div class="body">
-          <h4>Silver Foil Stamping</h4>
-          <p>Crisp silver foil accents for modern luxury lines.</p>
-        </div>
+      <input type="text" class="search-box reveal" id="productSearch" placeholder="Search by size or style (e.g. 4x4, magnetic, ring, necklace, drawer)..." oninput="searchProducts()">
+
+      <div class="product-controls reveal">
+        <button type="button" class="filter-btn active" onclick="filterProducts('All', this)">All Boxes (12)</button>
+        <button type="button" class="filter-btn" onclick="filterProducts('Ring Boxes', this)">Ring Boxes</button>
+        <button type="button" class="filter-btn" onclick="filterProducts('Earring Boxes', this)">Earring &amp; Pendant</button>
+        <button type="button" class="filter-btn" onclick="filterProducts('Necklace Boxes', this)">Necklace &amp; Haram</button>
+        <button type="button" class="filter-btn" onclick="filterProducts('Bangle Boxes', this)">Bangle &amp; Chain</button>
+        <button type="button" class="filter-btn" onclick="filterProducts('Custom Boxes', this)">Magnetic, Slider &amp; Top-Bottom</button>
       </div>
 
-      <div class="crb-finish-card reveal">
-        <div class="crb-media-frame" data-photo-slot="finish-spot-uv">
-          <span class="tag">SPOT UV</span>
-          <img class="crb-slot-img" src="https://ik.imagekit.io/6icmhvax8/3x3%20megnet%20flap_.jpg" alt="Spot UV finish on rigid box" loading="lazy">
+      <div class="product-grid" id="productGrid">
+        <div class="product-card reveal" data-category="Custom Boxes">
+          <div class="product-image"><span class="size-badge">4 × 4 INCH</span><img src="https://ik.imagekit.io/6icmhvax8/4x4%20slider%20drower%20box.jpg" alt="4x4 Slider Drawer Box" loading="lazy"></div>
+          <div class="product-info"><h3>4×4 Slider Drawer Box</h3><p>Smooth pull-out rigid drawer box with outer sleeve for jewellery &amp; luxury gifting.</p><div class="product-actions"><button type="button" class="enquire-btn" onclick="openEnquiry('4x4 Slider Drawer Box')">Enquire Now</button><button type="button" class="whatsapp-btn" onclick="whatsappProduct('4x4 Slider Drawer Box')">WhatsApp</button></div></div>
         </div>
-        <div class="body">
-          <h4>Spot UV</h4>
-          <p>High-gloss raised highlights over matte surfaces.</p>
+        <div class="product-card reveal" data-category="Ring Boxes">
+          <div class="product-image"><span class="size-badge">2 × 2 INCH</span><img src="https://ik.imagekit.io/6icmhvax8/2x2%20ring%20box.jpg" alt="2x2 Classic Ring Box" loading="lazy"></div>
+          <div class="product-info"><h3>2×2 Classic Ring Box</h3><p>Compact rigid ring box with snug velvet/foam ring slot and custom foil branding.</p><div class="product-actions"><button type="button" class="enquire-btn" onclick="openEnquiry('2x2 Classic Ring Box')">Enquire Now</button><button type="button" class="whatsapp-btn" onclick="whatsappProduct('2x2 Classic Ring Box')">WhatsApp</button></div></div>
         </div>
-      </div>
-
-      <div class="crb-finish-card reveal">
-        <div class="crb-media-frame" data-photo-slot="finish-embossing">
-          <span class="tag">EMBOSSING</span>
-          <img class="crb-slot-img" src="https://ik.imagekit.io/6icmhvax8/3.25x2.5%20earing%20box.jpg" alt="Embossing finish on rigid box" loading="lazy">
+        <div class="product-card reveal" data-category="Ring Boxes">
+          <div class="product-image"><span class="size-badge">2 × 2 INCH</span><img src="https://ik.imagekit.io/6icmhvax8/2x2%20ring%20box_.jpg" alt="2x2 Premium Ring Box" loading="lazy"></div>
+          <div class="product-info"><h3>2×2 Premium Ring Box (Edition II)</h3><p>Luxury rigid ring presentation box with cushioned insert for 925 silver rings.</p><div class="product-actions"><button type="button" class="enquire-btn" onclick="openEnquiry('2x2 Premium Ring Box (Edition II)')">Enquire Now</button><button type="button" class="whatsapp-btn" onclick="whatsappProduct('2x2 Premium Ring Box (Edition II)')">WhatsApp</button></div></div>
         </div>
-        <div class="body">
-          <h4>Embossing</h4>
-          <p>Raised 3D tactile relief for logos and borders.</p>
+        <div class="product-card reveal" data-category="Earring Boxes">
+          <div class="product-image"><span class="size-badge">3.25 × 2.5 INCH</span><img src="https://ik.imagekit.io/6icmhvax8/3.25x2.5%20earing%20box.jpg" alt="3.25x2.5 Earring Box" loading="lazy"></div>
+          <div class="product-info"><h3>3.25×2.5 Earring Box</h3><p>Tailored rigid box with precision earring pad for studs, jhumkas, and drops.</p><div class="product-actions"><button type="button" class="enquire-btn" onclick="openEnquiry('3.25x2.5 Earring Box')">Enquire Now</button><button type="button" class="whatsapp-btn" onclick="whatsappProduct('3.25x2.5 Earring Box')">WhatsApp</button></div></div>
         </div>
-      </div>
-
-      <div class="crb-finish-card reveal">
-        <div class="crb-media-frame" data-photo-slot="finish-debossing">
-          <span class="tag">DEBOSSING</span>
-          <img class="crb-slot-img" src="https://ik.imagekit.io/6icmhvax8/2x2%20ring%20box.jpg" alt="Debossing finish on rigid box" loading="lazy">
+        <div class="product-card reveal" data-category="Earring Boxes">
+          <div class="product-image"><span class="size-badge">5 × 6 INCH</span><img src="https://ik.imagekit.io/6icmhvax8/5x6%20pendant%20set%20box.jpg" alt="5x6 Pendant Set Box" loading="lazy"></div>
+          <div class="product-info"><h3>5×6 Pendant Set Box</h3><p>Medium rigid box engineered to hold matching pendant and earring sets.</p><div class="product-actions"><button type="button" class="enquire-btn" onclick="openEnquiry('5x6 Pendant Set Box')">Enquire Now</button><button type="button" class="whatsapp-btn" onclick="whatsappProduct('5x6 Pendant Set Box')">WhatsApp</button></div></div>
         </div>
-        <div class="body">
-          <h4>Debossing</h4>
-          <p>Recessed impressions for subtle architectural depth.</p>
+        <div class="product-card reveal" data-category="Necklace Boxes">
+          <div class="product-image"><span class="size-badge">7 × 8 INCH</span><img src="https://ik.imagekit.io/6icmhvax8/Necklace%20box%207x8.jpg" alt="7x8 Necklace Box" loading="lazy"></div>
+          <div class="product-info"><h3>7×8 Necklace Box</h3><p>Spacious luxury necklace rigid box with custom-cut velvet pad.</p><div class="product-actions"><button type="button" class="enquire-btn" onclick="openEnquiry('7x8 Necklace Box')">Enquire Now</button><button type="button" class="whatsapp-btn" onclick="whatsappProduct('7x8 Necklace Box')">WhatsApp</button></div></div>
         </div>
-      </div>
-
-      <div class="crb-finish-card reveal">
-        <div class="crb-media-frame" data-photo-slot="finish-matte-lamination">
-          <span class="tag">MATTE</span>
-          <img class="crb-slot-img" src="https://ik.imagekit.io/6icmhvax8/3x3%20top%20bottom_.jpg" alt="Matte lamination finish on rigid box" loading="lazy">
+        <div class="product-card reveal" data-category="Necklace Boxes">
+          <div class="product-image"><span class="size-badge">8 × 12 INCH</span><img src="https://ik.imagekit.io/6icmhvax8/Haram%20box%208x12_.jpg" alt="8x12 Bridal Haram Box" loading="lazy"></div>
+          <div class="product-info"><h3>8×12 Bridal Haram Box</h3><p>Large-format rigid box built for heavy bridal necklaces and harams.</p><div class="product-actions"><button type="button" class="enquire-btn" onclick="openEnquiry('8x12 Bridal Haram Box')">Enquire Now</button><button type="button" class="whatsapp-btn" onclick="whatsappProduct('8x12 Bridal Haram Box')">WhatsApp</button></div></div>
         </div>
-        <div class="body">
-          <h4>Matte Lamination</h4>
-          <p>Smooth anti-scuff protective outer coating.</p>
+        <div class="product-card reveal" data-category="Bangle Boxes">
+          <div class="product-image"><span class="size-badge">9 × 2 INCH</span><img src="https://ik.imagekit.io/6icmhvax8/9x2%20small%20chain%20box_.jpg" alt="9x2 Chain Box" loading="lazy"></div>
+          <div class="product-info"><h3>9×2 Chain &amp; Bracelet Box</h3><p>Sleek elongated rigid box designed for chains, mangalsutras, and bracelets.</p><div class="product-actions"><button type="button" class="enquire-btn" onclick="openEnquiry('9x2 Chain & Bracelet Box')">Enquire Now</button><button type="button" class="whatsapp-btn" onclick="whatsappProduct('9x2 Chain & Bracelet Box')">WhatsApp</button></div></div>
         </div>
-      </div>
-
-      <div class="crb-finish-card reveal">
-        <div class="crb-media-frame" data-photo-slot="finish-gloss-lamination">
-          <span class="tag">GLOSS</span>
-          <img class="crb-slot-img" src="https://ik.imagekit.io/6icmhvax8/4x4%20slider%20drower%20box.jpg" alt="Gloss lamination finish on rigid box" loading="lazy">
+        <div class="product-card reveal" data-category="Custom Boxes">
+          <div class="product-image"><span class="size-badge">3 × 3 INCH</span><img src="https://ik.imagekit.io/6icmhvax8/3x3%20megnet%20flap_.jpg" alt="3x3 Magnetic Flap Box" loading="lazy"></div>
+          <div class="product-info"><h3>3×3 Magnetic Flap Box</h3><p>Concealed magnetic closure rigid box with crisp folding edges.</p><div class="product-actions"><button type="button" class="enquire-btn" onclick="openEnquiry('3x3 Magnetic Flap Box')">Enquire Now</button><button type="button" class="whatsapp-btn" onclick="whatsappProduct('3x3 Magnetic Flap Box')">WhatsApp</button></div></div>
         </div>
-        <div class="body">
-          <h4>Gloss Lamination</h4>
-          <p>Reflective finish for vibrant printed wraps.</p>
+        <div class="product-card reveal" data-category="Custom Boxes">
+          <div class="product-image"><span class="size-badge">3.25 × 2.5 INCH</span><img src="https://ik.imagekit.io/6icmhvax8/3.25x2.5%20megnet%20flap_.jpg" alt="3.25x2.5 Magnetic Box" loading="lazy"></div>
+          <div class="product-info"><h3>3.25×2.5 Magnetic Flap Box</h3><p>Book-style magnetic rigid box suitable for earrings, pendants, and gifts.</p><div class="product-actions"><button type="button" class="enquire-btn" onclick="openEnquiry('3.25x2.5 Magnetic Flap Box')">Enquire Now</button><button type="button" class="whatsapp-btn" onclick="whatsappProduct('3.25x2.5 Magnetic Flap Box')">WhatsApp</button></div></div>
+        </div>
+        <div class="product-card reveal" data-category="Custom Boxes">
+          <div class="product-image"><span class="size-badge">3 × 3 INCH</span><img src="https://ik.imagekit.io/6icmhvax8/3x3%20top%20bottom_.jpg" alt="3x3 Top Bottom Box" loading="lazy"></div>
+          <div class="product-info"><h3>3×3 Top &amp; Bottom Rigid Box</h3><p>All-purpose square lid-and-base rigid packaging for jewellery &amp; gifts.</p><div class="product-actions"><button type="button" class="enquire-btn" onclick="openEnquiry('3x3 Top & Bottom Rigid Box')">Enquire Now</button><button type="button" class="whatsapp-btn" onclick="whatsappProduct('3x3 Top & Bottom Rigid Box')">WhatsApp</button></div></div>
+        </div>
+        <div class="product-card reveal" data-category="Custom Boxes">
+          <div class="product-image"><span class="size-badge">2 × 2 INCH</span><img src="https://ik.imagekit.io/6icmhvax8/2x2%20top%20bottom_.jpg" alt="2x2 Top Bottom Box" loading="lazy"></div>
+          <div class="product-info"><h3>2×2 Top &amp; Bottom Rigid Box</h3><p>Classic lid-and-base rigid box with clean corners and custom wraps.</p><div class="product-actions"><button type="button" class="enquire-btn" onclick="openEnquiry('2x2 Top & Bottom Rigid Box')">Enquire Now</button><button type="button" class="whatsapp-btn" onclick="whatsappProduct('2x2 Top & Bottom Rigid Box')">WhatsApp</button></div></div>
         </div>
       </div>
     </div>
-  </div>
-</section>
+  </section>
 
-<section id="materials">
-  <div class="container crb-two-col">
-    <div class="crb-media-frame reveal" data-photo-slot="materials-board" style="height:310px;border-radius:10px;">
-      <span class="tag">MATERIALS</span>
-      <img class="crb-slot-img" src="https://ik.imagekit.io/6icmhvax8/3.25x2.5%20earing%20box.jpg" alt="Kappa board and specialty wrap materials" loading="lazy">
-    </div>
-    <div class="reveal">
-      <small style="color:#9a793d;letter-spacing:3px;font-weight:700;font-size:12px;">MANUFACTURING CAPABILITIES</small>
-      <h2 style="font-size:36px;color:var(--dark);margin:10px 0 14px;">Materials &amp; Customization</h2>
-      <p style="color:#556275;margin-bottom:12px;">Built in our Jaipur unit with durable cores and tailored interiors for commercial reliability.</p>
-      <ul class="crb-list">
-        <li><span>✓</span> Premium rigid board / Kappa board</li>
-        <li><span>✓</span> Art paper wrapping</li>
-        <li><span>✓</span> Textured and specialty papers</li>
-        <li><span>✓</span> Custom printed paper</li>
-        <li><span>✓</span> Foam inserts</li>
-        <li><span>✓</span> Velvet interiors</li>
-        <li><span>✓</span> Custom partitions and compartments</li>
-      </ul>
-    </div>
-  </div>
-</section>
-
-<section class="products-section" id="industries">
-  <div class="container">
-    <div class="section-heading reveal">
-      <small>SECTOR COVERAGE</small>
-      <h2>Industries We Serve</h2>
-      <p>Tailored rigid packaging solutions across jewellery, luxury, consumer electronics, and B2B gifting.</p>
-    </div>
-    <div class="crb-industries-grid">
-      <div class="crb-industry-card reveal"><h3>Jewellery Brands</h3><p>Tailored rigid boxes and inserts; see our <a href="/" style="color:var(--royal);text-decoration:underline;">Jewellery Rigid Boxes page</a>.</p></div>
-      <div class="crb-industry-card reveal"><h3>Perfume Brands</h3><p>Protective rigid sleeves, neck boxes, and foam cradles for glass flacons.</p></div>
-      <div class="crb-industry-card reveal"><h3>Cosmetics &amp; Beauty</h3><p>Moisture-resistant wrapped rigid boxes for skincare, serums, and palettes.</p></div>
-      <div class="crb-industry-card reveal"><h3>Corporate Gifting</h3><p>Multi-compartment rigid boxes for diaries, pens, drinkware, and kits.</p></div>
-      <div class="crb-industry-card reveal"><h3>Luxury Gifts</h3><p>Statement rigid boxes with velvet linings and foil-stamped crests.</p></div>
-      <div class="crb-industry-card reveal"><h3>Electronics &amp; Accessories</h3><p>Precision die-cut foam cavities for cables, chargers, and audio gear.</p></div>
-      <div class="crb-industry-card reveal"><h3>Fashion &amp; Lifestyle</h3><p>Oversized rigid boxes for belts, wallets, scarves, and seasonal drops.</p></div>
-      <div class="crb-industry-card reveal"><h3>Premium Product Packaging</h3><p>Custom structural rigid boxes engineered for D2C and B2B retail.</p></div>
-    </div>
-  </div>
-</section>
-
-<section class="manufacturing" id="process">
-  <div class="container">
-    <div class="section-heading reveal">
-      <small>WORKFLOW</small>
-      <h2>Our Manufacturing Process</h2>
-      <p>A clear, structured path from initial specification to bulk dispatch.</p>
-    </div>
-    <div class="crb-process-grid">
-      <div class="crb-step reveal"><span class="num">Step 01</span><h3>Share Your Requirements</h3><p>Send product specs, target dimensions, order volume, and branding goals.</p></div>
-      <div class="crb-step reveal"><span class="num">Step 02</span><h3>Select Box Style &amp; Dimensions</h3><p>Choose from magnetic, drawer, two-piece, book-style, neck, or custom structures.</p></div>
-      <div class="crb-step reveal"><span class="num">Step 03</span><h3>Finalize Printing &amp; Finishing</h3><p>Lock offset or digital printing with foil stamping, UV, embossing, or lamination.</p></div>
-      <div class="crb-step reveal"><span class="num">Step 04</span><h3>Sample Approval</h3><p>Verify physical or structural sample fit, board thickness, and interior cavities.</p></div>
-      <div class="crb-step reveal"><span class="num">Step 05</span><h3>Manufacturing</h3><p>Direct production in Sanganer, Jaipur using heavy-duty Kappa board and wraps.</p></div>
-      <div class="crb-step reveal"><span class="num">Step 06</span><h3>Quality Check &amp; Dispatch</h3><p>Inspection for alignment, adhesive bond, and safe PAN India or export shipping.</p></div>
-    </div>
-  </div>
-</section>
-
-<section id="why-choose-us">
-  <div class="container">
-    <div class="section-heading reveal">
-      <small>FACTORY ADVANTAGE</small>
-      <h2>Why Choose BOXABLE PACKAGING?</h2>
-      <p>Direct Jaipur manufacturing with consistent B2B execution and domestic/export readiness.</p>
-    </div>
-    <div class="crb-why-grid">
-      <div class="crb-why-item reveal">✓ Direct Manufacturer in Jaipur, India</div>
-      <div class="crb-why-item reveal">✓ Custom Sizes &amp; Designs</div>
-      <div class="crb-why-item reveal">✓ Multiple Printing &amp; Finishing Options</div>
-      <div class="crb-why-item reveal">✓ Premium Quality Materials</div>
-      <div class="crb-why-item reveal">✓ Bulk Manufacturing Capability</div>
-      <div class="crb-why-item reveal">✓ PAN India Delivery</div>
-      <div class="crb-why-item reveal">✓ Export Orders Welcome</div>
-    </div>
-  </div>
-</section>
-
-<section class="products-section" id="custom-quote-form">
-  <div class="container" style="max-width:860px;">
-    <div class="section-heading reveal">
-      <small>DIRECT B2B ENQUIRY</small>
-      <h2>Custom Quote Form</h2>
-      <p>Submit your specifications to route directly to WhatsApp with all details pre-formatted.</p>
-    </div>
-
-    <form class="contact-form reveal" id="customRigidQuoteForm">
-      <div class="crb-form-grid">
-        <input type="text" id="crbName" placeholder="Customer Name" required>
-        <input type="text" id="crbCompany" placeholder="Company Name" required>
-        <input type="tel" id="crbWhatsapp" placeholder="WhatsApp Number" required>
-        <input type="email" id="crbEmail" placeholder="Email Address" required>
-
-        <select id="crbStyle" required>
-          <option value="">Box Style</option>
-          <option>Magnetic Closure Boxes</option>
-          <option>Drawer / Slider Boxes</option>
-          <option>Two-Piece Rigid Boxes</option>
-          <option>Book Style Boxes</option>
-          <option>Shoulder Neck Boxes</option>
-          <option>Collapsible Rigid Boxes</option>
-          <option>Custom Shape Boxes</option>
-          <option>Premium Gift Boxes</option>
-          <option>Corporate Gift Boxes</option>
-          <option>Product Packaging Boxes</option>
-        </select>
-
-        <input type="text" id="crbDimensions" placeholder="Required Dimensions (L × W × H)" required>
-        <input type="number" id="crbQuantity" placeholder="Quantity (e.g. 250, 500, 1000)" required>
-        <select id="crbPrinting">
-          <option value="">Printing Requirements</option>
-          <option>Digital Printing</option>
-          <option>Offset Printing</option>
-          <option>Digital + Offset Mix</option>
-          <option>Unprinted / Plain Wrap</option>
-        </select>
-
-        <select id="crbFinishing" class="crb-form-full">
-          <option value="">Finishing Requirements</option>
-          <option>Gold Foil Stamping</option>
-          <option>Silver Foil Stamping</option>
-          <option>Spot UV</option>
-          <option>Embossing</option>
-          <option>Debossing</option>
-          <option>Matte Lamination</option>
-          <option>Gloss Lamination</option>
-          <option>Multiple Finishes (Specify Below)</option>
-        </select>
-
-        <textarea id="crbNotes" rows="4" class="crb-form-full" placeholder="Additional Requirements (inserts, velvet/foam, delivery city/export)"></textarea>
+  <section id="about">
+    <div class="container about-grid">
+      <div class="about-visual reveal">
+        <img src="https://ik.imagekit.io/6icmhvax8/Necklace%20box%207x8.jpg" alt="Boxable Packaging Jaipur">
       </div>
-
-      <button type="submit" class="submit-btn">GET CUSTOM QUOTE</button>
-    </form>
-  </div>
-</section>
-
-<section class="cta">
-  <div class="container reveal">
-    <h2>Let's Create Packaging That Represents Your Brand.</h2>
-    <p>Tell us about your packaging requirements and our team will help you develop the perfect custom rigid box.</p>
-    <div class="hero-buttons" style="justify-content:center;">
-      <a href="#custom-quote-form" class="btn-primary">Get a Quote</a>
-      <a href="https://wa.me/916376716114?text=Hello%20Boxable%20Packaging%2C%20let%27s%20discuss%20custom%20rigid%20boxes." target="_blank" rel="noopener noreferrer" class="btn-outline">Contact on WhatsApp</a>
+      <div class="about-content reveal reveal-delay-1">
+        <small>ABOUT BOXABLE PACKAGING</small>
+        <h2>Custom Rigid Box Manufacturer in Sanganer, Jaipur</h2>
+        <p>BOXABLE PACKAGING manufactures heavy-duty Kappa board boxes for 925 sterling silver &amp; fine jewellery brands, luxury perfumes, and corporate gifting companies.</p>
+        <ul class="about-points">
+          <li><span>✓</span> Custom Rigid Box Dimensions &amp; Structures</li>
+          <li><span>✓</span> Gold/Silver Foil Stamping &amp; Spot UV Branding</li>
+          <li><span>✓</span> Precision EVA Foam &amp; Velvet Jewellery Inserts</li>
+          <li><span>✓</span> PAN India Dispatch &amp; Export Support</li>
+        </ul>
+        <a href="#contact" class="btn-primary" style="display:inline-block;margin-top:22px" onclick="navigateView('home', 'contact'); return false;">Request Custom Sample / Quote</a>
+      </div>
     </div>
-  </div>
-</section>
+  </section>
+
+  <section id="contact">
+    <div class="container">
+      <div class="section-heading reveal">
+        <small>GET IN TOUCH</small>
+        <h2>Let's Discuss Your Custom Packaging Requirements</h2>
+      </div>
+      <div class="contact-grid">
+        <div class="contact-info reveal">
+          <h3>Contact Boxable Packaging</h3>
+          <p>📍 Sanganer, Jaipur, Rajasthan, India</p>
+          <p>📞 +91 6376716114</p>
+          <div class="social-buttons">
+            <a class="btn-primary" href="https://wa.me/916376716114" target="_blank" rel="noopener noreferrer">Chat On WhatsApp</a>
+            <a class="btn-instagram" href="https://www.instagram.com/boxable_packaging?cnvx=d2phdjl4NWdzMzZo" target="_blank" rel="noopener noreferrer">Instagram (@boxable_packaging)</a>
+          </div>
+        </div>
+        <form class="contact-form reveal" id="contactForm">
+          <input type="text" id="name" placeholder="Your Name" required>
+          <input type="text" id="company" placeholder="Brand / Company Name">
+          <input type="tel" id="phone" placeholder="Mobile / WhatsApp Number" required>
+          <input type="email" id="email" placeholder="Email Address">
+          <select id="product" required>
+            <option value="">Select Box Style</option>
+            <option>Ring Boxes (2x2)</option>
+            <option>Earring Boxes (3.25x2.5)</option>
+            <option>Pendant Set Box (5x6)</option>
+            <option>Necklace Box (7x8)</option>
+            <option>Bridal Haram Box (8x12)</option>
+            <option>Magnetic Flap Box</option>
+            <option>Slider / Drawer Box (4x4)</option>
+            <option>Custom Size Rigid Box</option>
+          </select>
+          <input type="number" id="quantity" placeholder="Required Quantity (e.g. 250, 500, 1000)">
+          <textarea id="message" rows="4" placeholder="Share custom size, color, or logo branding details"></textarea>
+          <button type="submit" class="submit-btn">Send Enquiry On WhatsApp</button>
+        </form>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- CUSTOM RIGID BOXES VIEW (Works on file://, local server, and live domain) -->
+<div id="crbView" style="display:none;">
+  <section class="crb-banner" id="crb-top">
+    <div class="container hero-grid" style="padding:20px 0;">
+      <div>
+        <div class="hero-badge">✦ Jaipur B2B Manufacturing ✦</div>
+        <h1>CUSTOM RIGID BOXES</h1>
+        <p>Premium Custom Packaging, Designed and Manufactured in Jaipur to Match Your Brand — magnetic, drawer, two-piece, book-style, shoulder neck &amp; collapsible rigid boxes.</p>
+        <div class="hero-buttons">
+          <a href="#crb-quote" class="btn-primary" onclick="scrollToId('crb-quote'); return false;">Get Custom Quote</a>
+          <button type="button" class="btn-outline" onclick="navigateView('home', 'products')">← Back to Catalogue</button>
+        </div>
+      </div>
+      <div class="about-visual" style="min-height:290px;">
+        <img src="https://ik.imagekit.io/6icmhvax8/4x4%20slider%20drower%20box.jpg" alt="Custom Rigid Boxes Showcase">
+      </div>
+    </div>
+  </section>
+
+  <section class="products-section">
+    <div class="container">
+      <div class="section-heading">
+        <small>STRUCTURAL GALLERY</small>
+        <h2>Custom Rigid Box Styles</h2>
+        <p>Click "Get Quote" on any style to pre-fill the custom quote form below.</p>
+      </div>
+      <div class="crb-style-grid">
+        <div class="crb-style-card"><div class="crb-style-media"><img src="https://ik.imagekit.io/6icmhvax8/3x3%20megnet%20flap_.jpg" alt="Magnetic Closure Boxes"></div><div class="crb-style-body"><h3>Magnetic Closure Boxes</h3><p>Concealed neodymium magnets with crisp folding edges and rigid Kappa board.</p><button type="button" class="enquire-btn" onclick="prefillQuoteStyle('Magnetic Closure Boxes')">Get Quote</button></div></div>
+        <div class="crb-style-card"><div class="crb-style-media"><img src="https://ik.imagekit.io/6icmhvax8/4x4%20slider%20drower%20box.jpg" alt="Drawer / Slider Boxes"></div><div class="crb-style-body"><h3>Drawer / Slider Boxes</h3><p>Smooth pull-out inner tray with outer sleeve for luxury unboxing.</p><button type="button" class="enquire-btn" onclick="prefillQuoteStyle('Drawer / Slider Boxes')">Get Quote</button></div></div>
+        <div class="crb-style-card"><div class="crb-style-media"><img src="https://ik.imagekit.io/6icmhvax8/3x3%20top%20bottom_.jpg" alt="Two-Piece Rigid Boxes"></div><div class="crb-style-body"><h3>Two-Piece Rigid Boxes</h3><p>Classic lid-and-base rigid boxes engineered for tight fit and clean corners.</p><button type="button" class="enquire-btn" onclick="prefillQuoteStyle('Two-Piece Rigid Boxes')">Get Quote</button></div></div>
+        <div class="crb-style-card"><div class="crb-style-media"><img src="https://ik.imagekit.io/6icmhvax8/3.25x2.5%20megnet%20flap_.jpg" alt="Book Style Boxes"></div><div class="crb-style-body"><h3>Book Style Boxes</h3><p>Hinged hardcover presentation boxes ideal for kits, perfumes, and keepsakes.</p><button type="button" class="enquire-btn" onclick="prefillQuoteStyle('Book Style Boxes')">Get Quote</button></div></div>
+        <div class="crb-style-card"><div class="crb-style-media"><img src="https://ik.imagekit.io/6icmhvax8/Necklace%20box%207x8.jpg" alt="Shoulder Neck Boxes"></div><div class="crb-style-body"><h3>Shoulder Neck Boxes</h3><p>Elevated inner neck construction creating a signature reveal gap.</p><button type="button" class="enquire-btn" onclick="prefillQuoteStyle('Shoulder Neck Boxes')">Get Quote</button></div></div>
+        <div class="crb-style-card"><div class="crb-style-media"><img src="https://ik.imagekit.io/6icmhvax8/2x2%20top%20bottom_.jpg" alt="Collapsible Rigid Boxes"></div><div class="crb-style-body"><h3>Collapsible Rigid Boxes</h3><p>Fold-flat shipping-friendly rigid boxes that assemble quickly.</p><button type="button" class="enquire-btn" onclick="prefillQuoteStyle('Collapsible Rigid Boxes')">Get Quote</button></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="crb-quote">
+    <div class="container" style="max-width:860px;">
+      <div class="section-heading">
+        <small>DIRECT B2B ENQUIRY</small>
+        <h2>Custom Rigid Box Quote Form</h2>
+      </div>
+      <form class="contact-form" id="customRigidQuoteForm">
+        <div class="crb-form-grid">
+          <input type="text" id="crbName" placeholder="Customer Name" required>
+          <input type="text" id="crbCompany" placeholder="Company Name" required>
+          <input type="tel" id="crbWhatsapp" placeholder="WhatsApp Number" required>
+          <input type="email" id="crbEmail" placeholder="Email Address" required>
+          <select id="crbStyle" required>
+            <option value="">Box Style</option>
+            <option>Magnetic Closure Boxes</option>
+            <option>Drawer / Slider Boxes</option>
+            <option>Two-Piece Rigid Boxes</option>
+            <option>Book Style Boxes</option>
+            <option>Shoulder Neck Boxes</option>
+            <option>Collapsible Rigid Boxes</option>
+            <option>Custom Shape Boxes</option>
+          </select>
+          <input type="text" id="crbDimensions" placeholder="Required Dimensions (L × W × H)" required>
+          <input type="number" id="crbQuantity" placeholder="Quantity (e.g. 250, 500, 1000)" required>
+          <select id="crbPrinting">
+            <option value="">Printing Requirements</option>
+            <option>Digital Printing</option>
+            <option>Offset Printing</option>
+            <option>Digital + Offset Mix</option>
+          </select>
+          <select id="crbFinishing" class="crb-form-full">
+            <option value="">Finishing Requirements</option>
+            <option>Gold Foil Stamping</option>
+            <option>Silver Foil Stamping</option>
+            <option>Spot UV</option>
+            <option>Embossing</option>
+            <option>Matte Lamination</option>
+            <option>Gloss Lamination</option>
+          </select>
+          <textarea id="crbNotes" rows="4" class="crb-form-full" placeholder="Additional Requirements (inserts, velvet/foam, delivery city/export)"></textarea>
+        </div>
+        <button type="submit" class="submit-btn">GET CUSTOM QUOTE ON WHATSAPP</button>
+      </form>
+    </div>
+  </section>
+</div>
 
 <footer>
   <div class="container">
@@ -1323,21 +1561,20 @@ footer a:hover{
       </div>
       <div>
         <h3>Quick Links</h3>
-        <a href="/#home">Home</a>
-        <a href="/#variety">Box Varieties</a>
-        <a href="/#products">Catalogue</a>
-        <a href="/#contact">Contact</a>
-        <a href="https://www.instagram.com/boxable_packaging?cnvx=d2phdjl4NWdzMzZo" target="_blank" rel="noopener noreferrer">Instagram</a>
+        <a href="#home" onclick="navigateView('home', 'home'); return false;">Home</a>
+        <a href="#variety" onclick="navigateView('home', 'variety'); return false;">Box Varieties</a>
+        <a href="#products" onclick="navigateView('home', 'products'); return false;">Catalogue</a>
+        <a href="#custom-rigid-boxes" onclick="navigateView('crb', 'crb-top'); return false;">Custom Rigid Boxes</a>
       </div>
       <div>
         <h3>Popular Sizes</h3>
-        <a href="/#products">2×2 Ring Boxes</a>
-        <a href="/#products">3.25×2.5 Earring Boxes</a>
-        <a href="/#products">4×4 Slider Drawer Boxes</a>
-        <a href="/#products">7×8 Necklace &amp; 8×12 Haram Boxes</a>
+        <a href="#products" onclick="selectCategory('Ring Boxes'); return false;">2×2 Ring Boxes</a>
+        <a href="#products" onclick="selectCategory('Earring Boxes'); return false;">3.25×2.5 Earring Boxes</a>
+        <a href="#products" onclick="selectCategory('Custom Boxes'); return false;">4×4 Slider Drawer Boxes</a>
+        <a href="#products" onclick="selectCategory('Necklace Boxes'); return false;">7×8 Necklace &amp; 8×12 Haram Boxes</a>
       </div>
     </div>
-    <div class="copyright">© 2026 BOXABLE PACKAGING. All Rights Reserved.</div>
+    <div class="copyright">© 2027 BOXABLE PACKAGING. All Rights Reserved.</div>
   </div>
 </footer>
 
@@ -1346,8 +1583,74 @@ footer a:hover{
   <a href="https://wa.me/916376716114" class="floating-whatsapp" target="_blank" rel="noopener noreferrer">WhatsApp Us</a>
 </div>
 
+<div class="modal" id="enquiryModal">
+  <div class="modal-content">
+    <button type="button" class="close-modal" onclick="closeEnquiry()">×</button>
+    <h2>Product Enquiry</h2>
+    <form id="modalForm">
+      <input type="text" id="modalProduct" readonly style="width:100%;padding:12px;margin-bottom:12px;border:1px solid #d2dceb;border-radius:6px;background:#f4f7fc;font-weight:bold;color:#142f59;">
+      <input type="text" id="modalName" placeholder="Your Name" required style="width:100%;padding:12px;margin-bottom:12px;border:1px solid #d2dceb;border-radius:6px;">
+      <input type="tel" id="modalPhone" placeholder="Mobile Number" required style="width:100%;padding:12px;margin-bottom:12px;border:1px solid #d2dceb;border-radius:6px;">
+      <input type="number" id="modalQuantity" placeholder="Required Quantity (e.g. 250, 500)" style="width:100%;padding:12px;margin-bottom:12px;border:1px solid #d2dceb;border-radius:6px;">
+      <textarea id="modalMessage" placeholder="Color, Logo Branding or Custom Requirements" rows="3" style="width:100%;padding:12px;margin-bottom:12px;border:1px solid #d2dceb;border-radius:6px;"></textarea>
+      <button class="submit-btn" type="submit">Send Enquiry On WhatsApp</button>
+    </form>
+  </div>
+</div>
+
 <script>
 const whatsappNumber = "916376716114";
+
+function toggleMenu() {
+  document.getElementById("navLinks").classList.toggle("show");
+}
+
+function setActiveNav(key) {
+  document.querySelectorAll("#navLinks a").forEach(a => {
+    a.classList.toggle("active-tab", a.dataset.nav === key);
+  });
+}
+
+function scrollToId(id) {
+  const el = document.getElementById(id);
+  if (el) el.scrollIntoView({ behavior: "smooth" });
+}
+
+function navigateView(view, targetId) {
+  const homeView = document.getElementById("homeView");
+  const crbView = document.getElementById("crbView");
+  const nav = document.getElementById("navLinks");
+  if (nav) nav.classList.remove("show");
+
+  if (view === "crb") {
+    homeView.style.display = "none";
+    crbView.style.display = "block";
+    setActiveNav("crb");
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  } else {
+    crbView.style.display = "none";
+    homeView.style.display = "block";
+    setActiveNav(targetId || "home");
+    setTimeout(() => scrollToId(targetId || "home"), 40);
+  }
+}
+
+function replayCgiOpen() {
+  const stage = document.getElementById("cgiStage");
+  stage.classList.add("cgi-replay-anim");
+  void stage.offsetWidth;
+  stage.classList.remove("cgi-replay-anim");
+}
+
+function switchCgiBox(imgUrl, labelText, btn) {
+  document.getElementById("cgiBoxImage").src = imgUrl;
+  document.getElementById("cgiRibbonLabel").textContent = labelText;
+  document.querySelectorAll(".cgi-chip").forEach(chip => {
+    if (chip.textContent.trim() !== "↻ Replay Open") chip.classList.remove("active");
+  });
+  if (btn) btn.classList.add("active");
+  replayCgiOpen();
+}
 
 const revealElements = document.querySelectorAll(".reveal");
 const revealObserver = new IntersectionObserver((entries) => {
@@ -1360,33 +1663,100 @@ const revealObserver = new IntersectionObserver((entries) => {
 }, { threshold: 0.08 });
 revealElements.forEach(el => revealObserver.observe(el));
 
-function toggleMenu() {
-  document.getElementById("navLinks").classList.toggle("show");
+function filterProducts(category, button) {
+  document.querySelectorAll(".product-card").forEach(card => {
+    const show = category === "All" || card.dataset.category === category;
+    card.style.display = show ? "flex" : "none";
+    if (show) card.classList.add("active");
+  });
+  document.querySelectorAll(".filter-btn").forEach(btn => btn.classList.remove("active"));
+  if (button) button.classList.add("active");
+}
+
+function selectCategory(category) {
+  navigateView("home", "products");
+  const buttons = document.querySelectorAll(".filter-btn");
+  let matchedBtn = null;
+  buttons.forEach(btn => {
+    if ((btn.getAttribute("onclick") || "").includes("'" + category + "'")) matchedBtn = btn;
+  });
+  filterProducts(category, matchedBtn);
+}
+
+function searchProducts() {
+  const query = document.getElementById("productSearch").value.toLowerCase();
+  document.querySelectorAll(".product-card").forEach(card => {
+    const show = card.innerText.toLowerCase().includes(query);
+    card.style.display = show ? "flex" : "none";
+    if (show) card.classList.add("active");
+  });
+}
+
+function whatsappProduct(product) {
+  const msg = "Hello Boxable Packaging, I am interested in " + product + ". Please share MOQ, pricing, and customization details.";
+  window.open("https://wa.me/" + whatsappNumber + "?text=" + encodeURIComponent(msg), "_blank", "noopener,noreferrer");
+}
+
+function openEnquiry(product) {
+  document.getElementById("modalProduct").value = product;
+  document.getElementById("enquiryModal").style.display = "flex";
+}
+
+function closeEnquiry() {
+  document.getElementById("enquiryModal").style.display = "none";
 }
 
 function prefillQuoteStyle(styleName) {
   const sel = document.getElementById("crbStyle");
   if (sel) sel.value = styleName;
-  document.getElementById("custom-quote-form").scrollIntoView({ behavior: "smooth" });
+  scrollToId("crb-quote");
 }
+
+document.getElementById("contactForm").addEventListener("submit", function(e) {
+  e.preventDefault();
+  const text =
+    "NEW WEBSITE ENQUIRY\n" +
+    "Name: " + document.getElementById("name").value + "\n" +
+    "Company: " + document.getElementById("company").value + "\n" +
+    "Phone: " + document.getElementById("phone").value + "\n" +
+    "Email: " + document.getElementById("email").value + "\n" +
+    "Product: " + document.getElementById("product").value + "\n" +
+    "Quantity: " + document.getElementById("quantity").value + "\n" +
+    "Message: " + document.getElementById("message").value;
+  window.open("https://wa.me/" + whatsappNumber + "?text=" + encodeURIComponent(text), "_blank", "noopener,noreferrer");
+});
 
 document.getElementById("customRigidQuoteForm").addEventListener("submit", function(e) {
   e.preventDefault();
   const text =
-    "CUSTOM RIGID BOXES QUOTE (/custom-rigid-boxes/)\n" +
-    "Customer Name: " + document.getElementById("crbName").value + "\n" +
+    "CUSTOM RIGID BOXES QUOTE\n" +
+    "Name: " + document.getElementById("crbName").value + "\n" +
     "Company: " + document.getElementById("crbCompany").value + "\n" +
     "WhatsApp: " + document.getElementById("crbWhatsapp").value + "\n" +
     "Email: " + document.getElementById("crbEmail").value + "\n" +
-    "Box Style: " + document.getElementById("crbStyle").value + "\n" +
+    "Style: " + document.getElementById("crbStyle").value + "\n" +
     "Dimensions: " + document.getElementById("crbDimensions").value + "\n" +
     "Quantity: " + document.getElementById("crbQuantity").value + "\n" +
     "Printing: " + document.getElementById("crbPrinting").value + "\n" +
     "Finishing: " + document.getElementById("crbFinishing").value + "\n" +
-    "Additional Requirements: " + document.getElementById("crbNotes").value;
-
+    "Notes: " + document.getElementById("crbNotes").value;
   window.open("https://wa.me/" + whatsappNumber + "?text=" + encodeURIComponent(text), "_blank", "noopener,noreferrer");
 });
+
+document.getElementById("modalForm").addEventListener("submit", function(e) {
+  e.preventDefault();
+  const text =
+    "Hello Boxable Packaging!\n" +
+    "Product: " + document.getElementById("modalProduct").value + "\n" +
+    "Name: " + document.getElementById("modalName").value + "\n" +
+    "Phone: " + document.getElementById("modalPhone").value + "\n" +
+    "Quantity: " + document.getElementById("modalQuantity").value + "\n" +
+    "Requirements: " + document.getElementById("modalMessage").value;
+  window.open("https://wa.me/" + whatsappNumber + "?text=" + encodeURIComponent(text), "_blank", "noopener,noreferrer");
+  closeEnquiry();
+});
+
+setActiveNav("home");
 </script>
 
 <script>
@@ -1398,9 +1768,7 @@ document.getElementById("customRigidQuoteForm").addEventListener("submit", funct
     enumerable: true,
     get: function() { return _form; },
     set: function(val) {
-      if (val && val.config) {
-        val.config.disabled = false;
-      }
+      if (val && val.config) val.config.disabled = false;
       _form = val;
     }
   });
