@@ -1161,4 +1161,293 @@ footer p, footer a{ color:#c6d2e3; font-size:12.5px; display:block; margin:4px 0
     <form id="modalForm">
       <input type="text" id="modalProduct" readonly style="width:100%;padding:10px;margin-bottom:8px;border:1px solid #d2dceb;border-radius:5px;background:#f4f7fc;font-weight:700;">
       <input type="text" id="modalName" placeholder="Your Name" required style="width:100%;padding:10px;margin-bottom:8px;border:1px solid #d2dceb;border-radius:5px;">
-      <input type="tel" id="modalPhone" placeholder="Mobile Number" required style="width:100%;padding:10px;margin-bottom:8px;border:1px solid #d2d
+      <input type="tel" id="modalPhone" placeholder="Mobile Number" required style="width:100%;padding:10px;margin-bottom:8px;border:1px solid #d2dceb;border-radius:5px;">
+      <button class="submit-btn" type="submit">Send Enquiry On WhatsApp</button>
+    </form>
+  </div>
+</div>
+
+<script>
+const whatsappNumber = "916376716114";
+const crbSlidesData = [
+  {
+    title: "Slider Drawer Boxes",
+    quoteStyle: "Drawer / Slider Boxes",
+    tag: "SLIDER BOX",
+    board: "1.4 mm / 1.7 mm Kappa",
+    useCase: "925 Silver & Gift Sets",
+    moq: "MOQ 250+",
+    desc: "Smooth pull-out rigid tray with custom-wrapped outer sleeve and ribbon/thumb notch.",
+    img: "https://ik.imagekit.io/6icmhvax8/slider%20box.jpg"
+  },
+  {
+    title: "Custom Perfume Boxes",
+    quoteStyle: "Custom Perfume Boxes",
+    tag: "PERFUME RIGID",
+    board: "1.7 mm Kappa Board",
+    useCase: "Fragrances & Attars",
+    moq: "MOQ 250+",
+    desc: "Heavy-duty rigid fragrance cartons engineered with protective EPE foam or velvet cradles.",
+    img: "https://ik.imagekit.io/6icmhvax8/custom%20purfume%20box.png"
+  },
+  {
+    title: "Unique Slider Boxes",
+    quoteStyle: "Unique Slider Boxes",
+    tag: "UNIQUE SLIDER",
+    board: "1.4 mm / 1.7 mm Kappa",
+    useCase: "D2C Jewellery Brands",
+    moq: "MOQ 250+",
+    desc: "Distinctive die-cut sleeves and luxury drawer unboxing mechanics for stand-out shelf presence.",
+    img: "https://ik.imagekit.io/6icmhvax8/unique%20slider%20box.PNG"
+  },
+  {
+    title: "Custom Magnetic Boxes",
+    quoteStyle: "Magnetic Closure Boxes",
+    tag: "MAGNETIC",
+    board: "1.7 mm Kappa Board",
+    useCase: "Luxury Jewellery & Hampers",
+    moq: "MOQ 250+",
+    desc: "Concealed magnetic flap closure with sharp folding edges and foil/UV branding compatibility.",
+    img: "https://ik.imagekit.io/6icmhvax8/custom%20megnetic%20box.PNG"
+  },
+  {
+    title: "Fully Customized Slider Boxes",
+    quoteStyle: "Fully Customized Slider Boxes",
+    tag: "FULLY CUSTOM",
+    board: "1.7 mm Kappa Board",
+    useCase: "Bridal & Multi-SKU Sets",
+    moq: "MOQ 500+",
+    desc: "Bespoke dimensions, multi-compartment inserts, and full-wrap custom paper finishes.",
+    img: "https://ik.imagekit.io/6icmhvax8/fully%20coustomize%20slider%20box.jpg"
+  },
+  {
+    title: "Customized Rigid Magnetic Boxes",
+    quoteStyle: "Customized Rigid Magnetic Boxes",
+    tag: "MAGNETIC RIGID",
+    board: "1.7 mm Export Grade",
+    useCase: "Retail & Export Buyers",
+    moq: "MOQ 250+",
+    desc: "Executive rigid magnetic structures built for repeat B2B orders, traders, and overseas dispatch.",
+    img: "https://ik.imagekit.io/6icmhvax8/customise%20rigid%20box%20megnetic.PNG"
+  }
+];
+
+let crbSlideIdx = 0;
+let crbTimer = null;
+let crbTouchStartX = 0;
+let crbLightboxIdx = 0;
+
+function toggleMenu(){ document.getElementById("navLinks").classList.toggle("show"); }
+function setActiveNav(key){ document.querySelectorAll("#navLinks a").forEach(a => a.classList.toggle("active-tab", a.dataset.nav === key)); }
+function scrollToId(id){ const el = document.getElementById(id); if(el) el.scrollIntoView({ behavior:"smooth" }); }
+
+function navigateView(view, targetId){
+  const homeView = document.getElementById("homeView");
+  const crbView = document.getElementById("crbView");
+  document.getElementById("navLinks").classList.remove("show");
+  if(view === "crb"){
+    homeView.style.display="none";
+    crbView.style.display="block";
+    setActiveNav("crb");
+    window.scrollTo({top:0,behavior:"smooth"});
+    initCrbCarousel();
+    replayCrbLid();
+    revealCrbWorkflow();
+  } else {
+    crbView.style.display="none";
+    homeView.style.display="block";
+    setActiveNav(targetId||"home");
+    stopCrbAutoplay();
+    setTimeout(()=>scrollToId(targetId||"home"),40);
+  }
+}
+
+function replayCgiOpen(){ const s=document.getElementById("cgiStage"); s.classList.add("cgi-replay-anim"); void s.offsetWidth; s.classList.remove("cgi-replay-anim"); }
+function switchCgiBox(url,label,btn){
+  document.getElementById("cgiBoxImage").src=url; document.getElementById("cgiRibbonLabel").textContent=label;
+  document.querySelectorAll(".cgi-chip").forEach(c=>{ if(c.textContent.trim()!=="↻ Replay") c.classList.remove("active"); });
+  if(btn) btn.classList.add("active"); replayCgiOpen();
+}
+
+function replayCrbLid(){
+  const s = document.getElementById("crbCgiStage");
+  if(!s) return;
+  s.classList.add("cgi-replay-anim"); void s.offsetWidth; s.classList.remove("cgi-replay-anim");
+}
+
+function syncCrbHeroShowcase(idx){
+  const item = crbSlidesData[idx] || crbSlidesData[0];
+  const img = document.getElementById("crbCgiImage");
+  const ribbon = document.getElementById("crbCgiRibbon");
+  if(img) img.src = item.img;
+  if(ribbon) ribbon.textContent = "✦ " + item.tag + " • " + item.board.toUpperCase();
+  document.querySelectorAll("#crbHeroPills .crb-mini-pill").forEach((btn, i) => btn.classList.toggle("active", i === idx));
+}
+
+function initCrbCarousel(){
+  const track = document.getElementById("crbTrack");
+  const dots = document.getElementById("crbDots");
+  if(!track || track.dataset.ready) { startCrbAutoplay(); return; }
+  track.innerHTML = crbSlidesData.map((d, i) => `
+    <div class="crb-slide">
+      <div class="crb-slide-img" onclick="openCrbLightbox(${i})"><img src="${d.img}" alt="${d.title}" loading="lazy"></div>
+      <div class="crb-slide-meta">
+        <small>${d.tag}</small>
+        <h3>${d.title}</h3>
+        <p>${d.desc}</p>
+        <div class="crb-spec-chips">
+          <span class="crb-spec-chip">${d.board}</span>
+          <span class="crb-spec-chip">${d.useCase}</span>
+          <span class="crb-spec-chip">${d.moq}</span>
+        </div>
+        <div class="hero-buttons" style="margin-top:6px;">
+          <button type="button" class="enquire-btn" style="flex:0 0 auto;padding:9px 16px;" onclick="prefillQuoteStyle('${d.quoteStyle.replace(/'/g,"\\'")}')">Prefill Quote</button>
+          <button type="button" class="crb-preview-btn" onclick="openCrbLightbox(${i})">Open Lightbox</button>
+        </div>
+      </div>
+    </div>
+  `).join("");
+  dots.innerHTML = crbSlidesData.map((_, i) => `<button type="button" class="crb-dot ${i===0?'active':''}" onclick="goToCrbSlide(${i})" aria-label="Slide ${i+1}"></button>`).join("");
+  track.dataset.ready = "1";
+
+  document.querySelectorAll("#crbHeroPills .crb-mini-pill").forEach(btn => {
+    btn.addEventListener("click", () => goToCrbSlide(Number(btn.dataset.crbIdx || 0)));
+  });
+
+  const wrap = document.getElementById("crbCarousel");
+  wrap.addEventListener("mouseenter", stopCrbAutoplay);
+  wrap.addEventListener("mouseleave", startCrbAutoplay);
+
+  const vp = document.getElementById("crbViewport");
+  vp.addEventListener("touchstart", e => { crbTouchStartX = e.changedTouches[0].clientX; }, {passive:true});
+  vp.addEventListener("touchend", e => {
+    const dx = e.changedTouches[0].clientX - crbTouchStartX;
+    if(Math.abs(dx) > 40) dx < 0 ? nextCrbSlide() : prevCrbSlide();
+  }, {passive:true});
+
+  document.getElementById("crbHeroLightboxBtn").onclick = () => openCrbLightbox(crbSlideIdx);
+  goToCrbSlide(0);
+  startCrbAutoplay();
+}
+
+function goToCrbSlide(idx){
+  const total = crbSlidesData.length;
+  crbSlideIdx = ((idx % total) + total) % total;
+  const track = document.getElementById("crbTrack");
+  if(track) track.style.transform = `translateX(-${crbSlideIdx * 100}%)`;
+  document.querySelectorAll("#crbDots .crb-dot").forEach((d, i) => d.classList.toggle("active", i === crbSlideIdx));
+  const counter = document.getElementById("crbSlideCounter");
+  if(counter) counter.textContent = `${crbSlideIdx + 1} / ${total}`;
+  syncCrbHeroShowcase(crbSlideIdx);
+}
+function nextCrbSlide(){ goToCrbSlide(crbSlideIdx + 1); replayCrbLid(); }
+function prevCrbSlide(){ goToCrbSlide(crbSlideIdx - 1); replayCrbLid(); }
+function startCrbAutoplay(){
+  stopCrbAutoplay();
+  if(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  crbTimer = setInterval(() => goToCrbSlide(crbSlideIdx + 1), 4600);
+}
+function stopCrbAutoplay(){ if(crbTimer){ clearInterval(crbTimer); crbTimer = null; } }
+
+function openCrbLightbox(idx){
+  crbLightboxIdx = idx;
+  const d = crbSlidesData[idx] || crbSlidesData[0];
+  document.getElementById("crbLightboxImgWrap").classList.remove("zoomed");
+  document.getElementById("crbLightboxImg").src = d.img;
+  document.getElementById("crbLightboxTitle").textContent = d.title;
+  document.getElementById("crbLightboxMeta").textContent = `${d.board} • ${d.useCase} • ${d.moq} (Click photo to zoom)`;
+  document.getElementById("crbLightboxQuoteBtn").onclick = () => {
+    closeCrbLightbox();
+    prefillQuoteStyle(d.quoteStyle);
+  };
+  document.getElementById("crbLightbox").style.display = "flex";
+}
+function closeCrbLightbox(){
+  document.getElementById("crbLightboxImgWrap").classList.remove("zoomed");
+  document.getElementById("crbLightbox").style.display = "none";
+}
+
+function revealCrbWorkflow(){
+  const cards = document.querySelectorAll("#crbWorkflow .crb-step-card");
+  cards.forEach((c, i) => setTimeout(() => c.classList.add("step-visible"), i * 110));
+}
+
+function toggleFaq(btn){
+  const item = btn.closest(".crb-faq-item");
+  if(!item) return;
+  item.classList.toggle("open");
+  const sign = btn.querySelector("span");
+  if(sign) sign.textContent = item.classList.contains("open") ? "−" : "+";
+}
+
+const revealObs = new IntersectionObserver((entries)=>{ entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add("active"); revealObs.unobserve(e.target); } }); }, {threshold:0.08});
+document.querySelectorAll(".reveal").forEach(el=>revealObs.observe(el));
+
+function filterProducts(cat,btn){
+  document.querySelectorAll(".product-card").forEach(card=>{ const show=cat==="All"||card.dataset.category===cat; card.style.display=show?"flex":"none"; if(show) card.classList.add("active"); });
+  document.querySelectorAll(".filter-btn").forEach(b=>b.classList.remove("active")); if(btn) btn.classList.add("active");
+}
+function selectCategory(cat){
+  navigateView("home","products");
+  const btn=Array.from(document.querySelectorAll(".filter-btn")).find(b=>(b.getAttribute("onclick")||"").includes("'"+cat+"'"));
+  filterProducts(cat,btn||null);
+}
+function searchProducts(){
+  const q=document.getElementById("productSearch").value.toLowerCase();
+  document.querySelectorAll(".product-card").forEach(card=>{ const show=card.innerText.toLowerCase().includes(q); card.style.display=show?"flex":"none"; if(show) card.classList.add("active"); });
+}
+function whatsappProduct(p){ window.open("https://wa.me/"+whatsappNumber+"?text="+encodeURIComponent("Hello Boxable Packaging, interested in "+p),"_blank","noopener,noreferrer"); }
+function openEnquiry(p){ document.getElementById("modalProduct").value=p; document.getElementById("enquiryModal").style.display="flex"; }
+function closeEnquiry(){ document.getElementById("enquiryModal").style.display="none"; }
+function prefillQuoteStyle(style){
+  const sel = document.getElementById("crbStyle");
+  if(sel){
+    const exists = Array.from(sel.options).some(opt => opt.value === style || opt.text === style);
+    if(!exists){
+      const opt = document.createElement("option");
+      opt.value = style;
+      opt.text = style;
+      sel.add(opt);
+    }
+    sel.value = style;
+  }
+  scrollToId("crb-quote");
+}
+document.getElementById("contactForm").addEventListener("submit",function(e){ e.preventDefault(); const txt="ENQUIRY\nName: "+name.value+"\nPhone: "+phone.value+"\nStyle: "+product.value+"\nQty: "+quantity.value+"\nMsg: "+message.value; window.open("https://wa.me/"+whatsappNumber+"?text="+encodeURIComponent(txt),"_blank","noopener,noreferrer"); });
+document.getElementById("customRigidQuoteForm").addEventListener("submit",function(e){
+  e.preventDefault();
+  const finish = document.getElementById("crbFinish") ? document.getElementById("crbFinish").value : "";
+  const notes = document.getElementById("crbNotes") ? document.getElementById("crbNotes").value : "";
+  const txt="CUSTOM RIGID QUOTE\nName: "+crbName.value+"\nWA: "+crbWhatsapp.value+"\nStyle: "+crbStyle.value+"\nDim: "+crbDimensions.value+"\nQty: "+crbQuantity.value+(finish?"\nFinish: "+finish:"")+(notes?"\nNotes: "+notes:"");
+  window.open("https://wa.me/"+whatsappNumber+"?text="+encodeURIComponent(txt),"_blank","noopener,noreferrer");
+});
+document.getElementById("modalForm").addEventListener("submit",function(e){ e.preventDefault(); const txt="PRODUCT ENQUIRY\nProduct: "+modalProduct.value+"\nName: "+modalName.value+"\nPhone: "+modalPhone.value; window.open("https://wa.me/"+whatsappNumber+"?text="+encodeURIComponent(txt),"_blank","noopener,noreferrer"); closeEnquiry(); });
+setActiveNav("home");
+</script>
+
+<!-- Collect.chat Chatbot Integration -->
+<script>
+(function(w, d) {
+  w.CollectId = "6b225c4475e902911bc90d99";
+  var _form;
+  Object.defineProperty(w, 'form', {
+    configurable: true,
+    enumerable: true,
+    get: function() { return _form; },
+    set: function(val) {
+      if (val && val.config) {
+        val.config.disabled = false;
+      }
+      _form = val;
+    }
+  });
+  var h = d.head || d.getElementsByTagName("head")[0];
+  var s = d.createElement("script");
+  s.setAttribute("type", "text/javascript");
+  s.async = true;
+  s.setAttribute("src", "https://collectcdn.com/launcher.js");
+  h.appendChild(s);
+})(window, document);
+</script>
+</body>
+</html>
