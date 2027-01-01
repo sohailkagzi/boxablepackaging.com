@@ -831,7 +831,7 @@ footer p, footer a{ color:#c6d2e3; font-size:12.5px; display:block; margin:4px 0
     </div>
   </section>
 
-  <!-- Video Reel Showcase -->
+  <!-- Video Reel Showcase (Autoplay) -->
   <section id="crb-video">
     <div class="container">
       <div class="section-heading">
@@ -840,7 +840,7 @@ footer p, footer a{ color:#c6d2e3; font-size:12.5px; display:block; margin:4px 0
       </div>
       <div class="crb-video-card">
         <div class="crb-video-frame">
-          <video id="crbReelVideo" controls playsinline preload="metadata" poster="https://ik.imagekit.io/6icmhvax8/fully%20coustomize%20slider%20box.jpg">
+          <video id="crbReelVideo" autoplay muted loop playsinline controls preload="auto" poster="https://ik.imagekit.io/6icmhvax8/fully%20coustomize%20slider%20box.jpg">
             <source src="https://ik.imagekit.io/6icmhvax8/VID_20270102011000.mp4" type="video/mp4">
             Your browser does not support HTML5 video.
           </video>
@@ -1295,6 +1295,15 @@ function toggleMenu(){ document.getElementById("navLinks").classList.toggle("sho
 function setActiveNav(key){ document.querySelectorAll("#navLinks a").forEach(a => a.classList.toggle("active-tab", a.dataset.nav === key)); }
 function scrollToId(id){ const el = document.getElementById(id); if(el) el.scrollIntoView({ behavior:"smooth" }); }
 
+function playCrbReel(){
+  const reel = document.getElementById("crbReelVideo");
+  if(!reel) return;
+  if(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  reel.muted = true;
+  const p = reel.play();
+  if(p && typeof p.catch === "function") p.catch(() => {});
+}
+
 function navigateView(view, targetId){
   const homeView = document.getElementById("homeView");
   const crbView = document.getElementById("crbView");
@@ -1307,6 +1316,7 @@ function navigateView(view, targetId){
     initCrbCarousel();
     replayCrbLid();
     revealCrbWorkflow();
+    playCrbReel();
   } else {
     crbView.style.display="none";
     homeView.style.display="block";
