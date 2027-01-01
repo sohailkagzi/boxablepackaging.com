@@ -303,8 +303,14 @@ section{ padding:48px 0; }
 .crb-banner{ background:radial-gradient(circle at 80% 30%, #1f4885 0%, #11294f 45%, #071122 100%); color:#fff; padding:42px 0; }
 .crb-style-grid{ display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:16px; }
 .crb-style-card{ background:#fff; border:1px solid #e3eaf4; border-radius:9px; overflow:hidden; display:flex; flex-direction:column; }
-.crb-style-media{ height:160px; }
+.crb-style-media{ height:170px; position:relative; background:#0d2242; overflow:hidden; }
 .crb-style-media img{ width:100%; height:100%; object-fit:cover; }
+.crb-tag{
+    position:absolute; top:8px; left:8px;
+    background:rgba(9,21,41,.9); color:var(--gold-light);
+    font-size:9.5px; font-weight:700; padding:3px 7px; border-radius:3px;
+    border:1px solid rgba(199,166,104,.35);
+}
 .crb-style-body{ padding:12px; display:flex; flex-direction:column; flex:1; }
 .crb-style-body h3{ font-size:15.5px; color:var(--dark); margin-bottom:4px; }
 .crb-style-body p{ font-size:12px; color:#5e6b7e; margin-bottom:10px; flex:1; }
@@ -354,7 +360,7 @@ footer p, footer a{ color:#c6d2e3; font-size:12.5px; display:block; margin:4px 0
     section{ padding:32px 0; }
     .product-grid, .crb-style-grid{ grid-template-columns:repeat(2, minmax(0, 1fr)); gap:10px; }
     .product-image{ height:132px; }
-    .crb-style-media{ height:120px; }
+    .crb-style-media{ height:128px; }
     .product-info, .crb-style-body{ padding:9px; }
     .product-info h3, .crb-style-body h3{ font-size:13px; }
     .product-info p, .crb-style-body p{ font-size:10.5px; line-height:1.35; margin-bottom:8px; }
@@ -564,7 +570,7 @@ footer p, footer a{ color:#c6d2e3; font-size:12.5px; display:block; margin:4px 0
           <button type="button" class="btn-outline" onclick="navigateView('home', 'products')">← Back to Catalogue</button>
         </div>
       </div>
-      <div class="about-visual"><img src="https://ik.imagekit.io/6icmhvax8/4x4%20slider%20drower%20box.jpg" alt="Custom Rigid Boxes"></div>
+      <div class="about-visual"><img src="https://ik.imagekit.io/6icmhvax8/fully%20coustomize%20slider%20box.jpg" alt="Fully Customized Slider Rigid Box"></div>
     </div>
   </section>
 
@@ -575,9 +581,77 @@ footer p, footer a{ color:#c6d2e3; font-size:12.5px; display:block; margin:4px 0
         <h2>Custom Rigid Box Styles</h2>
       </div>
       <div class="crb-style-grid">
-        <div class="crb-style-card"><div class="crb-style-media"><img src="https://ik.imagekit.io/6icmhvax8/3x3%20megnet%20flap_.jpg" alt="Magnetic Closure Boxes"></div><div class="crb-style-body"><h3>Magnetic Closure Boxes</h3><p>Concealed magnets with rigid Kappa board.</p><button type="button" class="enquire-btn" onclick="prefillQuoteStyle('Magnetic Closure Boxes')">Get Quote</button></div></div>
-        <div class="crb-style-card"><div class="crb-style-media"><img src="https://ik.imagekit.io/6icmhvax8/4x4%20slider%20drower%20box.jpg" alt="Drawer / Slider Boxes"></div><div class="crb-style-body"><h3>Drawer / Slider Boxes</h3><p>Smooth pull-out inner tray with outer sleeve.</p><button type="button" class="enquire-btn" onclick="prefillQuoteStyle('Drawer / Slider Boxes')">Get Quote</button></div></div>
-        <div class="crb-style-card"><div class="crb-style-media"><img src="https://ik.imagekit.io/6icmhvax8/3x3%20top%20bottom_.jpg" alt="Two-Piece Rigid Boxes"></div><div class="crb-style-body"><h3>Two-Piece Rigid Boxes</h3><p>Classic lid-and-base rigid construction.</p><button type="button" class="enquire-btn" onclick="prefillQuoteStyle('Two-Piece Rigid Boxes')">Get Quote</button></div></div>
+        <div class="crb-style-card">
+          <div class="crb-style-media">
+            <span class="crb-tag">SLIDER BOX</span>
+            <img src="https://ik.imagekit.io/6icmhvax8/slider%20box.jpg" alt="Custom Slider Rigid Box" loading="lazy">
+          </div>
+          <div class="crb-style-body">
+            <h3>Slider Drawer Boxes</h3>
+            <p>Smooth pull-out rigid tray with custom-wrapped outer sleeve.</p>
+            <button type="button" class="enquire-btn" onclick="prefillQuoteStyle('Drawer / Slider Boxes')">Get Quote</button>
+          </div>
+        </div>
+
+        <div class="crb-style-card">
+          <div class="crb-style-media">
+            <span class="crb-tag">PERFUME RIGID</span>
+            <img src="https://ik.imagekit.io/6icmhvax8/custom%20purfume%20box.png" alt="Custom Perfume Rigid Box" loading="lazy">
+          </div>
+          <div class="crb-style-body">
+            <h3>Custom Perfume Boxes</h3>
+            <p>Heavy-duty Kappa board structures with protective fragrance inserts.</p>
+            <button type="button" class="enquire-btn" onclick="prefillQuoteStyle('Custom Perfume Boxes')">Get Quote</button>
+          </div>
+        </div>
+
+        <div class="crb-style-card">
+          <div class="crb-style-media">
+            <span class="crb-tag">UNIQUE SLIDER</span>
+            <img src="https://ik.imagekit.io/6icmhvax8/unique%20slider%20box.PNG" alt="Unique Slider Rigid Box" loading="lazy">
+          </div>
+          <div class="crb-style-body">
+            <h3>Unique Slider Boxes</h3>
+            <p>Specialty die-cut sleeves and luxury drawer unboxing formats.</p>
+            <button type="button" class="enquire-btn" onclick="prefillQuoteStyle('Unique Slider Boxes')">Get Quote</button>
+          </div>
+        </div>
+
+        <div class="crb-style-card">
+          <div class="crb-style-media">
+            <span class="crb-tag">MAGNETIC</span>
+            <img src="https://ik.imagekit.io/6icmhvax8/custom%20megnetic%20box.PNG" alt="Custom Magnetic Rigid Box" loading="lazy">
+          </div>
+          <div class="crb-style-body">
+            <h3>Custom Magnetic Boxes</h3>
+            <p>Concealed magnetic flap closure with crisp folding edges.</p>
+            <button type="button" class="enquire-btn" onclick="prefillQuoteStyle('Magnetic Closure Boxes')">Get Quote</button>
+          </div>
+        </div>
+
+        <div class="crb-style-card">
+          <div class="crb-style-media">
+            <span class="crb-tag">FULLY CUSTOM</span>
+            <img src="https://ik.imagekit.io/6icmhvax8/fully%20coustomize%20slider%20box.jpg" alt="Fully Customized Slider Rigid Box" loading="lazy">
+          </div>
+          <div class="crb-style-body">
+            <h3>Fully Customized Slider Boxes</h3>
+            <p>Bespoke dimensions, foil stamping, and tailored compartments.</p>
+            <button type="button" class="enquire-btn" onclick="prefillQuoteStyle('Fully Customized Slider Boxes')">Get Quote</button>
+          </div>
+        </div>
+
+        <div class="crb-style-card">
+          <div class="crb-style-media">
+            <span class="crb-tag">MAGNETIC RIGID</span>
+            <img src="https://ik.imagekit.io/6icmhvax8/customise%20rigid%20box%20megnetic.PNG" alt="Customized Magnetic Rigid Box" loading="lazy">
+          </div>
+          <div class="crb-style-body">
+            <h3>Customized Rigid Magnetic Boxes</h3>
+            <p>Executive magnetic rigid boxes for retail, gifting, and export.</p>
+            <button type="button" class="enquire-btn" onclick="prefillQuoteStyle('Customized Rigid Magnetic Boxes')">Get Quote</button>
+          </div>
+        </div>
       </div>
     </div>
   </section>
@@ -594,8 +668,12 @@ footer p, footer a{ color:#c6d2e3; font-size:12.5px; display:block; margin:4px 0
           <input type="tel" id="crbWhatsapp" placeholder="WhatsApp Number" required>
           <select id="crbStyle" required>
             <option value="">Box Style</option>
-            <option>Magnetic Closure Boxes</option>
             <option>Drawer / Slider Boxes</option>
+            <option>Custom Perfume Boxes</option>
+            <option>Unique Slider Boxes</option>
+            <option>Magnetic Closure Boxes</option>
+            <option>Fully Customized Slider Boxes</option>
+            <option>Customized Rigid Magnetic Boxes</option>
             <option>Two-Piece Rigid Boxes</option>
           </select>
           <input type="text" id="crbDimensions" placeholder="Dimensions (L × W × H)" required>
@@ -678,7 +756,20 @@ function searchProducts(){
 function whatsappProduct(p){ window.open("https://wa.me/"+whatsappNumber+"?text="+encodeURIComponent("Hello Boxable Packaging, interested in "+p),"_blank","noopener,noreferrer"); }
 function openEnquiry(p){ document.getElementById("modalProduct").value=p; document.getElementById("enquiryModal").style.display="flex"; }
 function closeEnquiry(){ document.getElementById("enquiryModal").style.display="none"; }
-function prefillQuoteStyle(style){ document.getElementById("crbStyle").value=style; scrollToId("crb-quote"); }
+function prefillQuoteStyle(style){
+  const sel = document.getElementById("crbStyle");
+  if(sel){
+    const exists = Array.from(sel.options).some(opt => opt.value === style || opt.text === style);
+    if(!exists){
+      const opt = document.createElement("option");
+      opt.value = style;
+      opt.text = style;
+      sel.add(opt);
+    }
+    sel.value = style;
+  }
+  scrollToId("crb-quote");
+}
 document.getElementById("contactForm").addEventListener("submit",function(e){ e.preventDefault(); const txt="ENQUIRY\nName: "+name.value+"\nPhone: "+phone.value+"\nStyle: "+product.value+"\nQty: "+quantity.value+"\nMsg: "+message.value; window.open("https://wa.me/"+whatsappNumber+"?text="+encodeURIComponent(txt),"_blank","noopener,noreferrer"); });
 document.getElementById("customRigidQuoteForm").addEventListener("submit",function(e){ e.preventDefault(); const txt="CUSTOM RIGID QUOTE\nName: "+crbName.value+"\nWA: "+crbWhatsapp.value+"\nStyle: "+crbStyle.value+"\nDim: "+crbDimensions.value+"\nQty: "+crbQuantity.value; window.open("https://wa.me/"+whatsappNumber+"?text="+encodeURIComponent(txt),"_blank","noopener,noreferrer"); });
 document.getElementById("modalForm").addEventListener("submit",function(e){ e.preventDefault(); const txt="PRODUCT ENQUIRY\nProduct: "+modalProduct.value+"\nName: "+modalName.value+"\nPhone: "+modalPhone.value; window.open("https://wa.me/"+whatsappNumber+"?text="+encodeURIComponent(txt),"_blank","noopener,noreferrer"); closeEnquiry(); });
