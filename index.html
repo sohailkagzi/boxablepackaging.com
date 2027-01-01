@@ -123,7 +123,22 @@ header{
     color:var(--royal);
     border-bottom:2px solid var(--gold);
 }
-.header-actions{ display:flex; align-items:center; gap:8px; flex-shrink:0; }
+.header-actions{
+    display:flex;
+    align-items:center;
+    gap:8px;
+    flex-shrink:0;
+}
+.header-crb-btn{
+    background:linear-gradient(135deg, var(--gold-light), var(--gold));
+    color:var(--darker);
+    padding:8px 13px;
+    border-radius:4px;
+    font-weight:700;
+    font-size:12px;
+    white-space:nowrap;
+    border:1px solid rgba(199,166,104,.55);
+}
 .nav-btn{
     background:var(--royal);
     color:#fff;
@@ -299,6 +314,38 @@ section{ padding:48px 0; }
 .contact-form input, .contact-form select, .contact-form textarea{ width:100%; padding:10px 12px; margin-bottom:10px; border:1px solid #d2dceb; background:#fff; border-radius:5px; font-size:13px; }
 .submit-btn{ background:var(--royal); color:#fff; width:100%; padding:12px; font-size:13.5px; font-weight:700; border-radius:5px; }
 
+/* END OF HOME PAGE CTA */
+.home-end-cta{
+    background:radial-gradient(circle at 80% 30%, #1f4885 0%, #11294f 50%, #071122 100%);
+    color:#fff;
+    padding:34px 0;
+    border-top:2px solid rgba(199,166,104,.45);
+}
+.home-end-cta-box{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:20px;
+    flex-wrap:wrap;
+}
+.home-end-cta-box small{
+    color:var(--gold-light);
+    letter-spacing:2px;
+    font-weight:700;
+    font-size:10.5px;
+    text-transform:uppercase;
+}
+.home-end-cta-box h3{
+    font-size:clamp(20px, 3vw, 28px);
+    color:#fff;
+    margin:4px 0;
+}
+.home-end-cta-box p{
+    color:#d8e3f3;
+    font-size:13.5px;
+    max-width:560px;
+}
+
 /* CUSTOM RIGID BOXES VIEW */
 .crb-banner{ background:radial-gradient(circle at 80% 30%, #1f4885 0%, #11294f 45%, #071122 100%); color:#fff; padding:42px 0; }
 .crb-style-grid{ display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:16px; }
@@ -340,10 +387,11 @@ footer p, footer a{ color:#c6d2e3; font-size:12.5px; display:block; margin:4px 0
 
 @media(max-width:680px){
     .topbar{ font-size:10.5px; padding:5px 0; }
-    .navbar{ min-height:58px; }
-    .logo-img{ height:36px; max-width:135px; }
-    .nav-btn{ padding:6px 10px; font-size:11px; }
-    .menu-toggle{ display:block; font-size:22px; }
+    .navbar{ min-height:58px; gap:6px; }
+    .logo-img{ height:34px; max-width:112px; }
+    .header-crb-btn{ padding:6px 9px; font-size:10.5px; }
+    .nav-btn{ padding:6px 9px; font-size:10.5px; }
+    .menu-toggle{ display:block; font-size:21px; padding:2px 4px; }
     .nav-links{
         display:none; position:absolute; top:58px; left:0; width:100%;
         background:#fff; padding:14px 16px; flex-direction:column; align-items:flex-start; gap:10px;
@@ -365,6 +413,7 @@ footer p, footer a{ color:#c6d2e3; font-size:12.5px; display:block; margin:4px 0
     .product-info h3, .crb-style-body h3{ font-size:13px; }
     .product-info p, .crb-style-body p{ font-size:10.5px; line-height:1.35; margin-bottom:8px; }
     .enquire-btn, .whatsapp-btn{ padding:6px 6px; font-size:10.5px; }
+    .home-end-cta{ padding:26px 0; }
     .footer-grid, .crb-form-grid{ grid-template-columns:1fr; gap:12px; }
 }
 </style>
@@ -389,12 +438,12 @@ footer p, footer a{ color:#c6d2e3; font-size:12.5px; display:block; margin:4px 0
       <li><a href="#variety" data-nav="variety" onclick="navigateView('home', 'variety'); return false;">Box Varieties</a></li>
       <li><a href="#categories" data-nav="categories" onclick="navigateView('home', 'categories'); return false;">Categories</a></li>
       <li><a href="#products" data-nav="products" onclick="navigateView('home', 'products'); return false;">Catalogue</a></li>
-      <li><a href="#custom-rigid-boxes" data-nav="crb" onclick="navigateView('crb', 'crb-top'); return false;">Custom Rigid Boxes</a></li>
       <li><a href="#about" data-nav="about" onclick="navigateView('home', 'about'); return false;">About Us</a></li>
       <li><a href="#contact" data-nav="contact" onclick="navigateView('home', 'contact'); return false;">Contact</a></li>
     </ul>
 
     <div class="header-actions">
+      <button type="button" class="header-crb-btn" onclick="navigateView('crb', 'crb-top')">Rigid Boxes</button>
       <a class="nav-btn" href="#contact" onclick="navigateView('home', 'contact'); return false;">Get A Quote</a>
       <button type="button" class="menu-toggle" onclick="toggleMenu()" aria-label="Menu">☰</button>
     </div>
@@ -556,6 +605,18 @@ footer p, footer a{ color:#c6d2e3; font-size:12.5px; display:block; margin:4px 0
       </div>
     </div>
   </section>
+
+  <!-- END OF HOME PAGE CTA TO CUSTOM RIGID BOXES PAGE -->
+  <div class="home-end-cta">
+    <div class="container home-end-cta-box">
+      <div>
+        <small>BESPOKE STRUCTURES &amp; QUOTE BUILDER</small>
+        <h3>Need Fully Custom Rigid Boxes?</h3>
+        <p>Explore slider, perfume, and magnetic rigid box galleries with instant WhatsApp quote prefill.</p>
+      </div>
+      <button type="button" class="btn-primary" onclick="navigateView('crb', 'crb-top')">Open Custom Rigid Boxes Page →</button>
+    </div>
+  </div>
 </div>
 
 <div id="crbView" style="display:none;">
